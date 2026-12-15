@@ -1,0 +1,17 @@
+{
+  "aciklama": "ECMWF ENS gece en düşük sıcaklığı için yayılım kalibrasyonu. Üyeler ortanca etrafında 'genisletme' katıyla açılır, her üyeye 'sigma_c' standart sapmalı normal belirsizlik eklenir (ensemble dressing). Parametreler 2024-12..2025-03 kışında (4 METAR istasyonu, 958 gece) Brier puanını en aza indirecek biçimde seçildi; 2025-12..2026-03 kışında bağımsız test edildi. Bkz. araclar/kalibrasyon_deneme.py, veri/dogrulama/geriye_test_kayitlar.jsonl.",
+  "uyari_olasiligi": 0.30,
+  "uyari_aciklama": "Olasılık bu değere ulaşınca uyarı verilir. %30 kullanıcı kararıdır (15 Aralık 2026): don kaçırmak boş uyarıdan pahalı.",
+  "esikler_c": {"don": 0.0, "ayaz": 2.0},
+  "duzeltmeli": {
+    "genisletme": 2.5, "sigma_c": 1.5,
+    "kosul": "noktaya bağlı METAR istasyonunda en az 5 eşleşmiş gece (son 14 gece) varsa; tahmin önce bu ortalama sapma kadar kaydırılır",
+    "test_2025_26": {"don_yakalanan": "41/58", "don_yanlis_alarm_orani": 0.41, "ayaz_yakalanan": "113/142", "ayaz_yanlis_alarm_orani": 0.25, "brier": 0.046, "kapsama_p10_p90": 0.91}
+  },
+  "duzeltmesiz": {
+    "genisletme": 3.0, "sigma_c": 2.1,
+    "kosul": "istasyon sapması yoksa",
+    "test_2025_26": {"don_yakalanan": "39/58", "don_yanlis_alarm_orani": 0.47, "ayaz_yakalanan": "115/142", "ayaz_yanlis_alarm_orani": 0.32, "brier": 0.051, "kapsama_p10_p90": 0.96}
+  },
+  "sapma": {"pencere_gece": 14, "en_az_gece": 5}
+}

@@ -33,6 +33,9 @@ def sorunlar(b, bugun):
         for g in ((n.get("don") or {}).get("geceler") or []):
             if not -25 <= g.get("en_dusuk_c", 99) <= 35 or g.get("seviye") not in GECERLI_SEVIYE:
                 s.append(f"{n.get('id')}: don değeri aralık dışı")
+            e = g.get("ens")
+            if e and not (0 <= e.get("don_olasilik_yuzde", -1) <= e.get("ayaz_olasilik_yuzde", -1) <= 100):
+                s.append(f"{n.get('id')}: topluluk olasılığı geçersiz")
         k = n.get("kuraklik") or {}
         if k.get("seviye") not in GECERLI_SEVIYE | {None}:
             s.append(f"{n.get('id')}: kuraklık seviyesi geçersiz")

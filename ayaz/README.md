@@ -32,3 +32,11 @@ yüksektir. Kuraklık seviyesi resmî kuraklık ilanı değildir. Ürüne özgü
 
 Kod ilk olarak AgroEngine deposunun `claude/ayaz-sunucu` dalında yazıldı; o dal birleştirilmedi ve sunucu akışı kurulmadı.
 Ayaz bu depoda AgroEngine'den bağımsız yürür. Test: `python -m pytest tests/test_ayaz.py`.
+
+## Kalibre don olasılığı (16 Aralık 2026)
+
+`--topluluk <veri dalı dizini>` verilirse don seviyesi ECMWF ENS'in 50 senaryosundan kalibre olasılıkla belirlenir
+(`ayaz/topluluk.py`, `erken_uyari/kalibrasyon.py`, `config/kalibrasyon.json`): 0 °C altı olasılığı ≥ %30 → yüksek,
+2 °C altı olasılığı ≥ %30 → orta. Ayar 2024–25 kışında seçildi, 2025–26 kışında bağımsız test edildi (donların 41/58'i
+yakalandı, uyarıların %41'i boş). Bağlı METAR istasyonu olan noktalarda (Adana, Tarsus, Antakya) son 14 gecenin
+sapması önce düzeltilir. Topluluk verisi yoksa ya da 48 saatten eskiyse seviye MET Norway sıcaklığına göre verilir.

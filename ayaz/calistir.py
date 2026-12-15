@@ -1,13 +1,15 @@
 """Ayaz bülteni: tüm noktalar için don ve kuraklık hesaplar, <veri>/cikti/gunluk.json yazar.
 
-Kullanım: python3 -E -s -B -m ayaz.calistir [--veri /var/lib/ayaz]
+Kullanım: python3 -E -s -B -m ayaz.calistir [--veri /var/lib/ayaz] [--topluluk <veri dalı dizini>]
+
+--topluluk verilirse (ya da AYAZ_TOPLULUK) don seviyesi kalibre ECMWF ENS olasılığına göre verilir (ayaz/topluluk.py).
 """
 import argparse
 import os
 import sys
 from datetime import date, datetime, timedelta
 
-from . import don, kuraklik
+from . import don, kuraklik, topluluk
 from .ortak import TR, ayar, yaz_json
 
 SEVIYE_SIRA = {"yuksek": 3, "orta": 2, "dusuk": 1, "veri_yok": 0}
@@ -19,8 +21,15 @@ KAYNAKLAR = [
     {"ad": "FAO-56 (Allen ve ark. 1998), Hargreaves denklemi", "url": "https://www.fao.org/4/x0490e/x0490e00.htm",
      "lisans": "yöntem", "kullanim": "referans evapotranspirasyon"},
 ]
+ENS_KAYNAK = {"ad": "ECMWF IFS topluluk tahmini (ENS, açık veri)", "url": "https://www.ecmwf.int/en/forecasts/datasets/open-data",
+              "lisans": "CC BY 4.0", "kullanim": "gece en düşük sıcaklığın 50 senaryosu; kalibre don olasılığı (2 kış geriye dönük testle ayarlandı)"}
+METAR_KAYNAK = {"ad": "Havalimanı gözlemleri (METAR; Iowa Environmental Mesonet ve aviationweather.gov)",
+                "url": "https://mesonet.agron.iastate.edu/", "lisans": "kamuya açık",
+                "kullanim": "gerçekleşen gece en düşük sıcaklığı; tahmin sapmasının ölçümü"}
 UYARI_NOTU = ("Bu bülten model tahminine ve uydu/yeniden analiz verisine dayanır; tarladaki ölçümün yerini tutmaz. "
-              "Don seviyesi 2 metredeki hava sıcaklığına göredir, bitki seviyesi daha soğuk olabilir. "
+              "Don seviyesi 2 metredeki hava sıcaklığı içindir, bitki seviyesi daha soğuk olabilir. Topluluk verisi varken seviye "
+              "olasılığa göredir: 0 °C altı olasılığı %30 ve üstü yüksek, 2 °C altı olasılığı %30 ve üstü orta. Bu kural iki kışlık "
+              "geriye dönük testte donların yaklaşık 10'da 7'sini yakaladı; uyarıların yaklaşık 10'da 4'ü boş çıktı. "
               "Kuraklık seviyesi son 30 günün su açığının 2001–2025 aynı dönemine göre yüzdeliğidir (75 ve 90 sınırları "
               "modelleme seçimidir); resmî kuraklık ilanı değildir. NASA POWER yaklaşık 50 km'lik ızgara kullanır; "
               "yakın ilçeler (örneğin Adana ile Ceyhan) aynı kuraklık değerini alabilir.")
@@ -62,6 +71,11 @@ def _gun_adi(iso):
     return f"{g.day} {aylar[g.month - 1]} {gunler[g.weekday()]}"
 
 
+def _risk(n):
+    k = n["don"]["en_kotu"]
+    return (topluluk.SIRA.get(k["seviye"], 0), (k.get("ens") or {}).get("don_olasilik_yuzde", -1), -k["en_dusuk_c"])
+
+
 def ozet(noktalar):
     """Yalnız hesaplanmış değerlerden kısa özet cümleleri kurar."""
     donlu = [n for n in noktalar if n.get("don") and n["don"]["en_kotu"]]
@@ -69,14 +83,17 @@ def ozet(noktalar):
     ilce_en = {}
     for n in donlu:
         anahtar = (n.get("il"), n.get("ilce") or n["ad"])
-        if anahtar not in ilce_en or n["don"]["en_kotu"]["en_dusuk_c"] < ilce_en[anahtar]["don"]["en_kotu"]["en_dusuk_c"]:
+        if anahtar not in ilce_en or _risk(n) > _risk(ilce_en[anahtar]):
             ilce_en[anahtar] = n
 
     def etiket(n):
         return f"{n['ilce']} ({n['ad']})" if n.get("tur") == "koy" and n.get("ilce") else n["ad"]
 
-    riskli = sorted((n for n in ilce_en.values() if n["don"]["en_kotu"]["seviye"] != "dusuk"),
-                    key=lambda n: n["don"]["en_kotu"]["en_dusuk_c"])
+    def risk_anahtar(n):
+        k = n["don"]["en_kotu"]
+        return (-topluluk.SIRA.get(k["seviye"], 0), -(k.get("ens") or {}).get("don_olasilik_yuzde", -1), k["en_dusuk_c"])
+
+    riskli = sorted((n for n in ilce_en.values() if n["don"]["en_kotu"]["seviye"] != "dusuk"), key=risk_anahtar)
     if not donlu:
         don_cumle = "Don tahmini bu çalışmada alınamadı."
     elif not riskli:
@@ -85,8 +102,12 @@ def ozet(noktalar):
         don_cumle = (f"Önümüzdeki 5 gecede bölgede don beklenmiyor. En soğuk gece {etiket(en_soguk)}: "
                      f"{_gun_adi(k['gece'])} gecesi {_c(k['en_dusuk_c'])} °C.")
     else:
-        parcalar = [f"{etiket(n)} {_c(n['don']['en_kotu']['en_dusuk_c'])} °C ({_gun_adi(n['don']['en_kotu']['gece'])} gecesi)"
-                    for n in riskli[:5]]
+        def parca(n):
+            k = n["don"]["en_kotu"]
+            if k.get("ens"):
+                return f"{etiket(n)} don ihtimali %{k['ens']['don_olasilik_yuzde']} ({_gun_adi(k['gece'])} gecesi)"
+            return f"{etiket(n)} {_c(k['en_dusuk_c'])} °C ({_gun_adi(k['gece'])} gecesi)"
+        parcalar = [parca(n) for n in riskli[:5]]
         don_cumle = "Don riski olan yerler: " + ", ".join(parcalar) + "."
     kur = [n for n in noktalar if n.get("kuraklik") and n["kuraklik"].get("seviye") not in (None, "veri_yok")]
     if not kur:
@@ -102,12 +123,19 @@ def ozet(noktalar):
     return {"don": don_cumle, "kuraklik": kur_cumle}
 
 
-def bulten(simdi=None, veri_dizini="cikti"):
+def bulten(simdi=None, veri_dizini="cikti", topluluk_dizini=None):
     simdi = simdi or datetime.now(TR)
     esikler = ayar("esikler.json")
     istasyonlar = ayar("istasyonlar.json")["noktalar"]
     hatalar = []
     noktalar = [nokta_hesapla(i, esikler, simdi, os.path.join(veri_dizini, "iklim"), hatalar) for i in istasyonlar]
+    try:
+        tv = topluluk.yukle(topluluk_dizini, simdi)
+        tsay = topluluk.uygula(noktalar, tv) if tv else 0
+    except Exception as e:  # topluluk verisi bozuksa bülten MET Norway ile sürer
+        hatalar.append({"nokta": "*", "modul": "topluluk", "hata": f"{type(e).__name__}: {e}"[:300]})
+        tv, tsay = None, 0
+    kaynaklar = KAYNAKLAR + ([ENS_KAYNAK, METAR_KAYNAK] if tsay else [])
     iller = []
     for il in dict.fromkeys(n["il"] for n in noktalar):
         ilnokta = [n for n in noktalar if n["il"] == il]
@@ -124,7 +152,9 @@ def bulten(simdi=None, veri_dizini="cikti"):
         "iller": iller,
         "seviyeler": {"don": esikler["seviyeler"],
                       "kuraklik": {"yuksek": "≥ 90. yüzdelik", "orta": "75–90. yüzdelik", "dusuk": "< 75. yüzdelik"}},
-        "kaynaklar": KAYNAKLAR,
+        "kaynaklar": kaynaklar,
+        "topluluk": ({"kosu": tv["kosu"], "gece": tsay, "kural": "0 °C altı olasılığı ≥ %30 yüksek; 2 °C altı olasılığı ≥ %30 orta"}
+                     if tsay else None),
         "uyari_notu": UYARI_NOTU,
         "hatalar": hatalar,
     }
@@ -133,8 +163,9 @@ def bulten(simdi=None, veri_dizini="cikti"):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--veri", default=os.environ.get("AYAZ_VERI", "cikti"))
+    ap.add_argument("--topluluk", default=os.environ.get("AYAZ_TOPLULUK"))
     a = ap.parse_args(argv)
-    b = bulten(veri_dizini=a.veri)
+    b = bulten(veri_dizini=a.veri, topluluk_dizini=a.topluluk)
     yaz_json(os.path.join(a.veri, "cikti", "gunluk.json"), b)
     yaz_json(os.path.join(a.veri, "cikti", "arsiv", b["tarih"] + ".json"), b)
     print(b["ozet"]["don"])
