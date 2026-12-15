@@ -113,7 +113,11 @@ def calistir(noktalar, bas, son, cikti, gunluk=print, basliklar=None):
                     continue
                 kayit = {"gece": gun.isoformat(), "uydu": uydu, "urun": urun + ".061", "noktalar": {}}
                 try:
-                    for k, url in ara(urun, gun.isoformat(), set(konum)).items():
+                    adresler = ara(urun, gun.isoformat(), set(konum))
+                    if not adresler:  # dosya henüz yayımlanmadı (1-3 gün gecikme): kaydetme, sonra yeniden dene
+                        gunluk(f"{gun} {uydu}: dosya yok, sonra denenecek")
+                        continue
+                    for k, url in adresler.items():
                         yol = os.path.join(gecici, "d.hdf")
                         with open(yol, "wb") as f:
                             f.write(_istek(url, basliklar))
