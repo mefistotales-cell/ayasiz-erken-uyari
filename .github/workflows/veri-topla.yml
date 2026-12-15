@@ -32,7 +32,7 @@ jobs:
           python-version: '3.12'
 
       - name: Bağımlılıklar
-        run: pip install --quiet eccodes
+        run: pip install --quiet eccodes pyhdf numpy
 
       - name: Testler
         run: |
@@ -51,6 +51,8 @@ jobs:
           fi
 
       - name: Topla
+        env:
+          EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
         run: |
           python3 -m erken_uyari.toplayici --cikti .veri | tee topla.log
           { echo '### Ayaz veri toplama'; echo '```'; cat .veri/durum.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

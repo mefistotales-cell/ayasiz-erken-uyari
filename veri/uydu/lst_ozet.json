@@ -1,0 +1,284 @@
+{
+ "soguk_gece_tanimi": "en az bir METAR istasyonunda gece en düşük ≤ 3.0 °C",
+ "karar": "uydu yerel farkı model hatasıyla anlamlı ilişkili: tahmine eklenmesi denenebilir",
+ "istasyonlar": {
+  "LTAF_terra": {
+   "gece": 10,
+   "lst_olcum_iliski_r": 0.98,
+   "olcum_eksi_lst_ort_c": -2.95,
+   "yerel_fark_model_hatasi_iliski_r": -0.53
+  },
+  "LTAF_aqua": {
+   "gece": 7,
+   "lst_olcum_iliski_r": null,
+   "olcum_eksi_lst_ort_c": -1.11,
+   "yerel_fark_model_hatasi_iliski_r": null
+  },
+  "LTAG_terra": {
+   "gece": 10,
+   "lst_olcum_iliski_r": 0.86,
+   "olcum_eksi_lst_ort_c": -0.01,
+   "yerel_fark_model_hatasi_iliski_r": -0.05
+  },
+  "LTAG_aqua": {
+   "gece": 9,
+   "lst_olcum_iliski_r": 0.46,
+   "olcum_eksi_lst_ort_c": 2.13,
+   "yerel_fark_model_hatasi_iliski_r": -0.0
+  },
+  "LTDB_terra": {
+   "gece": 12,
+   "lst_olcum_iliski_r": 0.87,
+   "olcum_eksi_lst_ort_c": -0.68,
+   "yerel_fark_model_hatasi_iliski_r": 0.41
+  },
+  "LTDB_aqua": {
+   "gece": 8,
+   "lst_olcum_iliski_r": 0.57,
+   "olcum_eksi_lst_ort_c": 0.5,
+   "yerel_fark_model_hatasi_iliski_r": 0.21
+  },
+  "LTDA_terra": {
+   "gece": 10,
+   "lst_olcum_iliski_r": 0.86,
+   "olcum_eksi_lst_ort_c": -2.13,
+   "yerel_fark_model_hatasi_iliski_r": 0.78
+  },
+  "LTDA_aqua": {
+   "gece": 6,
+   "lst_olcum_iliski_r": null,
+   "olcum_eksi_lst_ort_c": -1.1,
+   "yerel_fark_model_hatasi_iliski_r": null
+  }
+ },
+ "noktalar": {
+  "LTAF": {
+   "acik_gece": 17,
+   "yerel_fark_ort_c": 0.11,
+   "soguk_gece": 13,
+   "soguk_gece_yerel_fark_ort_c": 0.07
+  },
+  "LTAG": {
+   "acik_gece": 21,
+   "yerel_fark_ort_c": -0.43,
+   "soguk_gece": 13,
+   "soguk_gece_yerel_fark_ort_c": -0.14
+  },
+  "LTDA": {
+   "acik_gece": 16,
+   "yerel_fark_ort_c": 0.03,
+   "soguk_gece": 10,
+   "soguk_gece_yerel_fark_ort_c": 0.11
+  },
+  "LTDB": {
+   "acik_gece": 20,
+   "yerel_fark_ort_c": 0.11,
+   "soguk_gece": 13,
+   "soguk_gece_yerel_fark_ort_c": 0.16
+  },
+  "adana": {
+   "acik_gece": 15,
+   "yerel_fark_ort_c": 0.58,
+   "soguk_gece": 13,
+   "soguk_gece_yerel_fark_ort_c": 0.6
+  },
+  "agzidelik": {
+   "acik_gece": 19,
+   "yerel_fark_ort_c": -0.08,
+   "soguk_gece": 12,
+   "soguk_gece_yerel_fark_ort_c": -0.1
+  },
+  "alifaki": {
+   "acik_gece": 20,
+   "yerel_fark_ort_c": 0.08,
+   "soguk_gece": 13,
+   "soguk_gece_yerel_fark_ort_c": 0.12
+  },
+  "anamur": {
+   "acik_gece": 10,
+   "yerel_fark_ort_c": 0.22,
+   "soguk_gece": 8,
+   "soguk_gece_yerel_fark_ort_c": 0.26
+  },
+  "antakya": {
+   "acik_gece": 20,
+   "yerel_fark_ort_c": 1.21,
+   "soguk_gece": 13,
+   "soguk_gece_yerel_fark_ort_c": 1.26
+  },
+  "bahsis": {
+   "acik_gece": 18,
+   "yerel_fark_ort_c": -0.18,
+   "soguk_gece": 10,
+   "soguk_gece_yerel_fark_ort_c": -0.06
+  },
+  "ballica": {
+   "acik_gece": 20,
+   "yerel_fark_ort_c": -0.22,
+   "soguk_gece": 13,
+   "soguk_gece_yerel_fark_ort_c": -0.3
+  },
+  "ceyhan": {
+   "acik_gece": 19,
+   "yerel_fark_ort_c": 2.15,
+   "soguk_gece": 11,
+   "soguk_gece_yerel_fark_ort_c": 2.49
+  },
+  "coplu": {
+   "acik_gece": 17,
+   "yerel_fark_ort_c": 0.08,
+   "soguk_gece": 11,
+   "soguk_gece_yerel_fark_ort_c": 0.09
+  },
+  "dortyol": {
+   "acik_gece": 14,
+   "yerel_fark_ort_c": -1.09,
+   "soguk_gece": 9,
+   "soguk_gece_yerel_fark_ort_c": -1.18
+  },
+  "egemen": {
+   "acik_gece": 18,
+   "yerel_fark_ort_c": 0.02,
+   "soguk_gece": 11,
+   "soguk_gece_yerel_fark_ort_c": 0.22
+  },
+  "erdemli": {
+   "acik_gece": 19,
+   "yerel_fark_ort_c": 0.57,
+   "soguk_gece": 12,
+   "soguk_gece_yerel_fark_ort_c": 0.75
+  },
+  "gulnar": {
+   "acik_gece": 12,
+   "yerel_fark_ort_c": -0.17,
+   "soguk_gece": 9,
+   "soguk_gece_yerel_fark_ort_c": -0.24
+  },
+  "hacibozan": {
+   "acik_gece": 19,
+   "yerel_fark_ort_c": -0.17,
+   "soguk_gece": 12,
+   "soguk_gece_yerel_fark_ort_c": -0.17
+  },
+  "imamoglu": {
+   "acik_gece": 21,
+   "yerel_fark_ort_c": 0.83,
+   "soguk_gece": 14,
+   "soguk_gece_yerel_fark_ort_c": 0.93
+  },
+  "iskenderun": {
+   "acik_gece": 18,
+   "yerel_fark_ort_c": 1.11,
+   "soguk_gece": 11,
+   "soguk_gece_yerel_fark_ort_c": 1.5
+  },
+  "karaisali": {
+   "acik_gece": 18,
+   "yerel_fark_ort_c": 0.23,
+   "soguk_gece": 12,
+   "soguk_gece_yerel_fark_ort_c": 0.27
+  },
+  "karatas": {
+   "acik_gece": 17,
+   "yerel_fark_ort_c": 1.33,
+   "soguk_gece": 11,
+   "soguk_gece_yerel_fark_ort_c": 1.44
+  },
+  "kelahmet": {
+   "acik_gece": 17,
+   "yerel_fark_ort_c": -0.04,
+   "soguk_gece": 11,
+   "soguk_gece_yerel_fark_ort_c": -0.07
+  },
+  "kozan": {
+   "acik_gece": 16,
+   "yerel_fark_ort_c": 1.09,
+   "soguk_gece": 12,
+   "soguk_gece_yerel_fark_ort_c": 1.07
+  },
+  "kulak": {
+   "acik_gece": 19,
+   "yerel_fark_ort_c": 0.17,
+   "soguk_gece": 11,
+   "soguk_gece_yerel_fark_ort_c": 0.24
+  },
+  "mersin": {
+   "acik_gece": 14,
+   "yerel_fark_ort_c": 0.49,
+   "soguk_gece": 9,
+   "soguk_gece_yerel_fark_ort_c": 0.62
+  },
+  "misis": {
+   "acik_gece": 18,
+   "yerel_fark_ort_c": 0.58,
+   "soguk_gece": 11,
+   "soguk_gece_yerel_fark_ort_c": 0.45
+  },
+  "mut": {
+   "acik_gece": 15,
+   "yerel_fark_ort_c": 0.11,
+   "soguk_gece": 9,
+   "soguk_gece_yerel_fark_ort_c": 0.22
+  },
+  "nemiroglu": {
+   "acik_gece": 19,
+   "yerel_fark_ort_c": -0.22,
+   "soguk_gece": 12,
+   "soguk_gece_yerel_fark_ort_c": -0.28
+  },
+  "saglikli": {
+   "acik_gece": 19,
+   "yerel_fark_ort_c": 0.86,
+   "soguk_gece": 13,
+   "soguk_gece_yerel_fark_ort_c": 0.83
+  },
+  "samandag": {
+   "acik_gece": 21,
+   "yerel_fark_ort_c": 0.61,
+   "soguk_gece": 13,
+   "soguk_gece_yerel_fark_ort_c": 0.72
+  },
+  "silifke": {
+   "acik_gece": 16,
+   "yerel_fark_ort_c": -0.04,
+   "soguk_gece": 13,
+   "soguk_gece_yerel_fark_ort_c": 0.04
+  },
+  "tarsus": {
+   "acik_gece": 17,
+   "yerel_fark_ort_c": 1.89,
+   "soguk_gece": 12,
+   "soguk_gece_yerel_fark_ort_c": 1.93
+  },
+  "tekelioren": {
+   "acik_gece": 20,
+   "yerel_fark_ort_c": -0.63,
+   "soguk_gece": 13,
+   "soguk_gece_yerel_fark_ort_c": -0.69
+  },
+  "tuzla": {
+   "acik_gece": 17,
+   "yerel_fark_ort_c": 1.11,
+   "soguk_gece": 11,
+   "soguk_gece_yerel_fark_ort_c": 1.12
+  },
+  "yaramis": {
+   "acik_gece": 17,
+   "yerel_fark_ort_c": -0.0,
+   "soguk_gece": 11,
+   "soguk_gece_yerel_fark_ort_c": -0.02
+  },
+  "yesiltepe": {
+   "acik_gece": 19,
+   "yerel_fark_ort_c": -0.14,
+   "soguk_gece": 11,
+   "soguk_gece_yerel_fark_ort_c": -0.27
+  },
+  "yumurtalik": {
+   "acik_gece": 11,
+   "yerel_fark_ort_c": 0.32,
+   "soguk_gece": 6,
+   "soguk_gece_yerel_fark_ort_c": -0.01
+  }
+ }
+}

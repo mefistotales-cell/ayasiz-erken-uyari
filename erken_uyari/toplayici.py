@@ -26,7 +26,7 @@ from datetime import date, datetime, timedelta, timezone
 from . import ens, gozlem
 from .ortak import TR, ayar, yaz_json
 
-KAYNAKLAR = ("met", "ens", "aifs", "gefs", "metar", "kayit")
+KAYNAKLAR = ("met", "ens", "aifs", "gefs", "metar", "lst", "kayit")
 
 
 def noktalar():
@@ -209,7 +209,24 @@ def kayit_guncelle(cikti, simdi, gunluk):
     return {"kayit": len(kayitlar), "eslesen": eslesen}
 
 
-ISLEV = {"met": topla_met, "ens": topla_ens, "aifs": topla_aifs, "gefs": topla_gefs, "metar": topla_metar,
+def topla_lst(cikti, simdi, gunluk):
+    """MODIS gece yüzey sıcaklığı: son 8 gün (ürün 1-3 gün gecikmeli), toplanmış geceler atlanır. EARTHDATA_TOKEN gerekir
+    (bulut oturumunda ağ vekili ekliyorsa AYAZ_EARTHDATA_VEKIL=1)."""
+    from .uydu import lst
+    tok = os.environ.get("EARTHDATA_TOKEN")
+    if not tok and not os.environ.get("AYAZ_EARTHDATA_VEKIL"):
+        gunluk("lst: EARTHDATA_TOKEN yok, atlandı")
+        return {"atlandi": "anahtar yok"}
+    yol = _yolla(cikti, "uydu", "lst_gece.jsonl")
+    onceki = sum(1 for _ in open(yol, encoding="utf-8")) if os.path.exists(yol) else 0
+    son = simdi.date() - timedelta(days=1)
+    lst.calistir(noktalar(), son - timedelta(days=7), son, yol, gunluk=gunluk,
+                 basliklar={"Authorization": "Bearer " + tok} if tok else None)
+    yeni = sum(1 for _ in open(yol, encoding="utf-8")) - onceki
+    return {"yeni_kayit": yeni}
+
+
+ISLEV = {"met": topla_met, "lst": topla_lst, "ens": topla_ens, "aifs": topla_aifs, "gefs": topla_gefs, "metar": topla_metar,
          "kayit": kayit_guncelle}
 
 
