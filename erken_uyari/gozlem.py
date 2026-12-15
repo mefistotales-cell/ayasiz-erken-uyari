@@ -56,13 +56,21 @@ def iem_getir(icaolar, bas, son, metin_getir=None):
     Dönüş aviationweather API'siyle aynı biçimdedir: [{"icaoId", "obsTime" (epoch sn), "temp"}]."""
     import csv
     import io
+    import urllib.error
     import urllib.request
     from .ortak import UA
     url = IEM_URL.format(istasyonlar="&".join("station=" + i for i in icaolar), b=bas, s=son)
     if metin_getir is None:
         def metin_getir(u):
-            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=300) as y:
-                return y.read().decode("utf-8")
+            import time
+            for i in range(5):
+                try:
+                    with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=300) as y:
+                        return y.read().decode("utf-8")
+                except (OSError, urllib.error.URLError):
+                    if i == 4:
+                        raise
+                    time.sleep(10 * (i + 1))
     sonuc = []
     for r in csv.DictReader(io.StringIO(metin_getir(url))):
         if not r.get("tmpc"):
