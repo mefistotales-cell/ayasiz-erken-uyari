@@ -1,0 +1,68 @@
+name: Ayaz veri toplama
+
+# Ayaz'ın işiyle ilgili kaynakları belirli saatlerde toplar ve tahmin-gerçekleşme kaydını günceller:
+# MET Norway, ECMWF ENS, ECMWF AIFS ENS, NOAA GEFS (34 nokta + 4 METAR istasyonu) ve METAR ölçümleri.
+# Veri yalnız `veri` dalına yazılır (kod dalıyla çakışmaz). Kaynaklar bağımsızdır: biri hata verirse diğerleri
+# toplanır ve hata veri/durum.json'a yazılır. AgroEngine sunucusuna ve siteye dokunmaz.
+on:
+  schedule:
+    # 12:35 ve 00:35 TSİ: ECMWF 00/12 UTC koşuları yayımlandıktan, gecenin METAR ölçümleri tamamlandıktan sonra
+    - cron: '35 9,21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ayaz-veri
+  cancel-in-progress: false
+
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Bağımlılıklar
+        run: pip install --quiet eccodes
+
+      - name: Testler
+        run: |
+          pip install --quiet pytest
+          python -m pytest -q tests
+
+      - name: Veri dalı
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin veri >/dev/null; then
+            git fetch -q origin veri
+            git worktree add -q .veri -B veri origin/veri
+          else
+            git worktree add -q --orphan -b veri .veri
+          fi
+
+      - name: Topla
+        run: |
+          python3 -m erken_uyari.toplayici --cikti .veri | tee topla.log
+          { echo '### Ayaz veri toplama'; echo '```'; cat .veri/durum.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: İşle ve gönder
+        run: |
+          cd .veri
+          git add -A
+          if git diff --cached --quiet; then echo "Değişiklik yok."; exit 0; fi
+          git commit -q -m "Veri $(TZ=Europe/Istanbul date '+%F %H:%M') (otomatik)"
+          for i in 1 2 3; do
+            git push -q origin HEAD:veri && exit 0
+            git pull -q --rebase origin veri; sleep $((i * 10))
+          done
+          exit 1

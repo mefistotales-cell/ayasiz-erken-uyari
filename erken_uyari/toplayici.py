@@ -3,6 +3,8 @@
 Kaynaklar birbirinden bağımsızdır: biri hata verirse diğerleri toplanır, hata `durum.json`a yazılır.
 - met:   MET Norway Locationforecast (CC BY 4.0), 34 Ayaz noktası ve 4 METAR istasyonu, gece en düşüğü.
 - ens:   ECMWF IFS ENS açık veri (CC BY 4.0), aynı noktalar, 50 üye gece en düşüğü.
+- aifs:  ECMWF AIFS ENS (yapay zekâ, CC BY 4.0), 6 saatlik anlık değerlerden (sıcak yanlı) gece en düşüğü.
+- gefs:  NOAA GEFS (30 üye + kontrol, kamu malı), 6 saatlik en düşük sıcaklıktan gece en düşüğü.
 - metar: Gerçekleşen gece en düşüğü (aviationweather.gov canlı + IEM arşivi, son 4 gün).
 - kayit: Tahmin-gerçekleşme kaydı (`dogrulama/kayit.jsonl`): istasyonlarda her tahmin, ölçüm gelince sonucuyla.
 
@@ -24,7 +26,7 @@ from datetime import date, datetime, timedelta, timezone
 from . import ens, gozlem
 from .ortak import TR, ayar, yaz_json
 
-KAYNAKLAR = ("met", "ens", "metar", "kayit")
+KAYNAKLAR = ("met", "ens", "aifs", "gefs", "metar", "kayit")
 
 
 def noktalar():
@@ -88,6 +90,42 @@ def topla_ens(cikti, simdi, gunluk):
     return {"kosu": kosu.strftime("%Y-%m-%dT%HZ"), "yeni": True, "gece": len(geceler)}
 
 
+def _topluluk_yaz(cikti, simdi, gunluk, ad, kaynak, kosu, topla_fn, yontem):
+    e = ayar("esikler.json")
+    pencere = e["gece_penceresi"]
+    yol = _yolla(cikti, "tahmin", kosu.strftime("%Y-%m-%d"), kosu.strftime("%H") + "Z-" + ad + ".json")
+    if os.path.exists(yol):
+        gunluk("%s: %s koşusu zaten toplandı" % (ad, kosu.strftime("%Y-%m-%d %HZ")))
+        return {"kosu": kosu.strftime("%Y-%m-%dT%HZ"), "yeni": False}
+    n = noktalar()
+    geceler = ens.tam_geceler(kosu, pencere)
+    veri = topla_fn(kosu, n, geceler, pencere)
+    cikis = {}
+    for gece, liste in veri.items():
+        for nokta, uyeler in zip(n, liste):
+            o = ens.ozet(uyeler, e)
+            o["uyeler"] = [round(u, 1) for u in uyeler]
+            cikis.setdefault(nokta["id"], {})[gece] = o
+    yaz_json(yol, {"kaynak": kaynak, "yontem": yontem, "kosu": kosu.strftime("%Y-%m-%dT%HZ"),
+                   "alindi": simdi.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "noktalar": cikis})
+    gunluk("%s: %s, %d gece × %d nokta" % (ad, kosu.strftime("%Y-%m-%d %HZ"), len(veri), len(n)))
+    return {"kosu": kosu.strftime("%Y-%m-%dT%HZ"), "yeni": True, "gece": len(veri)}
+
+
+def topla_aifs(cikti, simdi, gunluk):
+    from . import modeller
+    kosu = ens.son_kosu(simdi, var=lambda u: ens.var_mi(u.replace("/ifs/", "/aifs-ens/").replace("-enfo-ef", "-enfo-pf")))
+    return _topluluk_yaz(cikti, simdi, gunluk, "aifs", "ECMWF AIFS ENS açık veri (CC BY 4.0), 2t", kosu,
+                         modeller.aifs_topla, "6 saatlik anlık değerlerin en küçüğü (18, 00, 06 UTC); sıcak yanlı")
+
+
+def topla_gefs(cikti, simdi, gunluk):
+    from . import modeller
+    kosu = modeller.gefs_son_kosu(simdi)
+    return _topluluk_yaz(cikti, simdi, gunluk, "gefs", "NOAA GEFS 0,25° (kamu malı), TMIN 2 m", kosu,
+                         modeller.gefs_topla, "6 saatlik en düşük sıcaklık dilimleri (18–00, 00–06 UTC)")
+
+
 def topla_metar(cikti, simdi, gunluk):
     m, e = ayar("metar.json"), ayar("esikler.json")
     icao = [s["icao"] for s in m["istasyonlar"]]
@@ -129,14 +167,14 @@ def kayit_guncelle(cikti, simdi, gunluk):
     for gun in sorted(os.listdir(tahmin_kok)) if os.path.isdir(tahmin_kok) else []:
         for ad in sorted(os.listdir(os.path.join(tahmin_kok, gun))):
             d = json.load(open(os.path.join(tahmin_kok, gun, ad), encoding="utf-8"))
-            kaynak = "ens" if ad.endswith("-ens.json") else "met"
+            kaynak = ad.rsplit("-", 1)[1][:-5]  # 2124-met.json -> met, 12Z-gefs.json -> gefs
             kosu = d.get("kosu") or d.get("alindi")
             for icao in istasyonlar:
-                for gece, v in (d["noktalar"].get(icao) or {}).items() if kaynak == "ens" else \
+                for gece, v in (d["noktalar"].get(icao) or {}).items() if kaynak != "met" else \
                         ((x["gece"], x) for x in d["noktalar"].get(icao) or []):
                     anahtar = (icao, gece, kaynak, kosu)
                     k = kayitlar.get(anahtar) or {"istasyon": icao, "gece": gece, "kaynak": kaynak, "kosu": kosu}
-                    if kaynak == "ens":
+                    if kaynak != "met":
                         k.update({"uyeler": v["uyeler"], "p50_c": v["p50_c"], "olasilik_yuzde": v["olasilik_yuzde"]})
                     else:
                         k.update({"tahmin_c": v["en_dusuk_c"]})
@@ -151,7 +189,10 @@ def kayit_guncelle(cikti, simdi, gunluk):
             f.write(json.dumps(kayitlar[anahtar], ensure_ascii=False) + "\n")
     os.replace(yol_k + ".tmp", yol_k)
     # Ölçütler: ENS (üyelerden) ve MET (tek değer) ayrı, öncü süre başına
-    ens_k = [dict(k, oncu_gun=k.get("oncu_gun", 0)) for k in kayitlar.values() if k["kaynak"] == "ens" and k.get("olcum_c") is not None]
+    topluluk = {}
+    for k in kayitlar.values():
+        if k["kaynak"] != "met" and k.get("olcum_c") is not None:
+            topluluk.setdefault(k["kaynak"], []).append(dict(k, oncu_gun=k.get("oncu_gun", 0)))
     met_k = [k for k in kayitlar.values() if k["kaynak"] == "met" and k.get("olcum_c") is not None]
     met_ozet = {}
     for k in met_k:
@@ -159,14 +200,17 @@ def kayit_guncelle(cikti, simdi, gunluk):
         g.append(k["tahmin_c"] - k["olcum_c"])
     yaz_json(_yolla(cikti, "dogrulama", "ozet.json"), {
         "guncellendi": simdi.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
-        "ens": dogrulama.ozetle(ens_k),
+        "topluluk": {ad: dogrulama.ozetle(liste) for ad, liste in topluluk.items()},
         "met": {o: {"n": len(h), "sapma_c": round(sum(h) / len(h), 2), "omh_c": round(sum(abs(x) for x in h) / len(h), 2)}
                 for o, h in met_ozet.items()}})
-    gunluk("kayit: %d kayıt, %d ENS ve %d MET ölçümle eşleşti" % (len(kayitlar), len(ens_k), len(met_k)))
-    return {"kayit": len(kayitlar), "eslesen_ens": len(ens_k), "eslesen_met": len(met_k)}
+    eslesen = {ad: len(v) for ad, v in topluluk.items()}
+    eslesen["met"] = len(met_k)
+    gunluk("kayit: %d kayıt, ölçümle eşleşen: %s" % (len(kayitlar), eslesen))
+    return {"kayit": len(kayitlar), "eslesen": eslesen}
 
 
-ISLEV = {"met": topla_met, "ens": topla_ens, "metar": topla_metar, "kayit": kayit_guncelle}
+ISLEV = {"met": topla_met, "ens": topla_ens, "aifs": topla_aifs, "gefs": topla_gefs, "metar": topla_metar,
+         "kayit": kayit_guncelle}
 
 
 def calistir(cikti, kaynaklar=KAYNAKLAR, simdi=None, gunluk=print):
