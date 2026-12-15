@@ -1,42 +1,44 @@
 {
- "calisma": "2026-12-15T21:29Z",
+ "calisma": "2026-12-15T22:10Z",
  "kaynaklar": {
   "met": {
    "durum": "tamam",
-   "sure_sn": 63,
+   "sure_sn": 58,
    "nokta": 38,
    "hata": 0
   },
   "ens": {
    "durum": "tamam",
-   "sure_sn": 92,
+   "sure_sn": 0,
    "kosu": "2026-12-15T12Z",
-   "yeni": true,
-   "gece": 6
+   "yeni": false
   },
   "aifs": {
    "durum": "tamam",
-   "sure_sn": 56,
+   "sure_sn": 0,
    "kosu": "2026-12-15T12Z",
-   "yeni": true,
-   "gece": 6
+   "yeni": false
   },
   "gefs": {
    "durum": "tamam",
-   "sure_sn": 12,
+   "sure_sn": 0,
    "kosu": "2026-12-15T12Z",
-   "yeni": true,
-   "gece": 6
+   "yeni": false
   },
   "metar": {
    "durum": "tamam",
-   "sure_sn": 1,
-   "yeni_gece": 15
+   "sure_sn": 8,
+   "yeni_gece": 0
+  },
+  "lst": {
+   "durum": "tamam",
+   "sure_sn": 28,
+   "yeni_kayit": 16
   },
   "kayit": {
    "durum": "tamam",
    "sure_sn": 0,
-   "kayit": 92,
+   "kayit": 112,
    "eslesen": {
     "met": 0
    }
