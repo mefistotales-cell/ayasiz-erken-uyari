@@ -1,0 +1,959 @@
+{
+ "kaynak_turu": "uydu",
+ "kaynaklar": [
+  "Copernicus DEM GLO-30 (TanDEM-X; © DLR e.V. 2010-2014, © Airbus Defence and Space GmbH 2014-2018)",
+  "ESA WorldCover 10 m 2021 v200 (CC BY 4.0)"
+ ],
+ "aciklama": "TPI = nokta yüksekliği − çevre ortalaması (m); eksi değer çukur, soğuk hava birikimine aday. Betimleyicidir, tahmini değiştirmez; etkisi gözlemle doğrulanınca kullanılacak.",
+ "noktalar": {
+  "adana": {
+   "ad": "Adana (merkez)",
+   "enlem": 37.0002,
+   "boylam": 35.3196,
+   "arazi": {
+    "rakim_m": 28.8,
+    "tpi_500m_m": 0.9,
+    "tpi_2km_m": 0.4,
+    "tpi_5km_m": -5.7,
+    "egim_derece": 5.4,
+    "cevre_5km_en_alcak_m": 13.5,
+    "cevre_5km_en_yuksek_m": 109.1
+   },
+   "ortu": {
+    "noktada": "yerleşim",
+    "cevre_500m_yuzde": {
+     "yerleşim": 88.4,
+     "ağaç": 11.4,
+     "çayır": 0.2,
+     "çıplak": 0.0
+    }
+   }
+  },
+  "ceyhan": {
+   "ad": "Ceyhan",
+   "enlem": 37.0257,
+   "boylam": 35.8171,
+   "arazi": {
+    "rakim_m": 32.9,
+    "tpi_500m_m": 1.5,
+    "tpi_2km_m": 4.8,
+    "tpi_5km_m": 7.4,
+    "egim_derece": 5.5,
+    "cevre_5km_en_alcak_m": 0.0,
+    "cevre_5km_en_yuksek_m": 49.0
+   },
+   "ortu": {
+    "noktada": "yerleşim",
+    "cevre_500m_yuzde": {
+     "yerleşim": 97.2,
+     "ağaç": 2.3,
+     "çayır": 0.3,
+     "çıplak": 0.1
+    }
+   }
+  },
+  "karaisali": {
+   "ad": "Karaisalı",
+   "enlem": 37.25,
+   "boylam": 35.0576,
+   "arazi": {
+    "rakim_m": 237.2,
+    "tpi_500m_m": 3.1,
+    "tpi_2km_m": -31.5,
+    "tpi_5km_m": -44.2,
+    "egim_derece": 7.6,
+    "cevre_5km_en_alcak_m": 138.3,
+    "cevre_5km_en_yuksek_m": 732.3
+   },
+   "ortu": {
+    "noktada": "tarla",
+    "cevre_500m_yuzde": {
+     "tarla": 36.7,
+     "yerleşim": 25.5,
+     "çayır": 25.1,
+     "ağaç": 9.1,
+     "çıplak": 3.3,
+     "çalı": 0.2
+    }
+   }
+  },
+  "karatas": {
+   "ad": "Karataş",
+   "enlem": 36.5661,
+   "boylam": 35.3866,
+   "arazi": {
+    "rakim_m": 2.4,
+    "tpi_500m_m": -5.3,
+    "tpi_2km_m": -13.7,
+    "tpi_5km_m": -4.2,
+    "egim_derece": 1.0,
+    "cevre_5km_en_alcak_m": -1.4,
+    "cevre_5km_en_yuksek_m": 56.7
+   },
+   "ortu": {
+    "noktada": "çayır",
+    "cevre_500m_yuzde": {
+     "yerleşim": 53.4,
+     "su": 18.8,
+     "tarla": 13.2,
+     "çayır": 7.1,
+     "çıplak": 5.2,
+     "ağaç": 2.3
+    }
+   }
+  },
+  "kozan": {
+   "ad": "Kozan",
+   "enlem": 37.4394,
+   "boylam": 35.821,
+   "arazi": {
+    "rakim_m": 125.4,
+    "tpi_500m_m": -7.0,
+    "tpi_2km_m": -23.3,
+    "tpi_5km_m": -53.3,
+    "egim_derece": 8.3,
+    "cevre_5km_en_alcak_m": 73.8,
+    "cevre_5km_en_yuksek_m": 701.5
+   },
+   "ortu": {
+    "noktada": "ağaç",
+    "cevre_500m_yuzde": {
+     "yerleşim": 47.0,
+     "ağaç": 41.6,
+     "çayır": 5.7,
+     "tarla": 4.0,
+     "çalı": 1.0,
+     "çıplak": 0.6
+    }
+   }
+  },
+  "yumurtalik": {
+   "ad": "Yumurtalık",
+   "enlem": 36.7748,
+   "boylam": 35.7821,
+   "arazi": {
+    "rakim_m": 10.1,
+    "tpi_500m_m": -2.2,
+    "tpi_2km_m": -2.2,
+    "tpi_5km_m": -11.2,
+    "egim_derece": 1.9,
+    "cevre_5km_en_alcak_m": -1.0,
+    "cevre_5km_en_yuksek_m": 128.7
+   },
+   "ortu": {
+    "noktada": "tarla",
+    "cevre_500m_yuzde": {
+     "tarla": 73.1,
+     "ağaç": 10.7,
+     "çayır": 10.0,
+     "yerleşim": 6.0,
+     "çalı": 0.1,
+     "çıplak": 0.1
+    }
+   }
+  },
+  "tuzla": {
+   "ad": "Tuzla (Karataş)",
+   "enlem": 36.6992,
+   "boylam": 35.0883,
+   "arazi": {
+    "rakim_m": 3.9,
+    "tpi_500m_m": 0.5,
+    "tpi_2km_m": 2.3,
+    "tpi_5km_m": 2.6,
+    "egim_derece": 1.2,
+    "cevre_5km_en_alcak_m": -5.2,
+    "cevre_5km_en_yuksek_m": 11.5
+   },
+   "ortu": {
+    "noktada": "yerleşim",
+    "cevre_500m_yuzde": {
+     "yerleşim": 58.0,
+     "tarla": 23.7,
+     "çayır": 12.9,
+     "ağaç": 4.1,
+     "çıplak": 1.2,
+     "çalı": 0.0
+    }
+   }
+  },
+  "misis": {
+   "ad": "Misis (Yüreğir)",
+   "enlem": 36.9626,
+   "boylam": 35.627,
+   "arazi": {
+    "rakim_m": 56.9,
+    "tpi_500m_m": 8.0,
+    "tpi_2km_m": 7.1,
+    "tpi_5km_m": -7.2,
+    "egim_derece": 4.2,
+    "cevre_5km_en_alcak_m": 0.0,
+    "cevre_5km_en_yuksek_m": 448.3
+   },
+   "ortu": {
+    "noktada": "yerleşim",
+    "cevre_500m_yuzde": {
+     "yerleşim": 56.1,
+     "ağaç": 15.9,
+     "çayır": 15.7,
+     "tarla": 11.3,
+     "çıplak": 0.9,
+     "çalı": 0.2
+    }
+   }
+  },
+  "imamoglu": {
+   "ad": "İmamoğlu",
+   "enlem": 37.2577,
+   "boylam": 35.6613,
+   "arazi": {
+    "rakim_m": 80.4,
+    "tpi_500m_m": 1.7,
+    "tpi_2km_m": -1.4,
+    "tpi_5km_m": -5.8,
+    "egim_derece": 7.9,
+    "cevre_5km_en_alcak_m": 50.0,
+    "cevre_5km_en_yuksek_m": 181.4
+   },
+   "ortu": {
+    "noktada": "yerleşim",
+    "cevre_500m_yuzde": {
+     "yerleşim": 79.8,
+     "ağaç": 14.3,
+     "tarla": 4.4,
+     "çayır": 0.9,
+     "çalı": 0.6,
+     "çıplak": 0.1
+    }
+   }
+  },
+  "mersin": {
+   "ad": "Mersin (merkez)",
+   "enlem": 36.8005,
+   "boylam": 34.6338,
+   "arazi": {
+    "rakim_m": 8.2,
+    "tpi_500m_m": 1.5,
+    "tpi_2km_m": -1.2,
+    "tpi_5km_m": -9.8,
+    "egim_derece": 5.8,
+    "cevre_5km_en_alcak_m": 0.0,
+    "cevre_5km_en_yuksek_m": 110.4
+   },
+   "ortu": {
+    "noktada": "yerleşim",
+    "cevre_500m_yuzde": {
+     "yerleşim": 73.6,
+     "su": 12.7,
+     "ağaç": 8.6,
+     "çayır": 3.4,
+     "çıplak": 1.6,
+     "çalı": 0.0
+    }
+   }
+  },
+  "tarsus": {
+   "ad": "Tarsus",
+   "enlem": 36.9177,
+   "boylam": 34.892,
+   "arazi": {
+    "rakim_m": 24.5,
+    "tpi_500m_m": -1.1,
+    "tpi_2km_m": 3.1,
+    "tpi_5km_m": -5.2,
+    "egim_derece": 5.5,
+    "cevre_5km_en_alcak_m": 5.5,
+    "cevre_5km_en_yuksek_m": 147.9
+   },
+   "ortu": {
+    "noktada": "yerleşim",
+    "cevre_500m_yuzde": {
+     "yerleşim": 96.8,
+     "ağaç": 2.3,
+     "çayır": 0.7,
+     "tarla": 0.3,
+     "çıplak": 0.0
+    }
+   }
+  },
+  "egemen": {
+   "ad": "Egemen",
+   "enlem": 36.7988,
+   "boylam": 34.9479,
+   "arazi": {
+    "rakim_m": 3.6,
+    "tpi_500m_m": 0.9,
+    "tpi_2km_m": 1.5,
+    "tpi_5km_m": 1.8,
+    "egim_derece": 0.6,
+    "cevre_5km_en_alcak_m": -2.5,
+    "cevre_5km_en_yuksek_m": 22.6
+   },
+   "ortu": {
+    "noktada": "yerleşim",
+    "cevre_500m_yuzde": {
+     "tarla": 49.1,
+     "yerleşim": 28.0,
+     "çayır": 16.4,
+     "su": 2.4,
+     "ağaç": 1.9,
+     "çıplak": 1.5,
+     "çalı": 0.8,
+     "sulak alan": 0.0
+    }
+   }
+  },
+  "coplu": {
+   "ad": "Çöplü",
+   "enlem": 36.8024,
+   "boylam": 35.0914,
+   "arazi": {
+    "rakim_m": 4.4,
+    "tpi_500m_m": 0.7,
+    "tpi_2km_m": 0.7,
+    "tpi_5km_m": 0.9,
+    "egim_derece": 2.5,
+    "cevre_5km_en_alcak_m": 0.4,
+    "cevre_5km_en_yuksek_m": 15.8
+   },
+   "ortu": {
+    "noktada": "yerleşim",
+    "cevre_500m_yuzde": {
+     "tarla": 54.2,
+     "çayır": 23.6,
+     "yerleşim": 17.9,
+     "ağaç": 2.1,
+     "çıplak": 1.8,
+     "çalı": 0.4
+    }
+   }
+  },
+  "yaramis": {
+   "ad": "Yaramış",
+   "enlem": 36.8227,
+   "boylam": 35.0476,
+   "arazi": {
+    "rakim_m": 7.1,
+    "tpi_500m_m": 4.1,
+    "tpi_2km_m": 4.3,
+    "tpi_5km_m": 4.0,
+    "egim_derece": 1.4,
+    "cevre_5km_en_alcak_m": -1.0,
+    "cevre_5km_en_yuksek_m": 10.7
+   },
+   "ortu": {
+    "noktada": "yerleşim",
+    "cevre_500m_yuzde": {
+     "tarla": 45.4,
+     "çayır": 32.3,
+     "yerleşim": 8.4,
+     "çalı": 5.9,
+     "ağaç": 5.4,
+     "çıplak": 2.6,
+     "sulak alan": 0.0
+    }
+   }
+  },
+  "alifaki": {
+   "ad": "Alifakı",
+   "enlem": 36.8841,
+   "boylam": 34.9946,
+   "arazi": {
+    "rakim_m": 13.4,
+    "tpi_500m_m": 2.2,
+    "tpi_2km_m": 4.3,
+    "tpi_5km_m": 4.3,
+    "egim_derece": 4.3,
+    "cevre_5km_en_alcak_m": 0.2,
+    "cevre_5km_en_yuksek_m": 24.1
+   },
+   "ortu": {
+    "noktada": "yerleşim",
+    "cevre_500m_yuzde": {
+     "yerleşim": 28.6,
+     "tarla": 27.7,
+     "ağaç": 26.2,
+     "çayır": 13.3,
+     "çıplak": 3.5,
+     "çalı": 0.7
+    }
+   }
+  },
+  "yesiltepe": {
+   "ad": "Yeşiltepe",
+   "enlem": 36.8471,
+   "boylam": 34.8957,
+   "arazi": {
+    "rakim_m": 6.5,
+    "tpi_500m_m": 2.3,
+    "tpi_2km_m": 3.0,
+    "tpi_5km_m": 2.1,
+    "egim_derece": 2.0,
+    "cevre_5km_en_alcak_m": -2.0,
+    "cevre_5km_en_yuksek_m": 44.4
+   },
+   "ortu": {
+    "noktada": "yerleşim",
+    "cevre_500m_yuzde": {
+     "tarla": 41.8,
+     "yerleşim": 19.3,
+     "çayır": 18.3,
+     "ağaç": 18.2,
+     "çıplak": 1.8,
+     "çalı": 0.5
+    }
+   }
+  },
+  "bahsis": {
+   "ad": "Bahşiş",
+   "enlem": 36.8236,
+   "boylam": 34.8848,
+   "arazi": {
+    "rakim_m": 4.6,
+    "tpi_500m_m": 1.8,
+    "tpi_2km_m": 3.6,
+    "tpi_5km_m": 2.6,
+    "egim_derece": 0.4,
+    "cevre_5km_en_alcak_m": -3.5,
+    "cevre_5km_en_yuksek_m": 19.8
+   },
+   "ortu": {
+    "noktada": "ağaç",
+    "cevre_500m_yuzde": {
+     "yerleşim": 47.6,
+     "çayır": 20.1,
+     "tarla": 15.4,
+     "ağaç": 11.4,
+     "çıplak": 5.0,
+     "çalı": 0.5
+    }
+   }
+  },
+  "kulak": {
+   "ad": "Kulak",
+   "enlem": 36.7921,
+   "boylam": 34.8722,
+   "arazi": {
+    "rakim_m": 3.6,
+    "tpi_500m_m": 1.3,
+    "tpi_2km_m": 1.6,
+    "tpi_5km_m": 2.6,
+    "egim_derece": 1.1,
+    "cevre_5km_en_alcak_m": -3.9,
+    "cevre_5km_en_yuksek_m": 22.6
+   },
+   "ortu": {
+    "noktada": "yerleşim",
+    "cevre_500m_yuzde": {
+     "tarla": 52.0,
+     "çayır": 17.8,
+     "ağaç": 14.5,
+     "yerleşim": 12.9,
+     "çıplak": 2.3,
+     "çalı": 0.5
+    }
+   }
+  },
+  "tekelioren": {
+   "ad": "Tekeliören",
+   "enlem": 36.9676,
+   "boylam": 35.0005,
+   "arazi": {
+    "rakim_m": 32.5,
+    "tpi_500m_m": 3.5,
+    "tpi_2km_m": 2.8,
+    "tpi_5km_m": -1.7,
+    "egim_derece": 0.8,
+    "cevre_5km_en_alcak_m": 0.0,
+    "cevre_5km_en_yuksek_m": 117.2
+   },
+   "ortu": {
+    "noktada": "yerleşim",
+    "cevre_500m_yuzde": {
+     "tarla": 43.1,
+     "çayır": 29.9,
+     "ağaç": 16.8,
+     "yerleşim": 9.3,
+     "çalı": 0.5,
+     "çıplak": 0.4
+    }
+   }
+  },
+  "hacibozan": {
+   "ad": "Hacıbozan",
+   "enlem": 36.9351,
+   "boylam": 35.0074,
+   "arazi": {
+    "rakim_m": 21.2,
+    "tpi_500m_m": 2.6,
+    "tpi_2km_m": 3.2,
+    "tpi_5km_m": 2.1,
+    "egim_derece": 0.9,
+    "cevre_5km_en_alcak_m": 5.8,
+    "cevre_5km_en_yuksek_m": 42.3
+   },
+   "ortu": {
+    "noktada": "yerleşim",
+    "cevre_500m_yuzde": {
+     "tarla": 60.7,
+     "ağaç": 23.0,
+     "çayır": 7.8,
+     "yerleşim": 7.3,
+     "çalı": 0.9,
+     "çıplak": 0.2
+    }
+   }
+  },
+  "nemiroglu": {
+   "ad": "Nemiroğlu",
+   "enlem": 36.9185,
+   "boylam": 35.0126,
+   "arazi": {
+    "rakim_m": 16.1,
+    "tpi_500m_m": 3.0,
+    "tpi_2km_m": 2.9,
+    "tpi_5km_m": 1.6,
+    "egim_derece": 1.0,
+    "cevre_5km_en_alcak_m": 2.6,
+    "cevre_5km_en_yuksek_m": 35.9
+   },
+   "ortu": {
+    "noktada": "yerleşim",
+    "cevre_500m_yuzde": {
+     "tarla": 63.2,
+     "ağaç": 14.7,
+     "çayır": 12.1,
+     "yerleşim": 6.0,
+     "çalı": 2.4,
+     "çıplak": 1.6
+    }
+   }
+  },
+  "agzidelik": {
+   "ad": "Ağzıdelik",
+   "enlem": 36.8,
+   "boylam": 34.9765,
+   "arazi": {
+    "rakim_m": 4.0,
+    "tpi_500m_m": 1.5,
+    "tpi_2km_m": 1.8,
+    "tpi_5km_m": 1.9,
+    "egim_derece": 0.7,
+    "cevre_5km_en_alcak_m": -2.1,
+    "cevre_5km_en_yuksek_m": 13.8
+   },
+   "ortu": {
+    "noktada": "yerleşim",
+    "cevre_500m_yuzde": {
+     "tarla": 58.8,
+     "çayır": 23.0,
+     "ağaç": 9.6,
+     "yerleşim": 3.7,
+     "çıplak": 3.4,
+     "çalı": 1.3,
+     "sulak alan": 0.1
+    }
+   }
+  },
+  "kelahmet": {
+   "ad": "Kelahmet",
+   "enlem": 36.8187,
+   "boylam": 34.9791,
+   "arazi": {
+    "rakim_m": 5.1,
+    "tpi_500m_m": 1.0,
+    "tpi_2km_m": 2.0,
+    "tpi_5km_m": 2.1,
+    "egim_derece": 2.2,
+    "cevre_5km_en_alcak_m": -2.1,
+    "cevre_5km_en_yuksek_m": 13.8
+   },
+   "ortu": {
+    "noktada": "çayır",
+    "cevre_500m_yuzde": {
+     "tarla": 52.8,
+     "çayır": 15.5,
+     "ağaç": 12.1,
+     "yerleşim": 7.8,
+     "çalı": 6.6,
+     "çıplak": 5.1
+    }
+   }
+  },
+  "saglikli": {
+   "ad": "Sağlıklı",
+   "enlem": 37.0333,
+   "boylam": 34.9084,
+   "arazi": {
+    "rakim_m": 218.8,
+    "tpi_500m_m": -6.4,
+    "tpi_2km_m": -23.0,
+    "tpi_5km_m": 7.7,
+    "egim_derece": 13.8,
+    "cevre_5km_en_alcak_m": 48.4,
+    "cevre_5km_en_yuksek_m": 578.8
+   },
+   "ortu": {
+    "noktada": "yerleşim",
+    "cevre_500m_yuzde": {
+     "çayır": 44.1,
+     "ağaç": 22.9,
+     "yerleşim": 18.1,
+     "çalı": 8.3,
+     "tarla": 3.9,
+     "çıplak": 2.7
+    }
+   }
+  },
+  "ballica": {
+   "ad": "Ballıca",
+   "enlem": 36.9004,
+   "boylam": 35.0216,
+   "arazi": {
+    "rakim_m": 11.2,
+    "tpi_500m_m": 1.9,
+    "tpi_2km_m": 2.1,
+    "tpi_5km_m": 0.9,
+    "egim_derece": 1.7,
+    "cevre_5km_en_alcak_m": 1.2,
+    "cevre_5km_en_yuksek_m": 25.4
+   },
+   "ortu": {
+    "noktada": "yerleşim",
+    "cevre_500m_yuzde": {
+     "tarla": 50.5,
+     "ağaç": 24.3,
+     "yerleşim": 11.3,
+     "çayır": 8.5,
+     "çalı": 4.9,
+     "çıplak": 0.4
+    }
+   }
+  },
+  "erdemli": {
+   "ad": "Erdemli (Alata)",
+   "enlem": 36.6026,
+   "boylam": 34.3086,
+   "arazi": {
+    "rakim_m": 11.5,
+    "tpi_500m_m": 4.2,
+    "tpi_2km_m": 2.6,
+    "tpi_5km_m": -24.2,
+    "egim_derece": 4.7,
+    "cevre_5km_en_alcak_m": 0.0,
+    "cevre_5km_en_yuksek_m": 279.0
+   },
+   "ortu": {
+    "noktada": "yerleşim",
+    "cevre_500m_yuzde": {
+     "yerleşim": 72.4,
+     "su": 20.6,
+     "çayır": 3.2,
+     "ağaç": 1.9,
+     "çıplak": 1.9
+    }
+   }
+  },
+  "silifke": {
+   "ad": "Silifke",
+   "enlem": 36.3581,
+   "boylam": 33.9216,
+   "arazi": {
+    "rakim_m": 38.0,
+    "tpi_500m_m": -7.2,
+    "tpi_2km_m": -12.6,
+    "tpi_5km_m": -14.8,
+    "egim_derece": 4.0,
+    "cevre_5km_en_alcak_m": 0.1,
+    "cevre_5km_en_yuksek_m": 267.2
+   },
+   "ortu": {
+    "noktada": "çayır",
+    "cevre_500m_yuzde": {
+     "çayır": 71.9,
+     "ağaç": 16.2,
+     "yerleşim": 3.7,
+     "tarla": 3.5,
+     "çıplak": 2.9,
+     "çalı": 1.8
+    }
+   }
+  },
+  "mut": {
+   "ad": "Mut",
+   "enlem": 36.6341,
+   "boylam": 33.4492,
+   "arazi": {
+    "rakim_m": 316.3,
+    "tpi_500m_m": -6.3,
+    "tpi_2km_m": -11.8,
+    "tpi_5km_m": -42.4,
+    "egim_derece": 3.0,
+    "cevre_5km_en_alcak_m": 152.5,
+    "cevre_5km_en_yuksek_m": 648.5
+   },
+   "ortu": {
+    "noktada": "çayır",
+    "cevre_500m_yuzde": {
+     "çayır": 32.1,
+     "yerleşim": 32.1,
+     "ağaç": 28.6,
+     "çıplak": 5.3,
+     "tarla": 1.7,
+     "çalı": 0.3
+    }
+   }
+  },
+  "gulnar": {
+   "ad": "Gülnar",
+   "enlem": 36.3387,
+   "boylam": 33.399,
+   "arazi": {
+    "rakim_m": 961.4,
+    "tpi_500m_m": -14.9,
+    "tpi_2km_m": -35.8,
+    "tpi_5km_m": 21.0,
+    "egim_derece": 6.9,
+    "cevre_5km_en_alcak_m": 487.9,
+    "cevre_5km_en_yuksek_m": 1158.2
+   },
+   "ortu": {
+    "noktada": "yerleşim",
+    "cevre_500m_yuzde": {
+     "yerleşim": 63.1,
+     "çayır": 24.0,
+     "ağaç": 8.7,
+     "çıplak": 3.3,
+     "tarla": 0.8,
+     "çalı": 0.0
+    }
+   }
+  },
+  "anamur": {
+   "ad": "Anamur",
+   "enlem": 36.0717,
+   "boylam": 32.8332,
+   "arazi": {
+    "rakim_m": 20.8,
+    "tpi_500m_m": -2.1,
+    "tpi_2km_m": -16.6,
+    "tpi_5km_m": -40.6,
+    "egim_derece": 4.8,
+    "cevre_5km_en_alcak_m": -0.7,
+    "cevre_5km_en_yuksek_m": 695.1
+   },
+   "ortu": {
+    "noktada": "yerleşim",
+    "cevre_500m_yuzde": {
+     "yerleşim": 80.9,
+     "ağaç": 15.1,
+     "çayır": 2.3,
+     "tarla": 1.2,
+     "çıplak": 0.5,
+     "çalı": 0.0
+    }
+   }
+  },
+  "antakya": {
+   "ad": "Antakya",
+   "enlem": 36.1926,
+   "boylam": 36.168,
+   "arazi": {
+    "rakim_m": 164.4,
+    "tpi_500m_m": -53.6,
+    "tpi_2km_m": -77.0,
+    "tpi_5km_m": -70.4,
+    "egim_derece": 24.4,
+    "cevre_5km_en_alcak_m": 52.5,
+    "cevre_5km_en_yuksek_m": 616.3
+   },
+   "ortu": {
+    "noktada": "ağaç",
+    "cevre_500m_yuzde": {
+     "ağaç": 46.9,
+     "yerleşim": 36.9,
+     "çalı": 7.8,
+     "çayır": 6.6,
+     "çıplak": 1.8
+    }
+   }
+  },
+  "iskenderun": {
+   "ad": "İskenderun",
+   "enlem": 36.5855,
+   "boylam": 36.1569,
+   "arazi": {
+    "rakim_m": 1.0,
+    "tpi_500m_m": -3.0,
+    "tpi_2km_m": -3.6,
+    "tpi_5km_m": -33.2,
+    "egim_derece": 6.1,
+    "cevre_5km_en_alcak_m": 0.0,
+    "cevre_5km_en_yuksek_m": 449.7
+   },
+   "ortu": {
+    "noktada": "yerleşim",
+    "cevre_500m_yuzde": {
+     "yerleşim": 90.8,
+     "çayır": 4.9,
+     "ağaç": 2.4,
+     "su": 1.0,
+     "tarla": 0.5,
+     "çıplak": 0.2,
+     "çalı": 0.0
+    }
+   }
+  },
+  "dortyol": {
+   "ad": "Dörtyol",
+   "enlem": 36.8526,
+   "boylam": 36.2178,
+   "arazi": {
+    "rakim_m": 50.9,
+    "tpi_500m_m": -4.3,
+    "tpi_2km_m": -18.3,
+    "tpi_5km_m": -66.5,
+    "egim_derece": 0.5,
+    "cevre_5km_en_alcak_m": 0.8,
+    "cevre_5km_en_yuksek_m": 660.2
+   },
+   "ortu": {
+    "noktada": "ağaç",
+    "cevre_500m_yuzde": {
+     "ağaç": 69.2,
+     "yerleşim": 23.7,
+     "tarla": 5.3,
+     "çayır": 1.2,
+     "çıplak": 0.6,
+     "çalı": 0.1
+    }
+   }
+  },
+  "samandag": {
+   "ad": "Samandağ",
+   "enlem": 36.0754,
+   "boylam": 35.9708,
+   "arazi": {
+    "rakim_m": 3.6,
+    "tpi_500m_m": -1.4,
+    "tpi_2km_m": -6.0,
+    "tpi_5km_m": -52.5,
+    "egim_derece": 2.0,
+    "cevre_5km_en_alcak_m": -3.2,
+    "cevre_5km_en_yuksek_m": 445.8
+   },
+   "ortu": {
+    "noktada": "tarla",
+    "cevre_500m_yuzde": {
+     "ağaç": 34.8,
+     "çayır": 28.6,
+     "yerleşim": 19.7,
+     "tarla": 9.4,
+     "çalı": 3.9,
+     "çıplak": 3.7
+    }
+   }
+  },
+  "LTAF": {
+   "ad": "Adana Havalimanı",
+   "enlem": 36.989,
+   "boylam": 35.293,
+   "arazi": {
+    "rakim_m": 18.5,
+    "tpi_500m_m": -0.4,
+    "tpi_2km_m": -3.4,
+    "tpi_5km_m": -8.6,
+    "egim_derece": 0.6,
+    "cevre_5km_en_alcak_m": 0.0,
+    "cevre_5km_en_yuksek_m": 86.5
+   },
+   "ortu": {
+    "noktada": "yerleşim",
+    "cevre_500m_yuzde": {
+     "çayır": 61.1,
+     "yerleşim": 36.0,
+     "ağaç": 1.9,
+     "çalı": 0.4,
+     "tarla": 0.4,
+     "çıplak": 0.2
+    }
+   }
+  },
+  "LTAG": {
+   "ad": "İncirlik",
+   "enlem": 37.002,
+   "boylam": 35.426,
+   "arazi": {
+    "rakim_m": 62.5,
+    "tpi_500m_m": 0.7,
+    "tpi_2km_m": 1.9,
+    "tpi_5km_m": 0.7,
+    "egim_derece": 0.3,
+    "cevre_5km_en_alcak_m": 28.5,
+    "cevre_5km_en_yuksek_m": 133.3
+   },
+   "ortu": {
+    "noktada": "yerleşim",
+    "cevre_500m_yuzde": {
+     "çayır": 50.4,
+     "yerleşim": 49.5,
+     "çıplak": 0.1,
+     "tarla": 0.0
+    }
+   }
+  },
+  "LTDB": {
+   "ad": "Çukurova Havalimanı (Tarsus)",
+   "enlem": 36.8939,
+   "boylam": 35.07,
+   "arazi": {
+    "rakim_m": 5.9,
+    "tpi_500m_m": -0.3,
+    "tpi_2km_m": -1.1,
+    "tpi_5km_m": -2.5,
+    "egim_derece": 0.4,
+    "cevre_5km_en_alcak_m": 1.7,
+    "cevre_5km_en_yuksek_m": 21.6
+   },
+   "ortu": {
+    "noktada": "yerleşim",
+    "cevre_500m_yuzde": {
+     "çıplak": 47.8,
+     "çayır": 19.8,
+     "tarla": 17.9,
+     "yerleşim": 13.6,
+     "su": 0.9,
+     "ağaç": 0.0,
+     "sulak alan": 0.0
+    }
+   }
+  },
+  "LTDA": {
+   "ad": "Hatay Havalimanı",
+   "enlem": 36.361,
+   "boylam": 36.283,
+   "arazi": {
+    "rakim_m": 76.2,
+    "tpi_500m_m": -0.8,
+    "tpi_2km_m": -0.6,
+    "tpi_5km_m": -2.6,
+    "egim_derece": 0.2,
+    "cevre_5km_en_alcak_m": 73.4,
+    "cevre_5km_en_yuksek_m": 112.9
+   },
+   "ortu": {
+    "noktada": "çayır",
+    "cevre_500m_yuzde": {
+     "yerleşim": 30.2,
+     "çayır": 28.6,
+     "çıplak": 23.5,
+     "tarla": 14.9,
+     "çalı": 1.5,
+     "ağaç": 1.2,
+     "su": 0.1,
+     "sulak alan": 0.0
+    }
+   }
+  }
+ }
+}
