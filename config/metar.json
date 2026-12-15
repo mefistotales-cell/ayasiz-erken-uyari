@@ -1,0 +1,12 @@
+{
+  "aciklama": "Sapma düzeltmesi için METAR istasyonları (NOAA Aviation Weather Center). Koordinat ve rakım API yanıtından. 'noktalar': istasyonun ölçtüğü sapmanın uygulandığı Ayaz noktaları; yalnız aynı ilde ve istasyona 25 km'den yakın noktalar. Ölçüm kökeni MGM/DHMİ'dir; NOAA yeniden yayımlar. Ham METAR depoya yazılmaz, yalnız gece en düşük değeri tutulur.",
+  "istasyonlar": [
+    {"icao": "LTAF", "ad": "Adana Havalimanı", "il": "Adana", "enlem": 36.989, "boylam": 35.293, "rakim_m": 19, "noktalar": ["adana"]},
+    {"icao": "LTAG", "ad": "İncirlik", "il": "Adana", "enlem": 37.002, "boylam": 35.426, "rakim_m": 62, "noktalar": []},
+    {"icao": "LTDB", "ad": "Çukurova Havalimanı (Tarsus)", "il": "Mersin", "enlem": 36.8939, "boylam": 35.07, "rakim_m": 6, "noktalar": ["tarsus"]},
+    {"icao": "LTDA", "ad": "Hatay Havalimanı", "il": "Hatay", "enlem": 36.361, "boylam": 36.283, "rakim_m": 80, "noktalar": ["antakya"]}
+  ],
+  "en_az_gece": 5,
+  "pencere_gece": 14,
+  "en_az_gozlem": 12
+}

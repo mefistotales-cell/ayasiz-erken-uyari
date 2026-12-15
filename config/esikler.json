@@ -1,15 +1,40 @@
 {
   "aciklama": "Gece en düşük hava sıcaklığına (2 m, MET Norway tahmini) göre işletme eşikleri. 2 m'deki sıcaklık, bitki seviyesindeki sıcaklıktan genellikle yüksektir; açık ve rüzgârsız gecelerde fark büyür. Bu yüzden 0 °C'nin üstündeki değerler de 'orta' risk sayılır. Eşikler cukurovadefteri.com hava kutusundaki don ipucuyla (gece en düşük ≤ 2 °C) uyumludur. Ürüne ve gelişme dönemine özgü kritik eşikler, kaynaklı değerler bulununca 'urun_esikleri' altına eklenir; kaynaksız değer yazılmaz.",
   "seviyeler": [
-    {"id": "yuksek", "ad": "Yüksek", "en_cok_c": 0.0, "aciklama": "Gece en düşük sıcaklık 0 °C veya altında: don bekleniyor."},
-    {"id": "orta", "ad": "Orta", "en_cok_c": 2.0, "aciklama": "0 ile 2 °C arası: özellikle açık ve rüzgârsız gecede bitki seviyesinde don olabilir."},
-    {"id": "dusuk", "ad": "Düşük", "en_cok_c": null, "aciklama": "2 °C üstü: don beklenmiyor."}
+    {
+      "id": "yuksek",
+      "ad": "Yüksek",
+      "en_cok_c": 0.0,
+      "aciklama": "Gece en düşük sıcaklık 0 °C veya altında: don bekleniyor."
+    },
+    {
+      "id": "orta",
+      "ad": "Orta",
+      "en_cok_c": 2.0,
+      "aciklama": "0 ile 2 °C arası: özellikle açık ve rüzgârsız gecede bitki seviyesinde don olabilir."
+    },
+    {
+      "id": "dusuk",
+      "ad": "Düşük",
+      "en_cok_c": null,
+      "aciklama": "2 °C üstü: don beklenmiyor."
+    }
   ],
   "radyasyon_kosulu": {
     "aciklama": "En düşük sıcaklık saatinde bulutluluk ve rüzgâr düşükse yer yüzeyi daha çok soğur (radyasyon donu). Bu yalnızca bilgi işaretidir, seviyeyi değiştirmez.",
     "bulut_en_cok_yuzde": 30,
     "ruzgar_en_cok_ms": 2.0
   },
-  "gece_penceresi": {"baslangic_saat": 18, "bitis_saat": 9},
-  "urun_esikleri": []
+  "gece_penceresi": {
+    "baslangic_saat": 18,
+    "bitis_saat": 9
+  },
+  "urun_esikleri": [],
+  "ens": {
+    "aciklama": "ECMWF topluluk tahmini (50 üye) özeti. Güven, üyelerin %10 ile %90 yüzdelikleri arasındaki farka (yayılım) göre verilir: üyeler birbirine yakınsa tahmin daha güvenilirdir. 2 ve 4 °C sınırları modelleme seçimidir, kaynaklı eşik değildir; doğrulama arşivi biriktikçe gözden geçirilir.",
+    "guven_yayilim_c": {
+      "yuksek": 2.0,
+      "orta": 4.0
+    }
+  }
 }
