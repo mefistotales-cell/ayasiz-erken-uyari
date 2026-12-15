@@ -1,0 +1,88 @@
+{
+ "kaynak": "METAR (IEM arşivi ve aviationweather.gov); köken havalimanı meteoroloji istasyonu",
+ "istasyonlar": {
+  "LTAG": {
+   "2026-12-11": {
+    "en_dusuk_c": 7.0,
+    "saat": "20:50",
+    "gozlem": 30
+   },
+   "2026-12-12": {
+    "en_dusuk_c": 9.0,
+    "saat": "18:20",
+    "gozlem": 30
+   },
+   "2026-12-13": {
+    "en_dusuk_c": 10.0,
+    "saat": "23:50",
+    "gozlem": 29
+   },
+   "2026-12-14": {
+    "en_dusuk_c": 11.0,
+    "saat": "21:20",
+    "gozlem": 30
+   }
+  },
+  "LTDB": {
+   "2026-12-11": {
+    "en_dusuk_c": 8.0,
+    "saat": "18:20",
+    "gozlem": 29
+   },
+   "2026-12-12": {
+    "en_dusuk_c": 10.0,
+    "saat": "18:20",
+    "gozlem": 30
+   },
+   "2026-12-13": {
+    "en_dusuk_c": 10.0,
+    "saat": "22:20",
+    "gozlem": 29
+   },
+   "2026-12-14": {
+    "en_dusuk_c": 10.0,
+    "saat": "00:20",
+    "gozlem": 30
+   }
+  },
+  "LTAF": {
+   "2026-12-11": {
+    "en_dusuk_c": 7.0,
+    "saat": "23:50",
+    "gozlem": 29
+   },
+   "2026-12-12": {
+    "en_dusuk_c": 10.0,
+    "saat": "18:20",
+    "gozlem": 30
+   },
+   "2026-12-13": {
+    "en_dusuk_c": 10.0,
+    "saat": "00:50",
+    "gozlem": 30
+   },
+   "2026-12-14": {
+    "en_dusuk_c": 11.0,
+    "saat": "22:50",
+    "gozlem": 32
+   }
+  },
+  "LTDA": {
+   "2026-12-11": {
+    "en_dusuk_c": 4.0,
+    "saat": "22:50",
+    "gozlem": 15
+   },
+   "2026-12-12": {
+    "en_dusuk_c": 7.0,
+    "saat": "06:50",
+    "gozlem": 15
+   },
+   "2026-12-13": {
+    "en_dusuk_c": 9.0,
+    "saat": "22:50",
+    "gozlem": 15
+   }
+  }
+ }
+}
