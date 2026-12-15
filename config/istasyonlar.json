@@ -1,0 +1,21 @@
+{
+  "aciklama": "Don uyarısı noktaları. Koordinatlar TAGEM-DSİ 2017 Türkiye Ekim Dikim Rehberi istasyon listesinden (MGM istasyonları; AgroEngine deposu datasets/ekim/tagem_dsi_2017_istasyonlar.csv). Tarsus noktası cukurovadefteri.com hava kutusundaki Tarsus koordinatıdır. Kapsam: Adana, Mersin, Hatay.",
+  "noktalar": [
+    {"id": "adana", "ad": "Adana (merkez)", "il": "Adana", "enlem": 37.0002, "boylam": 35.3196, "rakim_m": 34, "kaynak": "MGM 17351"},
+    {"id": "ceyhan", "ad": "Ceyhan", "il": "Adana", "enlem": 37.0257, "boylam": 35.8171, "rakim_m": 36, "kaynak": "MGM 17960"},
+    {"id": "karaisali", "ad": "Karaisalı", "il": "Adana", "enlem": 37.25, "boylam": 35.0576, "rakim_m": 235, "kaynak": "MGM 17936"},
+    {"id": "karatas", "ad": "Karataş", "il": "Adana", "enlem": 36.5661, "boylam": 35.3866, "rakim_m": 9, "kaynak": "MGM 17981"},
+    {"id": "kozan", "ad": "Kozan", "il": "Adana", "enlem": 37.4394, "boylam": 35.821, "rakim_m": 123, "kaynak": "MGM 17908"},
+    {"id": "yumurtalik", "ad": "Yumurtalık", "il": "Adana", "enlem": 36.7748, "boylam": 35.7821, "rakim_m": 15, "kaynak": "MGM 17979"},
+    {"id": "mersin", "ad": "Mersin (merkez)", "il": "Mersin", "enlem": 36.8005, "boylam": 34.6338, "rakim_m": 8, "kaynak": "MGM 17340"},
+    {"id": "tarsus", "ad": "Tarsus", "il": "Mersin", "enlem": 36.9177, "boylam": 34.892, "rakim_m": null, "kaynak": "cukurovadefteri.com hava kutusu"},
+    {"id": "erdemli", "ad": "Erdemli (Alata)", "il": "Mersin", "enlem": 36.6026, "boylam": 34.3086, "rakim_m": 9, "kaynak": "MGM 17958"},
+    {"id": "silifke", "ad": "Silifke", "il": "Mersin", "enlem": 36.3581, "boylam": 33.9216, "rakim_m": 41, "kaynak": "MGM 17330"},
+    {"id": "mut", "ad": "Mut", "il": "Mersin", "enlem": 36.6341, "boylam": 33.4492, "rakim_m": 316, "kaynak": "MGM 17956"},
+    {"id": "anamur", "ad": "Anamur", "il": "Mersin", "enlem": 36.0717, "boylam": 32.8332, "rakim_m": 26, "kaynak": "MGM 17320"},
+    {"id": "antakya", "ad": "Antakya", "il": "Hatay", "enlem": 36.1926, "boylam": 36.168, "rakim_m": 178, "kaynak": "MGM 17372"},
+    {"id": "iskenderun", "ad": "İskenderun", "il": "Hatay", "enlem": 36.5855, "boylam": 36.1569, "rakim_m": 3, "kaynak": "MGM 17370"},
+    {"id": "dortyol", "ad": "Dörtyol", "il": "Hatay", "enlem": 36.8526, "boylam": 36.2178, "rakim_m": 52, "kaynak": "MGM 17962"},
+    {"id": "samandag", "ad": "Samandağ", "il": "Hatay", "enlem": 36.0754, "boylam": 35.9708, "rakim_m": 5, "kaynak": "MGM 17986"}
+  ]
+}
