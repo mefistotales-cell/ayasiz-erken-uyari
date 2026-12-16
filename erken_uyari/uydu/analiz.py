@@ -57,7 +57,7 @@ def analiz(lst, test):
 
     istasyon = {}
     for ist in ISTASYONLAR:
-        for uydu in ("terra", "aqua"):
+        for uydu in ("terra", "aqua", "noaa20", "noaa21"):
             lx, ly, fx, fy = [], [], [], []
             for kayit in lst:
                 if kayit["uydu"] != uydu or ist not in kayit["noktalar"]:

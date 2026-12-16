@@ -30,7 +30,7 @@ jobs:
           python-version: '3.12'
 
       - name: Bağımlılıklar
-        run: pip install --quiet eccodes pyhdf numpy
+        run: pip install --quiet eccodes pyhdf numpy h5py
 
       - name: Testler
         run: |
