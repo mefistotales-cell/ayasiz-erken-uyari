@@ -98,9 +98,9 @@ def cikar(yol, konumlar):
 
 
 def cikar_viirs(yol, konumlar, gunluk=None):
-    """VIIRS VJ121A1N / VJ221A1N (HDF5). Alanlar ada göre bulunur (LST_1KM, QC, View_Time, LST_err); ölçek ve boş
-    değer dosyanın kendi özniteliklerinden okunur. QC bit 0-1: 00 iyi, 01 başka kalite (LST hatası ≤ 2 K ise kabul),
-    10 bulut, 11 üretilmedi."""
+    """VIIRS VJ121A1N / VJ221A1N (HDF5). Alanlar ada göre bulunur (LST_1KM, QC, View_Time, varsa LST_err); ölçek ve boş
+    değer dosyanın kendi özniteliklerinden okunur. QC bit 0-1: 00 iyi, 01 başka kalite (yalnız LST hatası ≤ 2 K ise kabul;
+    hata alanı yoksa atılır), 10 bulut, 11 üretilmedi."""
     import h5py
     import numpy as np
     alan = {}
@@ -121,11 +121,18 @@ def cikar_viirs(yol, konumlar, gunluk=None):
             gecersiz = np.zeros(ham.shape, bool) if bos is None else (ham == float(np.ravel(bos)[0]))
             return np.where(gecersiz, np.nan, ham * olc + kay), d[()]
         lst, ham_lst = oku("LST_1KM")
+        alan_ozn = dict(alan["LST_1KM"].attrs)
         qc = alan["QC"][()].astype("int32")
         hata = oku("LST_err")[0] if "LST_err" in alan else None
         saat = oku("View_Time")[0] if "View_Time" in alan else None
     zorunlu = qc & 0b11
-    iyi = (ham_lst > 0) & ~np.isnan(lst) & ((zorunlu == 0) | ((zorunlu == 1) & (hata is not None) & (np.nan_to_num(hata, nan=99) <= 2)))
+    # Dosyada LST_err yoksa (VJ121A1N/VJ221A1N 002) yalnız "iyi" (00) pikseller alınır; "başka kalite" atılır.
+    kabul = (zorunlu == 0) if hata is None else ((zorunlu == 0) | ((zorunlu == 1) & (np.nan_to_num(hata, nan=99) <= 2)))
+    iyi = (ham_lst > 0) & ~np.isnan(lst) & kabul
+    if gunluk:
+        gunluk("viirs QC: iyi %d, başka %d, bulut %d, yok %d piksel; LST öznitelik %s" % (
+            int((zorunlu == 0).sum()), int((zorunlu == 1).sum()), int((zorunlu == 2).sum()), int((zorunlu == 3).sum()),
+            {k: str(v)[:20] for k, v in alan_ozn.items()}))
     c = np.where(iyi, lst - 273.15, np.nan)
     out = {}
     for nid, (r, s) in konumlar.items():
