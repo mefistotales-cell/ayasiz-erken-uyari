@@ -1,0 +1,5 @@
+# dosya              aralık_dk  UTC_saatler  dakika  günler(1=Pzt)
+# TTB istasyon okuması: yarım saatte bir (sayfa okuması; aynı ölçüm iki kez yazılmaz)
+ttb-istasyon.yml     25
+# Veri toplama: 12:35 ve 00:35 TSİ; kaçarsa en geç 11,5 saatte yakalanır
+veri-topla.yml       690        9,21         35

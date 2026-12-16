@@ -33,3 +33,34 @@ def test_gece_en_dusugu_ve_tekrar_yok(tmp_path):
     g = json.load(open(tmp_path / "gozlem" / "ttb_gece.json"))
     assert g["geceler"]["00204B79"]["2026-12-15"]["en_dusuk_c"] == pytest.approx(0.3)
     assert g["istasyonlar"]["00204B79"]["en_yakin_nokta"] == "hacibozan"
+
+
+def test_kalite_sicrama_ve_takili():
+    from datetime import datetime, timedelta
+    from erken_uyari import ttb
+    from erken_uyari.ortak import TR
+    b = datetime(2026, 12, 15, 18, tzinfo=TR)
+    l = [{"_z": b + timedelta(hours=i), "sicaklik_c": 5.0, "nem_yuzde": 80} for i in range(7)]
+    l[2] = dict(l[2], sicaklik_c=14.0, nem_yuzde=60)
+    ttb.kalite(l)
+    assert "sicrama" in l[2]["_kalite"] and "takili" not in l[6]["_kalite"]
+    l2 = [{"_z": b + timedelta(hours=i), "sicaklik_c": 5.0, "nem_yuzde": 80} for i in range(7)]
+    ttb.kalite(l2)
+    assert "takili" in l2[5]["_kalite"] and "takili" not in l2[4]["_kalite"]
+
+
+def test_sureklilik(tmp_path):
+    import json
+    from datetime import datetime, timedelta, timezone
+    from erken_uyari import ttb
+    from erken_uyari.ortak import TR
+    yol = tmp_path / "ttb.jsonl"
+    b = datetime(2026, 12, 15, 18, tzinfo=TR)
+    with open(yol, "w") as f:
+        for i in range(16):
+            f.write(json.dumps({"id": "A", "ad": "A", "zaman": (b + timedelta(hours=i)).isoformat(), "sicaklik_c": 5.0 - i * 0.1,
+                                "nem_yuzde": 80 + i}) + "\n")
+    s = ttb.sureklilik(str(yol), {"baslangic_saat": 18, "bitis_saat": 9}, datetime(2026, 12, 16, 7, 30, tzinfo=timezone.utc))
+    g = s["A"]["geceler"]["2026-12-15"]
+    assert g["sayilir"] and g["dilim"] == 4 and g["okuma"] == 16
+    assert s["A"]["durum"] == "tamam"

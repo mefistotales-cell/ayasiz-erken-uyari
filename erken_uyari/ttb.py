@@ -1,7 +1,7 @@
 """Tarsus Ticaret Borsası akıllı tarım istasyonları (iMetos 3.3, Pessl Instruments / FieldClimate).
 
 Borsanın herkese açık sayfası https://www.tarsustb.org.tr/akilli_tarim.php her istasyonun son ölçümünü sayfanın içinde
-(`let allStations = [...]`) yayınlar. Bu modül yalnız o sayfayı okur: saatte bir istek, başka uç nokta çağrılmaz.
+(`let allStations = [...]`) yayınlar. Bu modül yalnız o sayfayı okur: saatte iki istek (:04 ve :34), başka uç nokta çağrılmaz.
 Sayfanın robots.txt kuralı genel toplayıcılara izin verir (use=reference, ai-train=no); veri yapay zekâ eğitiminde
 kullanılmaz, yalnız don tahmininin doğrulanmasında ve kaynak gösterilerek bültende kullanılır.
 
@@ -83,25 +83,107 @@ def kaydet(cikti, istasyonlar):
                 except (ValueError, KeyError):
                     continue
     yeni = [s for s in istasyonlar if (s["id"], s["zaman"]) not in gorulen]
+    okundu = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    yeni = [dict(s, okundu=okundu) for s in yeni]
     with open(yol, "a", encoding="utf-8") as f:
         for s in yeni:
             f.write(json.dumps(s, ensure_ascii=False) + "\n")
     return yol, len(yeni)
 
 
-def gece_enkucukleri(yol, pencere):
-    """Saatlik kayıtlardan istasyon başına gece en düşüğü (METAR ile aynı gece tanımı ve eksik gece kuralı)."""
-    raporlar = []
+def okumalar(yol):
+    """Kayıttaki okumalar, istasyon başına zamana göre sıralı: {id: [kayıt, ...]}."""
+    g = {}
     with open(yol, encoding="utf-8") as f:
         for satir in f:
             try:
                 r = json.loads(satir)
-            except ValueError:
+                r["_z"] = datetime.fromisoformat(r["zaman"])
+            except (ValueError, KeyError):
                 continue
-            t = [v for v in (r.get("sicaklik_c"), r.get("saat_en_dusuk_c")) if v is not None]
-            if t:
-                raporlar.append({"icaoId": r["id"], "obsTime": datetime.fromisoformat(r["zaman"]).timestamp(), "temp": min(t)})
+            g.setdefault(r["id"], []).append(r)
+    for v in g.values():
+        v.sort(key=lambda r: r["_z"])
+    return g
+
+
+def kalite(liste):
+    """Her okumaya kalite işareti koyar (yerinde, `_kalite` listesi). Ölçüt WMO/NOAA temel denetimlerinin sade hâli:
+    - aralik:  sıcaklık −20…+50 °C dışı (Çukurova için fiziksel sınır),
+    - sicrama: önceki okumaya göre 90 dakika içinde 6 °C'den büyük değişim,
+    - takili:  sıcaklık ve nem art arda 6 farklı okumada hiç değişmemiş (sensör donmuş),
+    - saat_min: saatlik en düşük, anlık sıcaklıktan 5 °C'den fazla düşük (tek okuma hatası).
+    İşaretli okuma gece en düşüğüne girmez; kayıttan silinmez."""
+    seri = 1
+    for i, r in enumerate(liste):
+        k = []
+        t = r.get("sicaklik_c")
+        if t is None or not -20 <= t <= 50:
+            k.append("aralik")
+        if i:
+            o = liste[i - 1]
+            dk = (r["_z"] - o["_z"]).total_seconds() / 60
+            if t is not None and o.get("sicaklik_c") is not None and dk <= 90 and abs(t - o["sicaklik_c"]) > 6:
+                k.append("sicrama")
+            ayni = t == o.get("sicaklik_c") and r.get("nem_yuzde") == o.get("nem_yuzde")
+            seri = seri + 1 if ayni else 1
+        if seri >= 6:
+            k.append("takili")
+        m = r.get("saat_en_dusuk_c")
+        if m is not None and t is not None and t - m > 5:
+            k.append("saat_min")
+        r["_kalite"] = k
+    return liste
+
+
+def gece_enkucukleri(yol, pencere):
+    """Saatlik kayıtlardan istasyon başına gece en düşüğü (METAR ile aynı gece tanımı ve eksik gece kuralı).
+    Kalite denetiminden geçemeyen okumalar kullanılmaz; saatlik en düşük yalnız kendi işareti yoksa kullanılır."""
+    raporlar = []
+    for liste in okumalar(yol).values():
+        for r in kalite(liste):
+            if {"aralik", "sicrama", "takili"} & set(r["_kalite"]):
+                continue
+            t = [r["sicaklik_c"]] + ([r["saat_en_dusuk_c"]] if r.get("saat_en_dusuk_c") is not None and "saat_min" not in r["_kalite"] else [])
+            raporlar.append({"icaoId": r["id"], "obsTime": r["_z"].timestamp(), "temp": min(t)})
     return gozlem.gece_enkucukleri(raporlar, pencere, EN_AZ_GOZLEM)
+
+
+def sureklilik(yol, pencere, simdi, gece_sayisi=7):
+    """İstasyon başına ölçüm devamlılığı: son ölçümün yaşı, son 24 saatte kaç ayrı saatten ölçüm geldiği, en uzun boşluk
+    ve son gecelerde pencere kapsaması (16 saatlik pencerede kaç saat, dört dilimin kaçı, gece sayılır mı)."""
+    from datetime import timedelta
+    sonuc = {}
+    for iid, liste in okumalar(yol).items():
+        kalite(liste)
+        son = liste[-1]
+        gun24 = [r for r in liste if r["_z"] >= simdi - timedelta(hours=24)]
+        saatler24 = {r["_z"].astimezone(timezone.utc).replace(minute=0, second=0, microsecond=0) for r in gun24}
+        bosluk = 0.0
+        onceki = simdi - timedelta(hours=24)
+        for r in gun24 + [{"_z": simdi}]:
+            bosluk = max(bosluk, (r["_z"] - onceki).total_seconds() / 3600)
+            onceki = r["_z"]
+        geceler = {}
+        bugun = simdi.astimezone(TR).date()
+        for gun in range(1, gece_sayisi + 1):
+            g = bugun - timedelta(days=gun)
+            bas = datetime(g.year, g.month, g.day, pencere["baslangic_saat"], tzinfo=TR)
+            bit = bas + timedelta(hours=24 - pencere["baslangic_saat"] + pencere["bitis_saat"])
+            ic = [r for r in liste if bas <= r["_z"] <= bit and not ({"aralik", "sicrama", "takili"} & set(r["_kalite"]))]
+            if not ic and g < liste[0]["_z"].astimezone(TR).date() - timedelta(days=1):
+                continue  # kayıt başlamadan önceki geceler
+            dilim = {min(3, int((r["_z"] - bas).total_seconds() // (4 * 3600))) for r in ic}
+            geceler[g.isoformat()] = {"okuma": len(ic), "saat": len({r["_z"].replace(minute=0, second=0) for r in ic}),
+                                      "beklenen_saat": int((bit - bas).total_seconds() // 3600) + 1,
+                                      "dilim": len(dilim), "sayilir": len(ic) >= EN_AZ_GOZLEM and len(dilim) == 4}
+        sonuc[iid] = {"ad": son.get("ad"), "son_olcum": son["zaman"],
+                      "son_olcum_yas_dk": round((simdi - son["_z"]).total_seconds() / 60),
+                      "son_24s_saat": len(saatler24), "son_24s_en_uzun_bosluk_saat": round(bosluk, 1),
+                      "kalite_isaretli_24s": sum(1 for r in gun24 if r["_kalite"]),
+                      "geceler": geceler,
+                      "durum": "tamam" if (simdi - son["_z"]).total_seconds() <= 3 * 3600 else "ölçüm gelmiyor"}
+    return sonuc
 
 
 def calistir(cikti, html=None, simdi=None):
@@ -114,11 +196,15 @@ def calistir(cikti, html=None, simdi=None):
         nid, km = en_yakin_nokta(s["enlem"], s["boylam"], noktalar)
         ozet[s["id"]] = {"ad": s["ad"], "enlem": s["enlem"], "boylam": s["boylam"], "rakim_m": s["rakim_m"],
                          "en_yakin_nokta": nid, "uzaklik_km": km}
-    geceler = gece_enkucukleri(yol, ayar("esikler.json")["gece_penceresi"])
+    pencere = ayar("esikler.json")["gece_penceresi"]
+    geceler = gece_enkucukleri(yol, pencere)
+    sure = sureklilik(yol, pencere, simdi)
     yaz_json(os.path.join(cikti, "gozlem", "ttb_gece.json"),
              {"kaynak": KAYNAK, "guncelleme": simdi.strftime("%Y-%m-%dT%H:%MZ"), "istasyonlar": ozet,
-              "geceler": geceler, "son_olcum": {s["id"]: s for s in istasyonlar}})
-    return {"istasyon": len(istasyonlar), "yeni_kayit": yeni, "gece": sum(len(v) for v in geceler.values())}
+              "geceler": geceler, "son_olcum": {s["id"]: s for s in istasyonlar}, "sureklilik": sure,
+              "kalite_kurali": "aralik −20…50 °C, 90 dk'da 6 °C'den büyük sıçrama, 6 okuma takılı değer: gece en düşüğüne girmez"})
+    return {"istasyon": len(istasyonlar), "yeni_kayit": yeni, "gece": sum(len(v) for v in geceler.values()),
+            "olcum_gelmeyen": sorted(i for i, v in sure.items() if v["durum"] != "tamam")}
 
 
 def ayar_noktalar():
@@ -141,7 +227,7 @@ def main(argv=None):
     except Exception as e:
         sonuc, durum = None, {"durum": "hata", "hata": ("%s: %s" % (type(e).__name__, e))[:300]}
     durum["sure_sn"] = round(time.time() - bas)
-    saglik.gecmise_ekle(a.cikti, {"calisma": simdi.strftime("%Y-%m-%dT%H:%MZ"), "kaynaklar": {"ttb": durum}})
+    saglik.gecmise_ekle(a.cikti, {"calisma": simdi.strftime("%Y-%m-%dT%H:%MZ"), "kaynaklar": {"ttb": durum}}, saglik.TTB_GECMIS)
     print(json.dumps(durum, ensure_ascii=False))
     return 0 if sonuc is not None else 1
 

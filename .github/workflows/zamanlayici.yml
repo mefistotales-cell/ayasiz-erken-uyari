@@ -1,0 +1,33 @@
+name: Zamanlayıcı
+# Bu depodaki zamanlı işleri başlatır ve kaçanı yakalar (görev tablosu: .github/zamanlayici.txt, mantık: .github/zamanlayici.sh).
+#
+# NEDEN AYRI DOSYA: GitHub zamanlanmış çalışmayı, cron satırını en son değiştiren hesap adına başlatır. Bu satırı
+# depo sahibi (mefistotales-cell) GitHub web arayüzünden değiştirmezse zamanlama hiç tetiklenmeyebilir.
+# ETKİNLEŞTİRME (bir kez, depo sahibi): bu dosyayı GitHub'da açın, kalem simgesine basın, aşağıdaki cron satırında
+# '3,33' yazan yeri '4,34' yapın ve "Commit changes" ile main dalına kaydedin.
+# Sonraki değişiklikler betik ve tablo dosyasında yapılır; bu dosyaya dokunmak gerekmez.
+on:
+  schedule:
+    - cron: '3,33 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: zamanlayici
+  cancel-in-progress: true
+
+jobs:
+  baslat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - name: Zamanı gelen ve kaçan işleri başlat
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/zamanlayici.sh

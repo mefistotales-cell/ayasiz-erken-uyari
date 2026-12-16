@@ -19,6 +19,8 @@ ESIK_SAAT = {"met": 14, "ens": 14, "aifs": 14, "gefs": 14, "metar": 14, "lst": 1
 # Model koşusunun kendisi bu kadar eskiyse (başarılı çalışmaya rağmen yeni koşu gelmiyorsa) tazelik sorunu var.
 KOSU_ESIK_SAAT = {"ens": 30, "aifs": 30, "gefs": 24}
 GECMIS = "durum_gecmis.jsonl"
+# TTB saatlik iş akışı kendi dosyasına yazar: iki iş akışı aynı dosyaya eklerse veri dalında birleştirme çakışır.
+TTB_GECMIS = os.path.join("gozlem", "ttb_durum.jsonl")
 
 
 def _zaman(s):
@@ -28,23 +30,24 @@ def _zaman(s):
     return datetime.fromisoformat(s)
 
 
-def gecmise_ekle(cikti, durum):
+def gecmise_ekle(cikti, durum, dosya=GECMIS):
     """Bir çalışmanın durumunu (durum.json biçimi) geçmişe ekler."""
-    yol = os.path.join(cikti, GECMIS)
-    os.makedirs(cikti, exist_ok=True)
+    yol = os.path.join(cikti, dosya)
+    os.makedirs(os.path.dirname(yol), exist_ok=True)
     with open(yol, "a", encoding="utf-8") as f:
         f.write(json.dumps(durum, ensure_ascii=False, sort_keys=True) + "\n")
 
 
 def _gecmis(cikti):
-    yol = os.path.join(cikti, GECMIS)
     satirlar = []
-    if os.path.exists(yol):
-        for s in open(yol, encoding="utf-8"):
-            try:
-                satirlar.append(json.loads(s))
-            except ValueError:
-                continue
+    for dosya in (GECMIS, TTB_GECMIS):
+        yol = os.path.join(cikti, dosya)
+        if os.path.exists(yol):
+            for s in open(yol, encoding="utf-8"):
+                try:
+                    satirlar.append(json.loads(s))
+                except ValueError:
+                    continue
     # Geçmiş açılmadan önceki son çalışma durum.json'da
     yol_d = os.path.join(cikti, "durum.json")
     if os.path.exists(yol_d):
@@ -91,8 +94,18 @@ def ozet(cikti, simdi=None):
         if k["durum"] != "tamam":
             sorunlar.append(ad)
     eksik = [ad for ad in ESIK_SAAT if ad not in kaynaklar]
+    # İstasyonların kendisi (bizim toplayıcıdan bağımsız): ölçüm gönderiyor mu, geceler tamam mı
+    istasyonlar = {}
+    yol_t = os.path.join(cikti, "gozlem", "ttb_gece.json")
+    if os.path.exists(yol_t):
+        for iid, v in (json.load(open(yol_t, encoding="utf-8")).get("sureklilik") or {}).items():
+            gece = list(v.get("geceler", {}).values())
+            istasyonlar["TTB:" + iid] = {"ad": v.get("ad"), "durum": v.get("durum"), "son_olcum": v.get("son_olcum"),
+                                         "son_24s_saat": v.get("son_24s_saat"), "en_uzun_bosluk_saat": v.get("son_24s_en_uzun_bosluk_saat"),
+                                         "sayilan_gece": sum(1 for g in gece if g.get("sayilir")), "gece": len(gece)}
     sonuc = {"denetim": simdi.strftime("%Y-%m-%dT%H:%MZ"), "kaynaklar": dict(sorted(kaynaklar.items())),
-             "sorunlu": sorted(sorunlar), "hic_calismamis": eksik,
+             "sorunlu": sorted(sorunlar), "hic_calismamis": eksik, "istasyonlar": istasyonlar,
+             "olcum_gelmeyen_istasyon": sorted(i for i, v in istasyonlar.items() if v["durum"] != "tamam"),
              "aciklama": "son_basarili: kaynağın hatasız bittiği son çalışma (UTC). gecikmis: beklenen aralıkta başarılı "
                          "çalışma yok (zamanlanmış çalışma atlanmış olabilir). hata_suruyor: son çalışma hatalı. "
                          "eski_kosu: toplama başarılı ama model koşusu eski."}
@@ -109,6 +122,9 @@ def main(argv=None):
         print("%-6s %-16s son başarılı %s (%s sa önce), 7 günde %d çalışma / %d hata%s" % (
             ad, k["durum"], k["son_basarili"], k["yas_saat"], k["calisma_7g"], k["hata_7g"],
             ("; son hata: %s" % k["son_hata"]["hata"]) if k["son_hata"] else ""))
+    for i, v in s["istasyonlar"].items():
+        print("%-14s %-15s son ölçüm %s, son 24 saatte %s saat, en uzun boşluk %s sa, sayılan gece %d/%d" % (
+            i, v["durum"], v["son_olcum"], v["son_24s_saat"], v["en_uzun_bosluk_saat"], v["sayilan_gece"], v["gece"]))
     return 1 if s["sorunlu"] else 0
 
 

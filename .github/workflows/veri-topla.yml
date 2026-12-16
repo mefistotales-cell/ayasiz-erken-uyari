@@ -5,9 +5,7 @@ name: Ayaz veri toplama
 # Veri yalnız `veri` dalına yazılır (kod dalıyla çakışmaz). Kaynaklar bağımsızdır: biri hata verirse diğerleri
 # toplanır ve hata veri/durum.json'a yazılır. AgroEngine sunucusuna ve siteye dokunmaz.
 on:
-  schedule:
-    # 12:35 ve 00:35 TSİ: ECMWF 00/12 UTC koşuları yayımlandıktan, gecenin METAR ölçümleri tamamlandıktan sonra
-    - cron: '35 9,21 * * *'
+  # Zamanlamayı .github/workflows/zamanlayici.yml yapar (bkz. .github/zamanlayici.txt)
   workflow_dispatch:
 
 permissions:
