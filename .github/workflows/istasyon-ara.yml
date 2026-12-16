@@ -26,15 +26,22 @@ jobs:
                   print(r["USAF"], r["WBAN"], r["CTRY"], r["STATION NAME"], la, lo, r["ELEV(M)"], r["BEGIN"], r["END"], sep=" | ")
           PY
           grep -i "17645\|TIGEM\|HTTG" liste.txt || echo "17645 / TIGEM listede yok"
-      - name: Güncel veri var mı (yanıt koduyla)
+      - name: OGIMET ile raporlayan bölge istasyonları
         run: |
-          for id in 17340099999 17330099999 17320099999 17352099999 17370099999 17372599999 17355099999; do
-            u="https://www.ncei.noaa.gov/data/global-hourly/access/2026/${id}.csv"
-            k=$(curl -sL -m 60 -o g.csv -w "%{http_code}" "$u"); echo "ISD $id: HTTP $k, $(wc -l < g.csv) satır, son: $(tail -1 g.csv | cut -c1-60)"
-            u="https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations=${id}&startDate=2026-12-10&endDate=2026-12-16&format=csv&dataTypes=TMP"
-            k=$(curl -sL -m 60 -o a.csv -w "%{http_code}" "$u"); echo "API $id: HTTP $k, $(wc -l < a.csv) satır, son: $(tail -1 a.csv | cut -c1-80)"
-          done | tee -a "$GITHUB_STEP_SUMMARY"
-          for b in 17340 17370 17372; do
-            k=$(curl -sL -m 60 -o o.txt -w "%{http_code}" "https://www.ogimet.com/cgi-bin/getsynop?block=${b}&begin=202612150000&end=202612160600")
-            echo "OGIMET $b: HTTP $k, $(wc -l < o.txt) satır: $(head -2 o.txt | cut -c1-120)"
-          done | tee -a "$GITHUB_STEP_SUMMARY"
+          curl -sSfL -m 120 https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv -o isd.csv
+          curl -sL -m 120 -o tur.txt "https://www.ogimet.com/cgi-bin/getsynop?begin=202612150000&end=202612160600&state=Tur"
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import csv, collections
+          yer = {}
+          for r in csv.DictReader(open("isd.csv", encoding="latin-1")):
+              if r["CTRY"] == "TU" and r["USAF"].startswith("17") and r["LAT"] and r["LON"]:
+                  yer[r["USAF"][:5]] = (r["STATION NAME"], float(r["LAT"]), float(r["LON"]), r["ELEV(M)"])
+          say = collections.Counter(l.split(",")[0] for l in open("tur.txt") if l[:2] == "17")
+          print("toplam Türkiye istasyonu (OGIMET, 30 saat):", len(say))
+          for k, n in sorted(say.items()):
+              y = yer.get(k)
+              if y and 35.7 <= y[1] <= 37.8 and 32.4 <= y[2] <= 36.8:
+                  print(k, y[0], y[1], y[2], y[3], "rapor:", n)
+              elif not y:
+                  print(k, "(konum ISD listesinde yok)", "rapor:", n)
+          PY
