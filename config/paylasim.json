@@ -8,6 +8,7 @@
     {"yol": "dogrulama/istasyon_kalite.json", "tur": "olcum", "sema": 1, "aciklama": "İstasyon sınıfları (A/B/C/yeni)"},
     {"yol": "dogrulama/mikroklima.json", "tur": "dogrulama", "sema": 1, "aciklama": "İstasyon-model yerel farkları"},
     {"yol": "dogrulama/uzun_test.json", "tur": "dogrulama", "sema": 1, "aciklama": "Kurala göre dönemli uzun test"},
+    {"yol": "dogrulama/calisma_raporu.json", "tur": "dogrulama", "sema": 1, "aciklama": "Her çalışmanın raporu: kaynak sağlığı, veri yaşı, ölçüm sayısı, hata, kaynak başına doğruluk"},
     {"yol": "gozlem/metar_gece.json", "tur": "olcum", "sema": 1, "aciklama": "METAR gece en düşükleri (türetilmiş)"},
     {"yol": "gozlem/synop_gece.json", "tur": "olcum", "sema": 1, "aciklama": "MGM SYNOP gece en düşükleri (türetilmiş; ham rapor yok)"},
     {"yol": "gozlem/ttb_gece.json", "tur": "olcum", "sema": 1, "aciklama": "TTB istasyonları gece en düşükleri"},

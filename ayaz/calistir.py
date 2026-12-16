@@ -161,6 +161,9 @@ def istasyon_durumu(topluluk_dizini, simdi):
                       "durum": "tamam" if yas <= 3 else "ölçüm gelmiyor",
                       "son_24s_saat": s.get("son_24s_saat"), "en_uzun_bosluk_saat": s.get("son_24s_en_uzun_bosluk_saat"),
                       "kesinti_sayisi": s.get("kesinti_sayisi", 0), "suren_kesinti_baslangic": k[0]["baslangic"] if k else None})
+        c = (d.get("cihaz") or {}).get(iid) or {}
+        liste[-1].update({a: c[a] for a in ("teshis", "son_haberlesme", "pil_mv") if c.get(a) is not None})
+        liste[-1] = {a: v for a, v in liste[-1].items() if v is not None}
     return {"kaynak": TTB_KAYNAK["url"], "guncelleme": d.get("guncelleme"), "istasyonlar": liste}
 
 

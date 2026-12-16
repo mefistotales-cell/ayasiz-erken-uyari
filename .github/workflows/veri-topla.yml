@@ -63,6 +63,12 @@ jobs:
           cat saglik.txt
           echo "SAGLIK_SORUNU=$s" >> "$GITHUB_ENV"
 
+      - name: Çalışma raporu
+        run: |
+          # Kaynak sağlığı, veri yaşı, ölçüm sayısı, hata ve doğruluk (dogrulama/calisma_raporu.json, .md; geçmiş eklenir)
+          python3 -E -s -B -m erken_uyari.rapor --cikti .veri > rapor.md
+          cat rapor.md >> "$GITHUB_STEP_SUMMARY"
+
       - name: İşle ve gönder
         run: |
           # paylasim.json: öteki programların okuyacağı sözleşme (şema, tazelik, sha256)

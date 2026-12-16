@@ -87,5 +87,20 @@ def test_sayfa_bos_gelince_yeniden_okunur(monkeypatch):
     sayfalar = iter([_sayfa([_ist(z, None)]), _sayfa([_ist(z, 13.5)])])
     monkeypatch.setattr(ttb, "sayfa_getir", lambda: next(sayfalar))
     bekleme = []
-    k = ttb.sayfa_oku(bekle=bekleme.append)
+    k, _ = ttb.sayfa_oku(bekle=bekleme.append)
     assert k[0]["sicaklik_c"] == 13.5 and bekleme == [ttb.BEKLE_SN]
+
+
+def test_teshis_haberlesme_ve_veri():
+    simdi = datetime(2026, 12, 16, 18, 0, tzinfo=TR)
+    eski, yeni = (simdi - timedelta(hours=12)).isoformat(), (simdi - timedelta(minutes=5)).isoformat()
+    assert ttb.teshis({"son_veri": yeni, "son_haberlesme": yeni}, simdi) == "tamam"
+    assert ttb.teshis({"son_veri": eski, "son_haberlesme": yeni}, simdi).startswith("cihaz haberleşiyor")
+    assert ttb.teshis({"son_veri": eski, "son_haberlesme": eski}, simdi).startswith("cihaz haberleşmiyor")
+
+
+def test_cihaz_bilgisi_sicaklik_bos_olsa_da():
+    z = datetime(2026, 12, 16, 5, 45, tzinfo=TR)
+    i = dict(_ist(z, None), last_communication="2026-12-16 05:52:46", battery=None)
+    c = ttb.cihaz_bilgisi(_sayfa([i]))["00204B79"]
+    assert c["son_haberlesme"] == "2026-12-16T05:52:46+03:00" and "pil_mv" not in c

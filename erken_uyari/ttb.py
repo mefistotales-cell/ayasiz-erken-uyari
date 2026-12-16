@@ -61,6 +61,39 @@ def ayikla(html):
     return cikti
 
 
+def cihaz_bilgisi(html):
+    """Sayfadaki her istasyonun cihaz bilgisi (sıcaklığı boş olsa da): son veri, son haberleşme, pil ve panel gerilimi."""
+    m = re.search(r"let\s+allStations\s*=\s*(\[.*?\]);", html, re.S)
+    cikti = {}
+    for s in json.loads(m.group(1)) if m else []:
+        if not s.get("id"):
+            continue
+        k = {}
+        for alan, ad in (("max_date", "son_veri"), ("last_communication", "son_haberlesme")):
+            try:
+                k[ad] = datetime.strptime(s[alan], "%Y-%m-%d %H:%M:%S").replace(tzinfo=TR).isoformat()
+            except (KeyError, TypeError, ValueError):
+                pass
+        for alan, ad in (("battery", "pil_mv"), ("solar_panel", "panel_mv")):
+            if _sayi(s.get(alan)) is not None:
+                k[ad] = s[alan]
+        cikti[s["id"]] = k
+    return cikti
+
+
+def teshis(cihaz, simdi):
+    """Kesinti türü: cihaz hâlâ haberleşiyorsa sorun algılayıcı ya da kayıttadır; haberleşme de kesikse enerji ya da
+    bağlantı. Kaynak sayfanın verdiği zamanlardan çıkarılır; kesin neden ancak yerinde bakımla anlaşılır."""
+    def yas(k):
+        return (simdi - datetime.fromisoformat(cihaz[k])).total_seconds() / 3600 if cihaz.get(k) else None
+    v, h = yas("son_veri"), yas("son_haberlesme")
+    if v is not None and v <= KESINTI_SAAT:
+        return "tamam"
+    if h is not None and h <= KESINTI_SAAT:
+        return "cihaz haberleşiyor, ölçüm gelmiyor: algılayıcı ya da kayıt sorunu olası"
+    return "cihaz haberleşmiyor: enerji (pil, panel) ya da bağlantı kesintisi olası, yerinde bakım gerekir"
+
+
 def _km(a, b, c, d):
     return 6371 * 2 * math.asin(math.sqrt(math.sin(math.radians(c - a) / 2) ** 2 + math.cos(math.radians(a)) *
                                           math.cos(math.radians(c)) * math.sin(math.radians(d - b) / 2) ** 2))
@@ -188,18 +221,26 @@ YENIDEN_DENE, BEKLE_SN = 2, 90
 def sayfa_oku(bekle=time.sleep):
     """Sayfa istasyonların sıcaklığını geçici olarak null verebilir (saat başı yükleme anı). Hiç ölçüm yoksa
     BEKLE_SN saniye arayla YENIDEN_DENE kez daha okunur; ölçümü olan okuma yoksa en son okuma döner."""
-    istasyonlar = ayikla(sayfa_getir())
+    html = sayfa_getir()
+    istasyonlar = ayikla(html)
     for _ in range(YENIDEN_DENE):
         if istasyonlar:
             break
         bekle(BEKLE_SN)
-        istasyonlar = ayikla(sayfa_getir())
-    return istasyonlar
+        html = sayfa_getir()
+        istasyonlar = ayikla(html)
+    return istasyonlar, html
 
 
 def calistir(cikti, html=None, simdi=None):
     simdi = simdi or datetime.now(timezone.utc)
-    istasyonlar = ayikla(html) if html is not None else sayfa_oku()
+    if html is None:
+        istasyonlar, html = sayfa_oku()
+    else:
+        istasyonlar = ayikla(html)
+    cihaz = cihaz_bilgisi(html)
+    for iid, c in cihaz.items():
+        c["teshis"] = teshis(c, simdi)
     yol, yeni = kaydet(cikti, istasyonlar)
     noktalar = ayar_noktalar()
     # Sayfa bir istasyonu o an boş (sıcaklık null) verirse istasyon listeden düşmesin: kayıttaki son okuması kullanılır.
@@ -216,7 +257,7 @@ def calistir(cikti, html=None, simdi=None):
     sure = sureklilik(yol, pencere, simdi)
     yaz_json(os.path.join(cikti, "gozlem", "ttb_gece.json"),
              {"kaynak": KAYNAK, "guncelleme": simdi.strftime("%Y-%m-%dT%H:%MZ"), "istasyonlar": ozet,
-              "geceler": geceler, "son_olcum": son, "sureklilik": sure,
+              "geceler": geceler, "son_olcum": son, "sureklilik": sure, "cihaz": cihaz,
               "kalite_kurali": "aralik −20…50 °C, 90 dk'da 6 °C'den büyük sıçrama, 6 okuma takılı değer: gece en düşüğüne girmez"})
     return {"istasyon": len(son), "sayfada_olcumlu": len(istasyonlar), "yeni_kayit": yeni, "gece": sum(len(v) for v in geceler.values()),
             "olcum_gelmeyen": sorted(i for i, v in sure.items() if v["durum"] != "tamam")}
