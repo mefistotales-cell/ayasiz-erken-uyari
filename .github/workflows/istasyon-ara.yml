@@ -26,6 +26,13 @@ jobs:
                   print(r["USAF"], r["WBAN"], r["CTRY"], r["STATION NAME"], la, lo, r["ELEV(M)"], r["BEGIN"], r["END"], sep=" | ")
           PY
           grep -i "17645\|TIGEM\|HTTG" liste.txt || echo "17645 / TIGEM listede yok"
+      - name: Bilinmeyen istasyonların adı
+        run: |
+          for i in 17345 17371 17572; do
+            curl -sL -m 60 "https://www.ogimet.com/cgi-bin/gsynres?ind=${i}&ndays=1&ano=2026&mes=12&day=16&hora=06&lang=en" -o s.html
+            echo "$i: $(grep -oiE '(Latitude|Lat)[^<]{0,80}|<h[1-4][^>]*>[^<]{0,120}' s.html | head -4 | tr '\n' ' ')"
+          done | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: OGIMET ile raporlayan bölge istasyonları
         run: |
           curl -sSfL -m 120 https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv -o isd.csv
