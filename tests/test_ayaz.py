@@ -1,5 +1,6 @@
 """Ayaz (don ve kuraklık bülteni): ağsız birim testleri."""
 import math
+import json
 from datetime import date, datetime, timedelta, timezone
 
 import pytest
@@ -200,3 +201,22 @@ def test_kaynak_uyumu():
     assert u["guven"] == "yuksek" and u["fark_c"] == 1.3 and "ecmwf_aifs_anlik" in u
     u = topluluk.uyum({"en_dusuk_c": -2.0}, {"p50_c": 3.0}, {})
     assert u["guven"] == "dusuk" and u["celiski"]
+
+
+def test_olcum_guncelle_yalniz_olcumu_degistirir(tmp_path):
+    from ayaz import olcum_guncelle
+    (tmp_path / "gozlem").mkdir()
+    simdi = datetime(2026, 12, 16, 9, 0, tzinfo=TR)
+    (tmp_path / "gozlem" / "ttb_gece.json").write_text(json.dumps({
+        "istasyonlar": {"X": {"ad": "Hacıbozan", "en_yakin_nokta": "hacibozan", "uzaklik_km": 1.1, "rakim_m": 12.7}},
+        "geceler": {"X": {"2026-12-15": {"en_dusuk_c": 1.5, "saat": "06:00", "gozlem": 15}}},
+        "son_olcum": {"X": {"zaman": "2026-12-16T08:00:00+03:00", "sicaklik_c": 9.2}}}), encoding="utf-8")
+    b = {"uretildi": "u", "kaynaklar": [{"url": "a"}],
+         "iller": [{"il": "Mersin", "noktalar": [{"id": "hacibozan", "don": {"x": 1}, "olcum": [{"eski": 1}]}]}]}
+    assert olcum_guncelle.guncelle(b, str(tmp_path), simdi) == 1
+    n = b["iller"][0]["noktalar"][0]
+    assert n["don"] == {"x": 1} and b["uretildi"] == "u"
+    assert n["olcum"][0]["son"]["sicaklik_c"] == 9.2 and n["olcum"][0]["son_gece"]["gece"] == "2026-12-15"
+    assert len(b["kaynaklar"]) == 2
+    olcum_guncelle.guncelle(b, str(tmp_path), simdi)
+    assert len(b["kaynaklar"]) == 2 and len(n["olcum"]) == 1
