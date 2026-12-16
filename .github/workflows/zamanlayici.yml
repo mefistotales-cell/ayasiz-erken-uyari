@@ -8,7 +8,7 @@ name: Zamanlayıcı
 # Sonraki değişiklikler betik ve tablo dosyasında yapılır; bu dosyaya dokunmak gerekmez.
 on:
   schedule:
-    - cron: '3,33 * * * *'
+    - cron: '4,34 * * * *'
   workflow_dispatch:
 
 permissions:
