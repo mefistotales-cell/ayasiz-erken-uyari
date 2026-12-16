@@ -1,0 +1,109 @@
+{
+ "surum": 1,
+ "uretici": "ayaz",
+ "uretim": "2026-12-16T11:30Z",
+ "dosyalar": [
+  {
+   "yol": "durum.json",
+   "tur": "durum",
+   "sema": 1,
+   "aciklama": "Son toplama çalışması, kaynak başına sonuç",
+   "degisti": "2026-12-16T11:30Z",
+   "sha256": "18604c6cb669ae9cdfe89c4506f51b65accbf792286528660fe926975d14603d",
+   "boyut": 800
+  },
+  {
+   "yol": "dogrulama/saglik.json",
+   "tur": "durum",
+   "sema": 1,
+   "aciklama": "Kaynak başına son başarılı çalışma, gecikme",
+   "degisti": "2026-12-16T11:30Z",
+   "sha256": "c9f801ce781be17edac317a7e18a011cd220d26b12ed237dd7b3690b5f057e4c",
+   "boyut": 3976
+  },
+  {
+   "yol": "dogrulama/ozet.json",
+   "tur": "dogrulama",
+   "sema": 1,
+   "aciklama": "Tahmin-gerçekleşme ölçütleri",
+   "degisti": "2026-12-16T11:30Z",
+   "sha256": "fbb2cbf0527721997fc0dced909fd8553c93f46e76f69127c6640f7607ffea36",
+   "boyut": 1955
+  },
+  {
+   "yol": "dogrulama/istasyon_kalite.json",
+   "tur": "olcum",
+   "sema": 1,
+   "aciklama": "İstasyon sınıfları (A/B/C/yeni)",
+   "degisti": "2026-12-16T11:30Z",
+   "sha256": "337303ac6428147f6d2061f69d1741f7fc3952d03450af5190646ceaeca1b36a",
+   "boyut": 3411
+  },
+  {
+   "yol": "dogrulama/mikroklima.json",
+   "tur": "dogrulama",
+   "sema": 1,
+   "aciklama": "İstasyon-model yerel farkları",
+   "degisti": "2026-12-16T11:30Z",
+   "sha256": "ba9fae2a12921c55dd706f0c5753b6ba3ff65c84b5ec62b337ebbb0348cda3f5",
+   "boyut": 393
+  },
+  {
+   "yol": "dogrulama/uzun_test.json",
+   "tur": "dogrulama",
+   "sema": 1,
+   "aciklama": "Kurala göre dönemli uzun test",
+   "degisti": "2026-12-16T11:30Z",
+   "sha256": "b3c0f3c8b47d687dcd3b0bbbd90a608915566b47499835e9c03c66e50b810771",
+   "boyut": 1004
+  },
+  {
+   "yol": "gozlem/metar_gece.json",
+   "tur": "olcum",
+   "sema": 1,
+   "aciklama": "METAR gece en düşükleri (türetilmiş)",
+   "degisti": "2026-12-16T11:30Z",
+   "sha256": "2f356ee43491dc9114538a3d19b41728a8f874ba255ca3c6753ba45d9ba0187d",
+   "boyut": 1831
+  },
+  {
+   "yol": "gozlem/synop_gece.json",
+   "tur": "olcum",
+   "sema": 1,
+   "aciklama": "MGM SYNOP gece en düşükleri (türetilmiş; ham rapor yok)",
+   "degisti": "2026-12-16T11:30Z",
+   "sha256": "6ce70ef014b3c2d82278d28ea73613df315fc540fd6df0d58a40e1832932aa1a",
+   "boyut": 1078
+  },
+  {
+   "yol": "gozlem/ttb_gece.json",
+   "tur": "olcum",
+   "sema": 1,
+   "aciklama": "TTB istasyonları gece en düşükleri",
+   "degisti": "2026-12-16T11:30Z",
+   "sha256": "a5c427d2f5896c1dde0459e7f39c7e994cf8e20bbf4c85aa9ab9bf40598db92c",
+   "boyut": 6649
+  },
+  {
+   "yol": "uydu/lst_gece.jsonl",
+   "tur": "uydu",
+   "sema": 1,
+   "aciklama": "Uydu yüzey sıcaklığı gece değerleri",
+   "degisti": "2026-12-16T11:30Z",
+   "sha256": "9b9861de5f7caf5489d7d9648dca3ebd7408a2587d0601bc77c907f2d4c8a673",
+   "boyut": 6165
+  }
+ ],
+ "saglik": {
+  "aifs": "tamam",
+  "ens": "tamam",
+  "gefs": "tamam",
+  "kayit": "tamam",
+  "lst": "tamam",
+  "met": "tamam",
+  "metar": "tamam",
+  "synop": "tamam",
+  "ttb": "tamam"
+ },
+ "kural_izi": "06e58db66cf6"
+}

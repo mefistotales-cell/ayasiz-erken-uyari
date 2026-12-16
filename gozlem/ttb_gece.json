@@ -5,7 +5,7 @@
   "kaynak_turu": "olcum",
   "kullanim": "istasyonun ölçtüğü hava sıcaklığı, nem, yağış, rüzgâr, yaprak ıslaklığı, toprak nemi"
  },
- "guncelleme": "2026-12-16T11:21Z",
+ "guncelleme": "2026-12-16T11:30Z",
  "istasyonlar": {
   "00212B8D": {
    "ad": "Verimli İklim İstasyonu",
@@ -183,9 +183,9 @@
   "00212B8D": {
    "ad": "Verimli İklim İstasyonu",
    "son_olcum": "2026-12-16T14:00:01+03:00",
-   "son_olcum_yas_dk": 22,
+   "son_olcum_yas_dk": 30,
    "son_24s_saat": 4,
-   "son_24s_en_uzun_bosluk_saat": 17.6,
+   "son_24s_en_uzun_bosluk_saat": 17.5,
    "kalite_isaretli_24s": 2,
    "geceler": {
     "2026-12-15": {
@@ -201,9 +201,9 @@
   "00204B2B": {
    "ad": "Ali Efendioğlu",
    "son_olcum": "2026-12-16T14:00:01+03:00",
-   "son_olcum_yas_dk": 22,
+   "son_olcum_yas_dk": 30,
    "son_24s_saat": 4,
-   "son_24s_en_uzun_bosluk_saat": 17.6,
+   "son_24s_en_uzun_bosluk_saat": 17.5,
    "kalite_isaretli_24s": 2,
    "geceler": {
     "2026-12-15": {
@@ -219,9 +219,9 @@
   "00204B79": {
    "ad": "Hacıbozan",
    "son_olcum": "2026-12-16T05:45:16+03:00",
-   "son_olcum_yas_dk": 517,
+   "son_olcum_yas_dk": 525,
    "son_24s_saat": 1,
-   "son_24s_en_uzun_bosluk_saat": 15.4,
+   "son_24s_en_uzun_bosluk_saat": 15.2,
    "kalite_isaretli_24s": 0,
    "geceler": {
     "2026-12-15": {
@@ -237,9 +237,9 @@
   "00204B86": {
    "ad": "Camilimanda",
    "son_olcum": "2026-12-16T14:00:01+03:00",
-   "son_olcum_yas_dk": 22,
+   "son_olcum_yas_dk": 30,
    "son_24s_saat": 4,
-   "son_24s_en_uzun_bosluk_saat": 17.6,
+   "son_24s_en_uzun_bosluk_saat": 17.5,
    "kalite_isaretli_24s": 2,
    "geceler": {
     "2026-12-15": {
@@ -255,9 +255,9 @@
   "00204BA6": {
    "ad": "Deliminnet",
    "son_olcum": "2026-12-16T14:00:15+03:00",
-   "son_olcum_yas_dk": 22,
+   "son_olcum_yas_dk": 30,
    "son_24s_saat": 4,
-   "son_24s_en_uzun_bosluk_saat": 17.6,
+   "son_24s_en_uzun_bosluk_saat": 17.5,
    "kalite_isaretli_24s": 2,
    "geceler": {
     "2026-12-15": {
@@ -273,9 +273,9 @@
   "00204D62": {
    "ad": "Özlüce",
    "son_olcum": "2026-12-16T14:00:09+03:00",
-   "son_olcum_yas_dk": 22,
+   "son_olcum_yas_dk": 30,
    "son_24s_saat": 4,
-   "son_24s_en_uzun_bosluk_saat": 17.6,
+   "son_24s_en_uzun_bosluk_saat": 17.5,
    "kalite_isaretli_24s": 2,
    "geceler": {
     "2026-12-15": {
