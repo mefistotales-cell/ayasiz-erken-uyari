@@ -170,3 +170,22 @@ def test_budama(tmp_path):
          3: {"gece": "2026-12-25", "olcum_c": None}}
     kalan, n = budama.kayit_buda(k, simdi)
     assert n == 1 and set(kalan) == {2, 3}
+
+
+def test_dogrulanmis_bilgi_uygulanir():
+    from erken_uyari import bilgi, kalibrasyon, uzun_test
+    bj = {"bulgular": [
+        {"id": "istasyon_sapmasi:LTDB", "tur": "istasyon_sapmasi", "istasyon": "LTDB", "durum": "dogrulandi",
+         "sinama": {"n": 40, "etki_c": -1.2, "ga95": [-1.5, -0.9]}},
+        {"id": "duzeltme_adayi:soguk_ayri", "tur": "duzeltme_adayi", "aday": "soguk_ayri", "durum": "dogrulandi",
+         "sinama": {"n": 40, "etki_c": -0.2, "ga95": [-0.3, -0.1]}},
+        {"id": "duzeltme_adayi:pencere_30", "tur": "duzeltme_adayi", "aday": "pencere_30", "durum": "aday",
+         "sinama": {"n": 10, "etki_c": -0.5, "ga95": None}}]}
+    k = bilgi.kural(bj)
+    assert k["sapma_kurali"] == "soguk_ayri" and k["sabit_sapma"] == {"LTDB": 1.2}  # 'aday' uygulanmaz
+    # sezon başı: kayan sapma için ölçüm yok → doğrulanmış sabit sapma kullanılır
+    s, kul = kalibrasyon.sapma_bilgiyle([], "LTDB", "2026-12-20", [3.0, 4.0, 5.0], k)
+    assert s == 1.2 and kul == ["istasyon_sapmasi:LTDB"]
+    # bulgu yokken davranış eskisiyle aynı, kural izi de aynı
+    assert kalibrasyon.sapma_bilgiyle([], "LTDB", "2026-12-20", [3.0], bilgi.kural(None)) == (None, [])
+    assert uzun_test.kural_izi(bulgular=[]) == uzun_test.kural_izi() != uzun_test.kural_izi(bulgular=k["bulgular"])

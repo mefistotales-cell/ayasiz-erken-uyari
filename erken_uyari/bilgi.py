@@ -5,8 +5,13 @@ Bir bulgu, keşfedildiği verinin bittiği geceden (kesim) SONRA gelen ölçüml
   dogrulandi  yeni veride etki aynı yönde ve %95 güven aralığı sıfırı dışlıyor
   curudu      yeni veride etki ters yönde anlamlı, ya da EN_AZ_CURUME gece sonra hâlâ anlamsız → bilgi bankasından
               silinir (yalnız sayacı ve git geçmişi kalır)
-Bilgi bankası yalnız bulgu tutar, ham veri tutmaz. Doğrulanan bulgu bile yayındaki tahmine kendiliğinden uygulanmaz:
-uygulama kullanıcı onayı ister. Dosya: dogrulama/bilgi.json.
+Bilgi bankası yalnız bulgu tutar, ham veri tutmaz. Dosya: dogrulama/bilgi.json.
+
+Uygulama (kullanıcı kararı, 16 Aralık 2026: "uygulansın"): `dogrulandi` olan bulgu bültene kendiliğinden uygulanır
+(`kural()`): doğrulanmış düzeltme adayı sapma kuralını değiştirir (birden çoksa bağımsız veride en çok kazandıran);
+doğrulanmış istasyon sapması, kayan sapma için yeterli ölçüm yokken (sezon başı) yedek olarak kullanılır. Bulgu
+`aday`a düşer ya da çürürse uygulama kendiliğinden kalkar. Uygulanan bulgular kural izine girer: kural değişince uzun
+test yeni döneme geçer, eski ve yeni kuralın sonuçları karışmaz.
 
 Bulgu türleri:
   istasyon_sapmasi   "<istasyon> gece en düşüğü ENS ortancasından X °C farklı" (keşif: iki kışlık mikroklima)
@@ -115,3 +120,28 @@ def yaz(cikti, canli_gecerli, ogrenme_sonuc, simdi_s):
     o = guncelle(eski, kesifler(mk, ogrenme_sonuc), cift, simdi_s)
     yaz_json(yol, o)
     return o
+
+
+def kural(bilgi_json):
+    """Doğrulanmış bulgulardan bültenin uygulayacağı kural: {"sapma_kurali", "sapma_bulgusu", "sabit_sapma", "bulgular"}."""
+    dog = [b for b in (bilgi_json or {}).get("bulgular", []) if b.get("durum") == "dogrulandi"]
+    k = {"sapma_kurali": "mevcut", "sapma_bulgusu": None, "sabit_sapma": {}, "bulgular": []}
+    aday = [b for b in dog if b["tur"] == "duzeltme_adayi" and b.get("aday") in ("pencere_30", "soguk_ayri")]
+    if aday:
+        en = min(aday, key=lambda b: b["sinama"]["etki_c"])  # en negatif: en çok hata azaltan
+        k.update(sapma_kurali=en["aday"], sapma_bulgusu=en["id"])
+        k["bulgular"].append(en["id"])
+    for b in dog:
+        if b["tur"] == "istasyon_sapmasi":
+            # bulgu etkisi ölçüm − ortanca; kalibrasyon sapması ortanca − ölçüm (bağımsız sınama verisinden)
+            k["sabit_sapma"][b["istasyon"]] = round(-b["sinama"]["etki_c"], 2)
+            k["bulgular"].append(b["id"])
+    k["bulgular"].sort()
+    return k
+
+
+def kural_oku(dizin):
+    y = os.path.join(dizin, "dogrulama", "bilgi.json") if dizin else None
+    if not y or not os.path.exists(y):
+        return kural(None)
+    return kural(json.load(open(y, encoding="utf-8")))

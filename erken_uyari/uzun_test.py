@@ -22,10 +22,14 @@ EN_AZ_OLAY = 30
 BAGIMSIZ = os.path.join(KOK, "veri", "dogrulama", "bagimsiz_test.json")
 
 
-def kural_izi(yol=None):
+def kural_izi(yol=None, bulgular=None):
+    """Kalibrasyon ayarı + bültene uygulanan doğrulanmış bulgular. Bulgu yoksa iz eskisiyle aynıdır."""
     yol = yol or os.path.join(KOK, "config", "kalibrasyon.json")
     with open(yol, "rb") as f:
-        return hashlib.sha256(f.read()).hexdigest()[:12]
+        h = hashlib.sha256(f.read())
+    if bulgular:
+        h.update(("|" + ",".join(sorted(bulgular))).encode())
+    return h.hexdigest()[:12]
 
 
 def beklenti(yol=BAGIMSIZ):
@@ -65,7 +69,9 @@ def hesapla(kayitlar, kullan, izi=None, bek=None):
                 secili[a] = k
     donem = {}
     for (ist, gece), k in sorted(secili.items(), key=lambda x: x[0][1]):
-        d = kalibrasyon.degerlendir(k["uyeler"], kalibrasyon.istasyon_sapmasi(kayitlar, ist, gece))
+        # Kayıt yazıldığında yürürlükteki kural (doğrulanmış bulgular uygulanıyorsa kayıtta "kural" alanı)
+        sapma, _ = kalibrasyon.sapma_bilgiyle(kayitlar, ist, gece, k["uyeler"], k.get("kural"))
+        d = kalibrasyon.degerlendir(k["uyeler"], sapma)
         D = donem.setdefault(k.get("kural_izi") or izi, {"ilk_gece": gece, "son_gece": gece, "aylar": {}, "don": [], "ayaz": [],
                                                        "oncu": {}})
         D["son_gece"] = gece

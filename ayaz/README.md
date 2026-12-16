@@ -56,12 +56,16 @@ sapması önce düzeltilir. Topluluk verisi yoksa ya da 48 saatten eskiyse seviy
   veri toplamada iki kışlık geriye dönük kayıt ve biriken canlı çiftlerle aday düzeltmeler (sapma yok / 14 gece / 30
   gece / soğuk-ılık ayrı) ileriye dönük, sızıntısız sınanır: her gece yalnız önceki gecelerin ölçümüyle düzeltilir.
   Tüm geceler ve soğuk geceler (ölçüm ≤ 2 °C) için ayrı karar (kanit_yetersiz / fark_yok / yararli_aday / kotu).
-  Yayındaki tahmine uygulanmaz; bir adayı uygulamak kullanıcı onayı ister (kural izi değişir, uzun test yeni döneme
-  geçer). Günlük seyri `ogrenme_gecmisi.jsonl` biriktirir.
+  Gölge sonuç doğrudan uygulanmaz: aday önce bilgi bankasında yeni, bağımsız gecelerle doğrulanmalıdır (aşağıda).
+  Günlük seyri `ogrenme_gecmisi.jsonl` biriktirir.
 - **Bilgi bankası** (`erken_uyari/bilgi.py` → `dogrulama/bilgi.json`): Ayaz kendi verisinden bulgu üretir (istasyon
   sapması, yararlı düzeltme adayı) ve bulguyu yalnız keşfedildiği tarihten SONRA gelen, keşifte kullanılmamış ölçümlerle
   sınar: 30 gece sonra etki aynı yönde anlamlıysa `dogrulandi`; ters yönde anlamlıysa ya da 90 gece sonra hâlâ
-  anlamsızsa `curudu` ve bankadan silinir. Doğrulanan bulgu da yayındaki tahmine onaysız uygulanmaz.
+  anlamsızsa `curudu` ve bankadan silinir. **Doğrulanan bulgu bültene kendiliğinden uygulanır** (kullanıcı kararı,
+  16 Aralık 2026): doğrulanmış düzeltme adayı istasyon sapma kuralını değiştirir; doğrulanmış istasyon sapması, kayan
+  sapma için yeterli ölçüm yokken yedek olur. Bülten `dogrulanmis_bilgi` alanında ve gece başına `ens.dogrulanmis_bilgi`
+  ile hangi bilginin uygulandığını yazar. Bulgu `aday`a düşer ya da çürürse uygulama kendiliğinden kalkar. Uygulanan
+  bulgular kural izine girer; uzun test yeni kuralı ayrı dönem olarak izler.
 - **Budama** (`erken_uyari/budama.py`): bilgi kirliliği olmasın diye 21 günden eski ham tahmin özetleri ve gecesinin
   üzerinden 10 gün geçip ölçümü hâlâ gelmemiş kayıtlar çalışma dalından silinir (git geçmişinde kalır). Ölçümler,
   ölçümlü kayıtlar, öğrenme geçmişi, bilgi bankası ve bülten arşivi silinmez.

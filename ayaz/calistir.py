@@ -314,6 +314,8 @@ def bulten(simdi=None, veri_dizini="cikti", topluluk_dizini=None):
                         "bu yüzden kuraklık köy değil bölge göstergesidir (kuraklik_bolgeleri)"},
         "kaynak_yasi": kaynak_yasi(tv, simdi),
         "mikroklima": mikroklima_ozet(),
+        # Ayaz'ın kendi verisiyle bağımsız sınanıp doğrulanan, bu bültene uygulanan bilgiler (erken_uyari.bilgi)
+        "dogrulanmis_bilgi": (tv or {}).get("kural") if tv and (tv.get("kural") or {}).get("bulgular") else None,
         "topluluk": ({"kosu": tv["kosu"], "gece": tsay, "kural": "0 °C altı olasılığı ≥ %30 yüksek; 2 °C altı olasılığı ≥ %30 orta"}
                      if tsay else None),
         "uyari_notu": UYARI_NOTU,

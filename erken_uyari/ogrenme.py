@@ -2,8 +2,8 @@
 
 Öğrenilenler yayındaki tahmin rakamını DEĞİŞTİRMEZ. Her aday düzeltme yalnız o geceden ÖNCE bilinen ölçümlerle
 kurulur ve o gecede sınanır (ileriye dönük, sızıntısız değerlendirme); sonuç `dogrulama/ogrenme.json`a, günlük özet
-`dogrulama/ogrenme_gecmisi.jsonl`e yazılır. Bir aday "yararli_aday" olunca bile uygulanması kullanıcı onayı ister
-(config/kalibrasyon.json değişir, kural izi değişir, uzun test yeni döneme geçer).
+`dogrulama/ogrenme_gecmisi.jsonl`e yazılır. "yararli_aday" doğrudan uygulanmaz: bilgi bankasına (erken_uyari.bilgi)
+bulgu olarak girer, keşifte kullanılmamış yeni gecelerle doğrulanırsa bültene uygulanır.
 
 Veri: iki kışlık geriye dönük ENS kaydı (veri/dogrulama/geriye_test_kayitlar.jsonl, öncü gün 0) + canlı kayıt
 (dogrulama/kayit.jsonl). Adaylar (ENS ortancası, öncü gün 0):
@@ -133,7 +133,7 @@ def hesapla(canli, geriye):
             d["soguk_karar"] = karar(gs, ns)
         adaylar[a] = d
     return {
-        "yontem": "ileriye dönük gölge değerlendirme; yayındaki tahmine uygulanmaz (uygulamak kullanıcı onayı ister)",
+        "yontem": "ileriye dönük gölge değerlendirme; aday ancak bilgi bankasında bağımsız veriyle doğrulanınca uygulanır",
         "uygulanan": "mevcut",
         "cift_sayisi": len(cift),
         "ilk_gece": cift[0][1] if cift else None,

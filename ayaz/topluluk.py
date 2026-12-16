@@ -39,7 +39,9 @@ def yukle(dizin, simdi):
     if os.path.exists(yol):
         with open(yol, encoding="utf-8") as f:
             kayitlar = [json.loads(s) for s in f if s.strip()]
-    return {"kosu": d["kosu"], "noktalar": d["noktalar"], "kayitlar": kayitlar, "ekler": ekler}
+    from erken_uyari import bilgi
+    return {"kosu": d["kosu"], "noktalar": d["noktalar"], "kayitlar": kayitlar, "ekler": ekler,
+            "kural": bilgi.kural_oku(dizin)}
 
 
 def nokta_istasyon():
@@ -48,8 +50,10 @@ def nokta_istasyon():
 
 
 def uygula(noktalar, veri, ayarlar=None):
-    """Her noktanın don gecelerine `ens` alanı ekler ve seviyeyi kalibre kurala göre verir. Eklenen gece sayısı döner."""
+    """Her noktanın don gecelerine `ens` alanı ekler ve seviyeyi kalibre kurala göre verir. Eklenen gece sayısı döner.
+    Ayaz'ın bilgi bankasında doğrulanmış bulgu varsa (veri["kural"], erken_uyari.bilgi.kural) sapma ona göre seçilir."""
     a = ayarlar or eu_ayar("kalibrasyon.json")
+    kural = (veri or {}).get("kural")
     bag = nokta_istasyon()
     sayi = 0
     for n in noktalar:
@@ -64,9 +68,11 @@ def uygula(noktalar, veri, ayarlar=None):
                 g["seviye_kaynagi"] = "met"
                 continue
             ist = bag.get(n["id"])
-            sapma = kalibrasyon.istasyon_sapmasi(veri["kayitlar"], ist, g["gece"], a) if ist else None
+            sapma, kullanilan = kalibrasyon.sapma_bilgiyle(veri["kayitlar"], ist, g["gece"], e["uyeler"], kural, a)
             k = kalibrasyon.degerlendir(e["uyeler"], sapma, a)
             k.update({"kosu": veri["kosu"], "uye_sayisi": len(e["uyeler"]), "istasyon": ist})
+            if kullanilan:
+                k["dogrulanmis_bilgi"] = kullanilan
             g["ens"] = k
             g["uyum"] = uyum(g, e, {ad: (v.get(n["id"]) or {}).get(g["gece"]) for ad, v in veri.get("ekler", {}).items()})
             g["seviye"] = k["seviye"]

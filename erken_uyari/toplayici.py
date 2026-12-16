@@ -250,7 +250,9 @@ def kayit_guncelle(cikti, simdi, gunluk):
     # Kayıttaki olcum_c değişmez; sınıf her çalışmada yeniden hesaplanır (istasyon düzelirse kendiliğinden girer).
     siniflar = istasyon_kalitesi(cikti, simdi, gozlemler, t if os.path.exists(yol_t) else None)
     from . import uzun_test
-    izi = uzun_test.kural_izi()  # kayıt ilk yazıldığında yürürlükteki kural; sonradan değişmez
+    from . import bilgi as bilgi_bankasi
+    yururluk = bilgi_bankasi.kural_oku(cikti)  # doğrulanmış bulgulardan bültenin uyguladığı kural
+    izi = uzun_test.kural_izi(bulgular=yururluk["bulgular"])  # kayıt ilk yazıldığında yürürlükteki kural; sonradan değişmez
     tahmin_kok = os.path.join(cikti, "tahmin")
     for gun in sorted(os.listdir(tahmin_kok)) if os.path.isdir(tahmin_kok) else []:
         for ad in sorted(os.listdir(os.path.join(tahmin_kok, gun))):
@@ -261,7 +263,11 @@ def kayit_guncelle(cikti, simdi, gunluk):
                 for gece, v in (d["noktalar"].get(tkey) or {}).items() if kaynak != "met" else \
                         ((x["gece"], x) for x in d["noktalar"].get(tkey) or []):
                     anahtar = (icao, gece, kaynak, kosu)
-                    k = kayitlar.get(anahtar) or {"istasyon": icao, "gece": gece, "kaynak": kaynak, "kosu": kosu, "kural_izi": izi}
+                    k = kayitlar.get(anahtar)
+                    if k is None:
+                        k = {"istasyon": icao, "gece": gece, "kaynak": kaynak, "kosu": kosu, "kural_izi": izi}
+                        if yururluk["bulgular"]:
+                            k["kural"] = yururluk
                     if kaynak != "met":
                         k.update({"uyeler": v["uyeler"], "p50_c": v["p50_c"], "olasilik_yuzde": v["olasilik_yuzde"]})
                     else:
@@ -337,8 +343,7 @@ def kayit_guncelle(cikti, simdi, gunluk):
     try:
         og = ogrenme.yaz(cikti, gecerli, simdi.astimezone(timezone.utc))
         gunluk("ogrenme: %d çift; karar %s" % (og["cift_sayisi"], {a: v.get("karar") for a, v in og["adaylar"].items() if "karar" in v}))
-        from . import bilgi
-        bb = bilgi.yaz(cikti, gecerli, og, simdi.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"))
+        bb = bilgi_bankasi.yaz(cikti, gecerli, og, simdi.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"))
         gunluk("bilgi: %s" % bb["sayilar"])
     except Exception as e:  # öğrenme hatası kaydı düşürmez
         gunluk("ogrenme: hata %s" % e)
@@ -383,7 +388,8 @@ def yayin_kurali_olc(kayitlar):
                 secili[a] = k
     don, ayaz = [], []
     for (ist, gece), k in sorted(secili.items()):
-        d = kalibrasyon.degerlendir(k["uyeler"], kalibrasyon.istasyon_sapmasi(kayitlar, ist, gece))
+        sapma, _ = kalibrasyon.sapma_bilgiyle(kayitlar, ist, gece, k["uyeler"], k.get("kural"))
+        d = kalibrasyon.degerlendir(k["uyeler"], sapma)
         don.append((d["seviye"] == "yuksek", k["olcum_c"] <= 0.0))
         ayaz.append((d["seviye"] in ("yuksek", "orta"), k["olcum_c"] <= 2.0))
     return {"aciklama": "Canlı (ileriye dönük) doğrulama: yayımlanan uyarı ile ertesi sabah ölçülen gece en düşüğü.",
