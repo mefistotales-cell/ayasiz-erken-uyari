@@ -299,6 +299,9 @@ def kayit_guncelle(cikti, simdi, gunluk):
     os.replace(yol_k + ".tmp", yol_k)
     # Ölçütler: ENS (üyelerden) ve MET (tek değer) ayrı, öncü süre başına; yalnız pencere başlamadan alınmış tahminler.
     kullan = {i for i, v in siniflar.items() if v["sinif"] in kalite.KULLANILIR}
+    # Komşu il istasyonları (synop.json kapsam "komsu"): yalnız ayrı sınav; bölge ölçütlerine ve öğrenmeye girmez
+    komsu = {"SYN:" + s["wmo"] for s in ayar("synop.json")["istasyonlar"] if s.get("kapsam") == "komsu"}
+    kullan_komsu, kullan = kullan & komsu, kullan - komsu
     gecerli = [k for k in kayitlar.values() if k.get("olcum_c") is not None and k.get("pencere_oncesi") and k["istasyon"] in kullan]
     topluluk = {}
     for k in gecerli:
@@ -315,7 +318,8 @@ def kayit_guncelle(cikti, simdi, gunluk):
         "met": {o: {"n": len(h), "sapma_c": round(sum(h) / len(h), 2), "omh_c": round(sum(abs(x) for x in h) / len(h), 2)}
                 for o, h in met_ozet.items()},
         "yayin_kurali": yayin_kurali_olc([k for k in kayitlar.values() if k["istasyon"] in kullan]),
-        "istasyon_kalitesi": {"kullanilan": sorted(kullan), "disarida": {i: v["sinif"] for i, v in sorted(siniflar.items()) if i not in kullan},
+        "istasyon_kalitesi": {"kullanilan": sorted(kullan), "disarida": {i: v["sinif"] for i, v in sorted(siniflar.items()) if i not in kullan and i not in komsu},
+                              "komsu_il": sorted(komsu),
                               "ayrinti": "dogrulama/istasyon_kalite.json"},
         "ortak_geceler": ortak_gece_karsilastir(gecerli),
         "pencere": {"olcum": "yerel 18:00 – ertesi 09:00; dört dilimin (18–22, 22–02, 02–06, 06–09) her birinde ölçüm şart",
@@ -337,6 +341,9 @@ def kayit_guncelle(cikti, simdi, gunluk):
         geriye_donuk="veri/dogrulama/mikroklima.json (main dalı; iki kış, havalimanları)"))
     yaz_json(_yolla(cikti, "dogrulama", "uzun_test.json"), dict(
         uzun_test.hesapla(list(kayitlar.values()), kullan, izi),
+        komsu_il=dict(uzun_test.hesapla(list(kayitlar.values()), kullan_komsu, izi),
+                      aciklama="Bölge dışındaki komşu il istasyonları (Karaman, Ereğli; yayla). Aynı kural ayrı sınanır; "
+                               "sonuçlar Çukurova sayımına eklenmez.", istasyonlar=sorted(komsu)),
         guncellendi=simdi.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")))
     # Sürekli öğrenme (gölge mod): yayındaki tahmine uygulanmaz, yalnız sınanır ve birikir
     from . import ogrenme
