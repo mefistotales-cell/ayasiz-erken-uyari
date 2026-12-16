@@ -1,0 +1,1415 @@
+{
+ "kaynak": "MET Norway Locationforecast 2.0 (CC BY 4.0)",
+ "alindi": "2026-12-16T11:57Z",
+ "noktalar": {
+  "adana": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 4.6,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 3.0,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 2.5,
+    "saat": "03:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 5.2,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 4.8,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "ceyhan": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 6.0,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 5.1,
+    "saat": "07:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 0.6,
+    "saat": "03:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 2.8,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 2.8,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "karaisali": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 4.4,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 2.0,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 0.9,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 3.9,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 2.3,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "karatas": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 8.0,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 5.7,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 5.1,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 6.5,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 7.9,
+    "saat": "03:00",
+    "acik_sakin": false
+   }
+  ],
+  "kozan": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 5.5,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 4.8,
+    "saat": "07:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 1.2,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 2.5,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 2.8,
+    "saat": "03:00",
+    "acik_sakin": false
+   }
+  ],
+  "yumurtalik": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 6.0,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 5.2,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 2.3,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 4.5,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 4.5,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "tuzla": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 6.3,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 2.7,
+    "saat": "07:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 3.3,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 5.2,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 5.2,
+    "saat": "03:00",
+    "acik_sakin": false
+   }
+  ],
+  "misis": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 5.8,
+    "saat": "06:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 3.2,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 1.1,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 3.8,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 3.8,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "imamoglu": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 6.2,
+    "saat": "07:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 0.2,
+    "saat": "05:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": -1.0,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 1.4,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 2.0,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "mersin": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 5.6,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 2.0,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 4.1,
+    "saat": "22:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 7.8,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 6.1,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "tarsus": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 5.5,
+    "saat": "07:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": -0.6,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 0.5,
+    "saat": "03:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 5.2,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 3.2,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "egemen": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 6.6,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 0.9,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 0.4,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 4.5,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 2.9,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "coplu": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 5.6,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 0.8,
+    "saat": "07:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 0.6,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 3.3,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 2.9,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "yaramis": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 6.0,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": -0.2,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": -0.3,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 3.2,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 2.4,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "alifaki": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 6.0,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": -0.5,
+    "saat": "08:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 0.3,
+    "saat": "03:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 4.6,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 3.6,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "yesiltepe": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 6.6,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 0.9,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 0.4,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 4.5,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 2.9,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "bahsis": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 6.6,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 0.9,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 0.4,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 4.5,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 2.9,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "kulak": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 6.6,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 0.9,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 0.4,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 4.5,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 2.9,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "tekelioren": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 5.3,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": -0.3,
+    "saat": "08:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 1.9,
+    "saat": "02:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 5.8,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 5.4,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "hacibozan": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 6.0,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": -0.5,
+    "saat": "08:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 0.3,
+    "saat": "03:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 4.6,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 3.6,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "nemiroglu": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 6.0,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": -0.5,
+    "saat": "08:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 0.3,
+    "saat": "03:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 4.6,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 3.6,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "agzidelik": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 6.0,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": -0.2,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": -0.3,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 3.2,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 2.4,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "kelahmet": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 6.0,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": -0.2,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": -0.3,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 3.2,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 2.4,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "saglikli": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 4.2,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": -0.4,
+    "saat": "07:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 2.2,
+    "saat": "01:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 6.8,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 5.0,
+    "saat": "21:00",
+    "acik_sakin": true
+   }
+  ],
+  "ballica": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 6.0,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": -0.5,
+    "saat": "08:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 0.3,
+    "saat": "03:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 4.6,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 3.6,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "erdemli": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 7.4,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 5.1,
+    "saat": "07:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 3.1,
+    "saat": "02:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 7.5,
+    "saat": "21:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 7.0,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "silifke": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 5.6,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 3.0,
+    "saat": "06:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 1.3,
+    "saat": "21:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 6.7,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 4.0,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "mut": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 4.2,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 0.2,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 0.7,
+    "saat": "02:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 6.0,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 4.9,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "gulnar": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": -1.3,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": -0.4,
+    "saat": "23:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": -0.3,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 2.5,
+    "saat": "21:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 2.5,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "anamur": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 7.9,
+    "saat": "07:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 4.6,
+    "saat": "02:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 6.8,
+    "saat": "00:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 9.1,
+    "saat": "21:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 8.9,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "antakya": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 4.5,
+    "saat": "08:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 0.5,
+    "saat": "05:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 2.8,
+    "saat": "03:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 4.3,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 4.5,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "iskenderun": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 4.9,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 4.1,
+    "saat": "04:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 5.3,
+    "saat": "22:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 5.6,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 6.2,
+    "saat": "03:00",
+    "acik_sakin": false
+   }
+  ],
+  "dortyol": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 4.2,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 3.1,
+    "saat": "07:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 5.4,
+    "saat": "00:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 7.8,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 7.5,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "samandag": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 7.1,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 3.5,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 5.3,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 6.9,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 7.0,
+    "saat": "03:00",
+    "acik_sakin": false
+   }
+  ],
+  "kadirli": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 2.2,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": -0.2,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": -0.1,
+    "saat": "00:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 1.4,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 4.6,
+    "saat": "03:00",
+    "acik_sakin": false
+   }
+  ],
+  "LTAF": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 4.6,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 3.0,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 2.5,
+    "saat": "03:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 5.2,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 4.8,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "LTAG": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 5.6,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 3.2,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 2.5,
+    "saat": "02:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 5.4,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 5.3,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "LTDB": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 5.9,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 1.0,
+    "saat": "08:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 1.3,
+    "saat": "03:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 4.7,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 4.6,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "LTDA": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 3.7,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 1.7,
+    "saat": "07:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 2.8,
+    "saat": "00:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 4.5,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 4.7,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "SYN:17340": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 5.6,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 2.0,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 4.1,
+    "saat": "22:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 7.8,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 6.1,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "SYN:17330": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 5.8,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 3.2,
+    "saat": "06:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 1.5,
+    "saat": "21:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 6.9,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 4.2,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "SYN:17320": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 8.0,
+    "saat": "07:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 4.7,
+    "saat": "02:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 6.9,
+    "saat": "00:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 9.2,
+    "saat": "21:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 9.0,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "SYN:17355": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 3.5,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 1.2,
+    "saat": "07:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 2.6,
+    "saat": "03:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 5.7,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 3.8,
+    "saat": "03:00",
+    "acik_sakin": true
+   }
+  ],
+  "SYN:17370": [
+   {
+    "gece": "2026-12-16",
+    "en_dusuk_c": 4.9,
+    "saat": "08:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-17",
+    "en_dusuk_c": 4.1,
+    "saat": "04:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-18",
+    "en_dusuk_c": 5.3,
+    "saat": "22:00",
+    "acik_sakin": true
+   },
+   {
+    "gece": "2026-12-19",
+    "en_dusuk_c": 5.6,
+    "saat": "03:00",
+    "acik_sakin": false
+   },
+   {
+    "gece": "2026-12-20",
+    "en_dusuk_c": 6.2,
+    "saat": "03:00",
+    "acik_sakin": false
+   }
+  ]
+ },
+ "hatalar": []
+}

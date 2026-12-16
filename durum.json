@@ -1,9 +1,9 @@
 {
- "calisma": "2026-12-16T11:37Z",
+ "calisma": "2026-12-16T11:57Z",
  "kaynaklar": {
   "met": {
    "durum": "tamam",
-   "sure_sn": 76,
+   "sure_sn": 75,
    "nokta": 44,
    "hata": 0
   },
@@ -27,7 +27,7 @@
   },
   "metar": {
    "durum": "tamam",
-   "sure_sn": 5,
+   "sure_sn": 1,
    "yeni_gece": 0
   },
   "synop": {
@@ -44,7 +44,7 @@
   "kayit": {
    "durum": "tamam",
    "sure_sn": 0,
-   "kayit": 563,
+   "kayit": 623,
    "eslesen": {
     "met": 0
    }
@@ -52,8 +52,7 @@
   "bulten": {
    "durum": "tamam",
    "sure_sn": 0,
-   "yeni": true,
-   "satir": 175
+   "yeni": false
   }
  }
 }

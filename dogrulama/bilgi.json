@@ -1,0 +1,127 @@
+{
+ "aciklama": "Ayaz'ın kendi verisinden ürettiği ve yeni, bağımsız veriyle sınadığı bulgular. Tutmayan silinir. Yayındaki tahmine kendiliğinden uygulanmaz.",
+ "guncellendi": "2026-12-16T11:57Z",
+ "sayilar": {
+  "dogrulandi": 0,
+  "aday": 5,
+  "silinen_toplam": 0
+ },
+ "bulgular": [
+  {
+   "id": "duzeltme_adayi:pencere_30",
+   "tur": "duzeltme_adayi",
+   "aday": "pencere_30",
+   "kesim": "2026-03-31",
+   "ifade": "Yöntem: son 30 gecenin farkıyla düzeltme. Soğuk gecelerde (2 °C ve altı) şu anki yöntemden ortalama 0,18 °C daha az yanılıyor.",
+   "kesif": {
+    "n": 165,
+    "etki_c": -0.179,
+    "ga95": [
+     -0.27,
+     -0.088
+    ]
+   },
+   "ilk_goruldu": "2026-12-16T11:57Z",
+   "durum": "aday",
+   "sinama": {
+    "n": 0,
+    "etki_c": null,
+    "ga95": null
+   },
+   "son_sinama": "2026-12-16T11:57Z"
+  },
+  {
+   "id": "duzeltme_adayi:soguk_ayri",
+   "tur": "duzeltme_adayi",
+   "aday": "soguk_ayri",
+   "kesim": "2026-03-31",
+   "ifade": "Yöntem: soğuk ve ılık geceleri ayrı düzeltme. Soğuk gecelerde (2 °C ve altı) şu anki yöntemden ortalama 0,22 °C daha az yanılıyor.",
+   "kesif": {
+    "n": 165,
+    "etki_c": -0.222,
+    "ga95": [
+     -0.352,
+     -0.091
+    ]
+   },
+   "ilk_goruldu": "2026-12-16T11:57Z",
+   "durum": "aday",
+   "sinama": {
+    "n": 0,
+    "etki_c": null,
+    "ga95": null
+   },
+   "son_sinama": "2026-12-16T11:57Z"
+  },
+  {
+   "id": "istasyon_sapmasi:LTAF",
+   "tur": "istasyon_sapmasi",
+   "istasyon": "LTAF",
+   "kesim": "2026-03-31",
+   "ifade": "Adana Havalimanı: gece en düşük sıcaklık, ECMWF modelinin tahmininden ortalama 0,22 °C daha soğuk ölçülüyor.",
+   "kesif": {
+    "n": 242,
+    "etki_c": -0.22,
+    "ga95": [
+     -0.41,
+     -0.03
+    ]
+   },
+   "ilk_goruldu": "2026-12-16T11:57Z",
+   "durum": "aday",
+   "sinama": {
+    "n": 0,
+    "etki_c": null,
+    "ga95": null
+   },
+   "son_sinama": "2026-12-16T11:57Z"
+  },
+  {
+   "id": "istasyon_sapmasi:LTDA",
+   "tur": "istasyon_sapmasi",
+   "istasyon": "LTDA",
+   "kesim": "2026-03-31",
+   "ifade": "Hatay Havalimanı: gece en düşük sıcaklık, ECMWF modelinin tahmininden ortalama 0,47 °C daha soğuk ölçülüyor.",
+   "kesif": {
+    "n": 241,
+    "etki_c": -0.47,
+    "ga95": [
+     -0.83,
+     -0.11
+    ]
+   },
+   "ilk_goruldu": "2026-12-16T11:57Z",
+   "durum": "aday",
+   "sinama": {
+    "n": 0,
+    "etki_c": null,
+    "ga95": null
+   },
+   "son_sinama": "2026-12-16T11:57Z"
+  },
+  {
+   "id": "istasyon_sapmasi:LTDB",
+   "tur": "istasyon_sapmasi",
+   "istasyon": "LTDB",
+   "kesim": "2026-03-31",
+   "ifade": "Çukurova Havalimanı (Tarsus): gece en düşük sıcaklık, ECMWF modelinin tahmininden ortalama 1,13 °C daha soğuk ölçülüyor.",
+   "kesif": {
+    "n": 241,
+    "etki_c": -1.13,
+    "ga95": [
+     -1.32,
+     -0.95
+    ]
+   },
+   "ilk_goruldu": "2026-12-16T11:57Z",
+   "durum": "aday",
+   "sinama": {
+    "n": 0,
+    "etki_c": null,
+    "ga95": null
+   },
+   "son_sinama": "2026-12-16T11:57Z"
+  }
+ ],
+ "elenen": []
+}

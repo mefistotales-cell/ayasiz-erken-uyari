@@ -1,5 +1,5 @@
 {
- "yontem": "ileriye dönük gölge değerlendirme; yayındaki tahmine uygulanmaz (uygulamak kullanıcı onayı ister)",
+ "yontem": "ileriye dönük gölge değerlendirme; aday ancak bilgi bankasında bağımsız veriyle doğrulanınca uygulanır",
  "uygulanan": "mevcut",
  "cift_sayisi": 963,
  "ilk_gece": "2024-12-01",
@@ -92,5 +92,5 @@
   }
  },
  "kaynak_oncu": {},
- "hesaplandi": "2026-12-16T11:37Z"
+ "hesaplandi": "2026-12-16T11:57Z"
 }
