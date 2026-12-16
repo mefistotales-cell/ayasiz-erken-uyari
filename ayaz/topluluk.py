@@ -2,7 +2,7 @@
 
 Veri `erken_uyari.toplayici`nın yazdığı dizinden (GitHub'da `veri` dalı) okunur: en son `tahmin/<gün>/<HH>Z-ens.json`
 ve istasyon sapması için `dogrulama/kayit.jsonl`. Seviye kuralı (config/kalibrasyon.json): 0 °C altı olasılığı ≥ %30
-→ yüksek; 2 °C altı olasılığı ≥ %30 → orta; değilse düşük. Veri yoksa ya da 48 saatten eskiyse bülten MET Norway
+→ yüksek; 2 °C altı olasılığı ≥ %30 → orta; değilse düşük. Veri yoksa ya da koşu 30 saatten eskiyse (kaynak sağlığı denetimiyle aynı eşik) bülten MET Norway
 sıcaklığına göre seviye vermeyi sürdürür (`seviye_kaynagi: "met"`).
 """
 import glob
@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from erken_uyari import kalibrasyon
 from erken_uyari.ortak import ayar as eu_ayar
 
-EN_ESKI_SAAT = 48
+EN_ESKI_SAAT = 30  # erken_uyari.saglik.KOSU_ESIK_SAAT['ens'] ile aynı: eski koşuyla yeni bülten üretilmez
 
 
 def yukle(dizin, simdi):

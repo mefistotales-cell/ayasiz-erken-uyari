@@ -8,7 +8,7 @@ import argparse
 import json
 import os
 import sys
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 from . import don, kuraklik, topluluk
 from .ortak import TR, ayar, yaz_json
@@ -211,6 +211,14 @@ def ozet(noktalar):
     return {"don": don_cumle, "kuraklik": kur_cumle}
 
 
+def kaynak_yasi(tv, simdi):
+    """Bültene giren topluluk koşusunun yaşı (saat). Eşik aşılırsa topluluk hiç kullanılmaz (topluluk.EN_ESKI_SAAT)."""
+    if not tv:
+        return {"ens": None, "esik_saat": topluluk.EN_ESKI_SAAT, "not": "ENS kullanılmadı (veri yok ya da eşikten eski); seviye MET Norway"}
+    kosu = datetime.strptime(tv["kosu"], "%Y-%m-%dT%HZ").replace(tzinfo=timezone.utc)
+    return {"ens": round((simdi.astimezone(timezone.utc) - kosu).total_seconds() / 3600, 1), "esik_saat": topluluk.EN_ESKI_SAAT}
+
+
 def bulten(simdi=None, veri_dizini="cikti", topluluk_dizini=None):
     simdi = simdi or datetime.now(TR)
     esikler = ayar("esikler.json")
@@ -256,6 +264,7 @@ def bulten(simdi=None, veri_dizini="cikti", topluluk_dizini=None):
                    "esas olarak yükseklikten gelir, köye özgü ölçüm yoktur",
             "kuraklik": "NASA POWER yaklaşık 0,5° × 0,625° (~50 km) hücre: aynı hücredeki ilçe ve köyler aynı değeri alır, "
                         "bu yüzden kuraklık köy değil bölge göstergesidir (kuraklik_bolgeleri)"},
+        "kaynak_yasi": kaynak_yasi(tv, simdi),
         "topluluk": ({"kosu": tv["kosu"], "gece": tsay, "kural": "0 °C altı olasılığı ≥ %30 yüksek; 2 °C altı olasılığı ≥ %30 orta"}
                      if tsay else None),
         "uyari_notu": UYARI_NOTU,
