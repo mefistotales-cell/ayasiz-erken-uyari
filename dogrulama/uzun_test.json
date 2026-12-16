@@ -59,5 +59,71 @@
   "bekleyen_gece": 5,
   "kural": "yalnız gece penceresinden önce alınmış ENS tahmini ile o gecenin ölçümü eşleşir"
  },
- "guncellendi": "2026-12-16T14:36Z"
+ "komsu_il": {
+  "aciklama": "Bölge dışındaki komşu il istasyonları (Karaman, Ereğli; yayla). Aynı kural ayrı sınanır; sonuçlar Çukurova sayımına eklenmez.",
+  "kural_izi": "06e58db66cf6",
+  "beklenti": {
+   "kaynak": "veri/dogrulama/bagimsiz_test.json (yürürlükteki ayar, 2025-26 kışı)",
+   "oncu_gun": {
+    "0": {
+     "don_le_0": {
+      "kacirma_ga95": [
+       0.2,
+       0.53
+      ],
+      "yanlis_alarm_ga95": [
+       0.27,
+       0.59
+      ]
+     },
+     "ayaz_le_2": {
+      "kacirma_ga95": [
+       0.12,
+       0.3
+      ],
+      "yanlis_alarm_ga95": [
+       0.17,
+       0.36
+      ]
+     }
+    },
+    "2": {
+     "don_le_0": {
+      "kacirma_ga95": [
+       0.12,
+       0.42
+      ],
+      "yanlis_alarm_ga95": [
+       0.26,
+       0.57
+      ]
+     },
+     "ayaz_le_2": {
+      "kacirma_ga95": [
+       0.13,
+       0.32
+      ],
+      "yanlis_alarm_ga95": [
+       0.17,
+       0.36
+      ]
+     }
+    }
+   }
+  },
+  "donemler": {},
+  "ilerleme": {
+   "sinanan_gece": 0,
+   "don_olayi": 0,
+   "ayaz_olayi": 0,
+   "gereken_don_olayi": 30,
+   "bekleyen_gece": 0,
+   "kural": "yalnız gece penceresinden önce alınmış ENS tahmini ile o gecenin ölçümü eşleşir"
+  },
+  "istasyonlar": [
+   "SYN:17246",
+   "SYN:17248"
+  ]
+ },
+ "guncellendi": "2026-12-16T14:45Z"
 }

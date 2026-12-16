@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-16T14:36Z",
+ "guncellendi": "2026-12-16T14:45Z",
  "topluluk": {},
  "met": {},
  "yayin_kurali": {
@@ -57,6 +57,10 @@
    "TTB:00204D62": "yeni",
    "TTB:00212B8D": "yeni"
   },
+  "komsu_il": [
+   "SYN:17246",
+   "SYN:17248"
+  ],
   "ayrinti": "dogrulama/istasyon_kalite.json"
  },
  "ortak_geceler": {
