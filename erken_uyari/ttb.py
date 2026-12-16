@@ -19,6 +19,7 @@ import urllib.request
 from datetime import datetime, timezone
 
 from . import gozlem
+from . import kalite as kalite_std
 from .ortak import TR, UA, ayar, yaz_json
 
 URL = "https://www.tarsustb.org.tr/akilli_tarim.php"
@@ -108,31 +109,15 @@ def okumalar(yol):
 
 
 def kalite(liste):
-    """Her okumaya kalite işareti koyar (yerinde, `_kalite` listesi). Ölçüt WMO/NOAA temel denetimlerinin sade hâli:
-    - aralik:  sıcaklık −20…+50 °C dışı (Çukurova için fiziksel sınır),
-    - sicrama: önceki okumaya göre 90 dakika içinde 6 °C'den büyük değişim,
-    - takili:  sıcaklık ve nem art arda 6 farklı okumada hiç değişmemiş (sensör donmuş),
+    """Her okumaya kalite işareti koyar (yerinde, `_kalite` listesi). Okuma denetimi bütün istasyonlar için ortaktır
+    (erken_uyari.kalite: aralik, sicrama, takili); iMetos'a özgü ek denetim:
     - saat_min: saatlik en düşük, anlık sıcaklıktan 5 °C'den fazla düşük (tek okuma hatası).
     İşaretli okuma gece en düşüğüne girmez; kayıttan silinmez."""
-    seri = 1
-    for i, r in enumerate(liste):
-        k = []
-        t = r.get("sicaklik_c")
-        if t is None or not -20 <= t <= 50:
-            k.append("aralik")
-        if i:
-            o = liste[i - 1]
-            dk = (r["_z"] - o["_z"]).total_seconds() / 60
-            if t is not None and o.get("sicaklik_c") is not None and dk <= 90 and abs(t - o["sicaklik_c"]) > 6:
-                k.append("sicrama")
-            ayni = t == o.get("sicaklik_c") and r.get("nem_yuzde") == o.get("nem_yuzde")
-            seri = seri + 1 if ayni else 1
-        if seri >= 6:
-            k.append("takili")
-        m = r.get("saat_en_dusuk_c")
+    kalite_std.okuma_denetle(liste)
+    for r in liste:
+        m, t = r.get("saat_en_dusuk_c"), r.get("sicaklik_c")
         if m is not None and t is not None and t - m > 5:
-            k.append("saat_min")
-        r["_kalite"] = k
+            r["_kalite"].append("saat_min")
     return liste
 
 

@@ -23,7 +23,7 @@ import time
 import traceback
 from datetime import date, datetime, timedelta, timezone
 
-from . import ens, gozlem
+from . import ens, gozlem, kalite
 from .ortak import TR, ayar, yaz_json
 
 KAYNAKLAR = ("met", "ens", "aifs", "gefs", "metar", "lst", "kayit")
@@ -135,6 +135,10 @@ def topla_metar(cikti, simdi, gunluk):
         raporlar += gozlem.metar_getir(icao)
     except Exception as hata:  # canlı API yedektir; arşiv yeterli
         gunluk("metar: canlı API alınamadı (%s)" % str(hata)[:100])
+    # İstasyon kalite standardı, okuma denetimi (erken_uyari.kalite): aralık ve sıçrama işaretli rapor gece en düşüğüne girmez
+    raporlar, isaretli = kalite.metar_denetle(raporlar)
+    if isaretli:
+        gunluk("metar: kalite denetiminde işaretlenen rapor: %s" % isaretli)
     yeni = gozlem.gece_enkucukleri(raporlar, e["gece_penceresi"], m["en_az_gozlem"])
     yol = _yolla(cikti, "gozlem", "metar_gece.json")
     eski = json.load(open(yol, encoding="utf-8")) if os.path.exists(yol) else {"kaynak": "METAR (IEM arşivi ve aviationweather.gov); köken havalimanı meteoroloji istasyonu", "istasyonlar": {}}
@@ -173,6 +177,9 @@ def kayit_guncelle(cikti, simdi, gunluk):
         for satir in open(yol_k, encoding="utf-8"):
             k = json.loads(satir)
             kayitlar[(k["istasyon"], k["gece"], k["kaynak"], k["kosu"])] = k
+    # İstasyon kalite standardı (erken_uyari.kalite): ölçütlere yalnız A/B sınıfı istasyonların ölçümü girer.
+    # Kayıttaki olcum_c değişmez; sınıf her çalışmada yeniden hesaplanır (istasyon düzelirse kendiliğinden girer).
+    siniflar = istasyon_kalitesi(cikti, simdi, gozlemler, t if os.path.exists(yol_t) else None)
     tahmin_kok = os.path.join(cikti, "tahmin")
     for gun in sorted(os.listdir(tahmin_kok)) if os.path.isdir(tahmin_kok) else []:
         for ad in sorted(os.listdir(os.path.join(tahmin_kok, gun))):
@@ -205,7 +212,8 @@ def kayit_guncelle(cikti, simdi, gunluk):
             f.write(json.dumps(kayitlar[anahtar], ensure_ascii=False) + "\n")
     os.replace(yol_k + ".tmp", yol_k)
     # Ölçütler: ENS (üyelerden) ve MET (tek değer) ayrı, öncü süre başına; yalnız pencere başlamadan alınmış tahminler.
-    gecerli = [k for k in kayitlar.values() if k.get("olcum_c") is not None and k.get("pencere_oncesi")]
+    kullan = {i for i, v in siniflar.items() if v["sinif"] in kalite.KULLANILIR}
+    gecerli = [k for k in kayitlar.values() if k.get("olcum_c") is not None and k.get("pencere_oncesi") and k["istasyon"] in kullan]
     topluluk = {}
     for k in gecerli:
         if k["kaynak"] != "met":
@@ -220,7 +228,9 @@ def kayit_guncelle(cikti, simdi, gunluk):
         "topluluk": {ad: dogrulama.ozetle(liste) for ad, liste in topluluk.items()},
         "met": {o: {"n": len(h), "sapma_c": round(sum(h) / len(h), 2), "omh_c": round(sum(abs(x) for x in h) / len(h), 2)}
                 for o, h in met_ozet.items()},
-        "yayin_kurali": yayin_kurali_olc(list(kayitlar.values())),
+        "yayin_kurali": yayin_kurali_olc([k for k in kayitlar.values() if k["istasyon"] in kullan]),
+        "istasyon_kalitesi": {"kullanilan": sorted(kullan), "disarida": {i: v["sinif"] for i, v in sorted(siniflar.items()) if i not in kullan},
+                              "ayrinti": "dogrulama/istasyon_kalite.json"},
         "ortak_geceler": ortak_gece_karsilastir(gecerli),
         "pencere": {"olcum": "yerel 18:00 – ertesi 09:00; dört dilimin (18–22, 22–02, 02–06, 06–09) her birinde ölçüm şart",
                     "met": "18:00–09:00 saatlik", "ens": "18:00–09:00, 3 saatlik en düşük (mn2t3)",
@@ -232,6 +242,23 @@ def kayit_guncelle(cikti, simdi, gunluk):
     eslesen["met"] = len(met_k)
     gunluk("kayit: %d kayıt, ölçümle eşleşen: %s" % (len(kayitlar), eslesen))
     return {"kayit": len(kayitlar), "eslesen": eslesen}
+
+
+def istasyon_kalitesi(cikti, simdi, gozlemler, ttb_gece=None):
+    """İstasyon sınıflarını hesaplar ve dogrulama/istasyon_kalite.json'a yazar (standart metniyle birlikte)."""
+    metar = {i: v for i, v in gozlemler.items() if not i.startswith("TTB:")}
+    konum = {s["icao"]: (s["enlem"], s["boylam"]) for s in ayar("metar.json")["istasyonlar"]}
+    for iid, ist in (ttb_gece or {}).get("istasyonlar", {}).items():
+        if ist.get("enlem") is not None:
+            konum["TTB:" + iid] = (ist["enlem"], ist["boylam"])
+    siniflar = kalite.istasyon_siniflari(simdi, metar_gece=metar, ttb_sureklilik=(ttb_gece or {}).get("sureklilik"))
+    degerler = {i: {g: v["en_dusuk_c"] for g, v in gz.items() if isinstance(v, dict) and "en_dusuk_c" in v}
+                for i, gz in gozlemler.items()}
+    yaz_json(_yolla(cikti, "dogrulama", "istasyon_kalite.json"), {
+        "guncellendi": simdi.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+        "standart": kalite.STANDART, "istasyonlar": siniflar,
+        "komsu_farki": kalite.komsu_farki(degerler, konum)[-50:]})
+    return siniflar
 
 
 def _pencere_bas(gece, pencere):

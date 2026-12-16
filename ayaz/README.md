@@ -52,3 +52,10 @@ sapması önce düzeltilir. Topluluk verisi yoksa ya da 48 saatten eskiyse seviy
 - **Kaynak sağlığı** (`erken_uyari/saglik.py` → `dogrulama/saglik.json`, geçmiş `durum_gecmis.jsonl`): kaynak başına son
   başarılı çalışma, son hata, son 7 günün çalışma ve hata sayısı; zamanlanmış çalışma atlanırsa `gecikmis` görünür.
 
+- **İstasyon kalite standardı** (`erken_uyari/kalite.py` → `dogrulama/istasyon_kalite.json`): METAR, TTB ve ileride
+  eklenecek her istasyon aynı üç katmandan geçer. (1) Okuma: −20…+50 °C dışı, 90 dk içinde 6 °C'den büyük sıçrama ve
+  6 okuma boyunca hiç değişmeyen (takılı) değer gece en düşüğüne girmez, kayıttan silinmez. (2) Gece: dört dilimin her
+  birinde ölçüm ve en az 12 okuma. (3) İstasyon sınıfı, son 7 gecede sayılır gece oranından: A ≥ %85, B ≥ %55, C daha
+  düşük ya da ölçüm gelmiyor, `yeni` 3 geceden kısa kayıt. Canlı doğrulama ölçütlerine yalnız A ve B girer; sınıf her
+  çalışmada yeniden hesaplanır. Aynı gece 15 km içindeki istasyonların ortancasından 5 °C'den büyük fark `komsu_farki`
+  olarak raporlanır, dışlanmaz (vadi ile yamaç arasında gerçek olabilir). Eşikler bu projenin seçimidir.
