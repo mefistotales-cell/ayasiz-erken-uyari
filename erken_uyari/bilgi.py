@@ -1,0 +1,117 @@
+"""Ayaz'ın bilgi bankası: kendi verisinden bulgu üretir, bulguyu YENİ ve BAĞIMSIZ veriyle sınar, tutmayanı siler.
+
+Bir bulgu, keşfedildiği verinin bittiği geceden (kesim) SONRA gelen ölçümlerle sınanır; keşif verisi sınamaya girmez.
+  aday        kesimden sonra henüz yeterli gece yok (< EN_AZ_SINAMA)
+  dogrulandi  yeni veride etki aynı yönde ve %95 güven aralığı sıfırı dışlıyor
+  curudu      yeni veride etki ters yönde anlamlı, ya da EN_AZ_CURUME gece sonra hâlâ anlamsız → bilgi bankasından
+              silinir (yalnız sayacı ve git geçmişi kalır)
+Bilgi bankası yalnız bulgu tutar, ham veri tutmaz. Doğrulanan bulgu bile yayındaki tahmine kendiliğinden uygulanmaz:
+uygulama kullanıcı onayı ister. Dosya: dogrulama/bilgi.json.
+
+Bulgu türleri:
+  istasyon_sapmasi   "<istasyon> gece en düşüğü ENS ortancasından X °C farklı" (keşif: iki kışlık mikroklima)
+  duzeltme_adayi     "<aday> düzeltmesi soğuk gecelerde yayındaki kuraldan iyi" (keşif: sürekli öğrenme, gölge)
+"""
+import json
+import math
+import os
+
+from . import ogrenme
+from .ortak import KOK
+
+EN_AZ_SINAMA = 30
+EN_AZ_CURUME = 90
+
+
+def _ga(d):
+    n = len(d)
+    if n < 2:
+        return None, None
+    m = sum(d) / n
+    sd = math.sqrt(sum((x - m) ** 2 for x in d) / (n - 1))
+    y = 1.96 * sd / math.sqrt(n)
+    return round(m, 3), [round(m - y, 3), round(m + y, 3)]
+
+
+def _durum(etki, d):
+    """Keşifteki etkinin yönü (etki) ile yeni veri d'yi karşılaştırır."""
+    n = len(d)
+    m, ga = _ga(d)
+    if n < EN_AZ_SINAMA or ga is None:
+        return "aday", n, m, ga
+    isaret = 1 if etki > 0 else -1
+    if (ga[0] > 0 and isaret > 0) or (ga[1] < 0 and isaret < 0):
+        return "dogrulandi", n, m, ga
+    if (ga[1] < 0 and isaret > 0) or (ga[0] > 0 and isaret < 0) or n >= EN_AZ_CURUME:
+        return "curudu", n, m, ga
+    return "aday", n, m, ga
+
+
+def kesifler(mikroklima_geriye, ogrenme_sonuc):
+    """Keşif verisinden anlamlı bulgular (güven aralığı sıfırı dışlayanlar)."""
+    b = []
+    son = (mikroklima_geriye.get("donem") or {}).get("son_gece")
+    for i, v in (mikroklima_geriye.get("istasyonlar") or {}).items():
+        t = v.get("tum_geceler") or {}
+        ga = t.get("ga95_c")
+        if ga and (ga[0] > 0 or ga[1] < 0):
+            b.append({"id": "istasyon_sapmasi:" + i, "tur": "istasyon_sapmasi", "istasyon": i, "kesim": son,
+                      "ifade": "%s (%s) gece en düşüğü ECMWF ENS ortancasından ortalama %+.2f °C farklı"
+                               % (v.get("ad", i), v.get("il", ""), t["ortalama_c"]),
+                      "kesif": {"n": t["n"], "etki_c": t["ortalama_c"], "ga95": ga}})
+    for a, v in (ogrenme_sonuc.get("adaylar") or {}).items():
+        if v.get("soguk_karar") == "yararli_aday":
+            b.append({"id": "duzeltme_adayi:" + a, "tur": "duzeltme_adayi", "aday": a, "kesim": ogrenme_sonuc.get("son_gece"),
+                      "ifade": "'%s' düzeltmesi soğuk gecelerde (ölçüm ≤ 2 °C) yayındaki kuraldan %.2f °C daha az hata yapıyor"
+                               % (a, -v["soguk_mevcuda_gore_fark_c"]),
+                      "kesif": {"n": v["soguk_geceler"]["n"], "etki_c": v["soguk_mevcuda_gore_fark_c"], "ga95": v["soguk_ga95"]}})
+    return b
+
+
+def sinama_verisi(bulgu, cift, hata, soguk):
+    """Kesimden sonraki gecelerden bulgunun sınama dizisi."""
+    k = bulgu.get("kesim") or "0000"
+    if bulgu["tur"] == "istasyon_sapmasi":
+        return [o - p for (i, g, p, o) in cift if i == bulgu["istasyon"] and g > k]
+    if bulgu["tur"] == "duzeltme_adayi":
+        a = bulgu["aday"]
+        return [abs(x) - abs(y) for (i, g, p, o), x, y, s in zip(cift, hata[a], hata["mevcut"], soguk) if s and g > k]
+    return []
+
+
+def guncelle(eski, yeni_kesifler, cift, simdi):
+    hata, soguk = ogrenme.degerlendir(cift)
+    bulgular = {b["id"]: b for b in (eski.get("bulgular") or [])}
+    for b in yeni_kesifler:  # yeni keşif eklenir; var olanın kesimi değişmez (sınama verisi sızmasın)
+        bulgular.setdefault(b["id"], dict(b, ilk_goruldu=simdi))
+    elenen = list(eski.get("elenen") or [])
+    kalan = []
+    for b in bulgular.values():
+        d = sinama_verisi(b, cift, hata, soguk)
+        durum, n, m, ga = _durum(b["kesif"]["etki_c"], d)
+        b.update(durum=durum, sinama={"n": n, "etki_c": m, "ga95": ga}, son_sinama=simdi)
+        if durum == "curudu":
+            elenen.append({"id": b["id"], "silindi": simdi, "sinama": b["sinama"]})
+        else:
+            kalan.append(b)
+    return {
+        "aciklama": "Ayaz'ın kendi verisinden ürettiği ve yeni, bağımsız veriyle sınadığı bulgular. Tutmayan silinir. "
+                    "Yayındaki tahmine kendiliğinden uygulanmaz.",
+        "guncellendi": simdi,
+        "sayilar": {"dogrulandi": sum(b["durum"] == "dogrulandi" for b in kalan),
+                    "aday": sum(b["durum"] == "aday" for b in kalan), "silinen_toplam": len(elenen)},
+        "bulgular": sorted(kalan, key=lambda b: b["id"]),
+        "elenen": elenen[-50:],
+    }
+
+
+def yaz(cikti, canli_gecerli, ogrenme_sonuc, simdi_s):
+    from .ortak import yaz_json
+    ym = os.path.join(KOK, "veri", "dogrulama", "mikroklima.json")
+    mk = json.load(open(ym, encoding="utf-8")) if os.path.exists(ym) else {}
+    yol = os.path.join(cikti, "dogrulama", "bilgi.json")
+    eski = json.load(open(yol, encoding="utf-8")) if os.path.exists(yol) else {}
+    cift = ogrenme.ciftler(canli_gecerli, ogrenme.geriye_kayitlar())
+    o = guncelle(eski, kesifler(mk, ogrenme_sonuc), cift, simdi_s)
+    yaz_json(yol, o)
+    return o

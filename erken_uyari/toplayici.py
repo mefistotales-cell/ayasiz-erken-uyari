@@ -23,7 +23,7 @@ import time
 import traceback
 from datetime import date, datetime, timedelta, timezone
 
-from . import ens, gozlem, kalite
+from . import budama, ens, gozlem, kalite
 from .ortak import TR, ayar, yaz_json
 
 KAYNAKLAR = ("met", "ens", "aifs", "gefs", "metar", "synop", "lst", "kayit", "bulten")
@@ -278,6 +278,15 @@ def kayit_guncelle(cikti, simdi, gunluk):
                     olc = (gozlemler.get(icao) or {}).get(gece)
                     k["olcum_c"] = olc["en_dusuk_c"] if olc else None
                     kayitlar[anahtar] = k
+    # Ölçüm, ham tahmin dosyası budanmış eski kayıtlara da işlenir
+    for k in kayitlar.values():
+        if k.get("olcum_c") is None:
+            olc = (gozlemler.get(k["istasyon"]) or {}).get(k["gece"])
+            if olc:
+                k["olcum_c"] = olc["en_dusuk_c"]
+    kayitlar, silinen = budama.kayit_buda(kayitlar, simdi)
+    if silinen:
+        gunluk("budama: ölçümü artık gelmeyecek %d kayıt silindi" % silinen)
     with open(yol_k + ".tmp", "w", encoding="utf-8") as f:
         for anahtar in sorted(kayitlar):
             f.write(json.dumps(kayitlar[anahtar], ensure_ascii=False) + "\n")
@@ -328,6 +337,9 @@ def kayit_guncelle(cikti, simdi, gunluk):
     try:
         og = ogrenme.yaz(cikti, gecerli, simdi.astimezone(timezone.utc))
         gunluk("ogrenme: %d çift; karar %s" % (og["cift_sayisi"], {a: v.get("karar") for a, v in og["adaylar"].items() if "karar" in v}))
+        from . import bilgi
+        bb = bilgi.yaz(cikti, gecerli, og, simdi.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"))
+        gunluk("bilgi: %s" % bb["sayilar"])
     except Exception as e:  # öğrenme hatası kaydı düşürmez
         gunluk("ogrenme: hata %s" % e)
     eslesen = {ad: len(v) for ad, v in topluluk.items()}
@@ -430,6 +442,11 @@ def calistir(cikti, kaynaklar=KAYNAKLAR, simdi=None, gunluk=print):
         except Exception as e:
             durum["kaynaklar"][ad] = {"durum": "hata", "sure_sn": round(time.time() - bas), "hata": ("%s: %s" % (type(e).__name__, e))[:300]}
             gunluk("%s HATA: %s" % (ad, traceback.format_exc(limit=2)))
+    # Bilgi kirliliğini önle: işini bitirmiş ham tahmin özetleri çalışma dalından silinir (git geçmişinde kalır)
+    silinen = budama.tahmin_buda(cikti, simdi)
+    if silinen:
+        durum["budama"] = {"silinen_tahmin_gunleri": silinen}
+        gunluk("budama: %d günlük ham tahmin özeti silindi" % len(silinen))
     yaz_json(_yolla(cikti, "durum.json"), durum)
     from . import saglik
     saglik.gecmise_ekle(cikti, durum)  # durum.json her çalışmada değişir; geçmiş birikir

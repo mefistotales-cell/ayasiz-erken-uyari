@@ -138,3 +138,35 @@ def test_ogrenme_ileriye_donuk_ve_karar():
     assert ogrenme.karar([-0.1, 0.1], 100) == "fark_yok"
     o = ogrenme.hesapla([], kay)
     assert o["uygulanan"] == "mevcut" and o["adaylar"]["yok"]["karar"] == "kanit_yetersiz"
+
+
+def test_bilgi_bankasi_yasam_dongusu():
+    from erken_uyari import bilgi
+    mk = {"donem": {"son_gece": "2026-03-31"},
+          "istasyonlar": {"S": {"ad": "S", "il": "x", "tum_geceler": {"n": 200, "ortalama_c": -1.0, "ga95_c": [-1.2, -0.8]}},
+                          "T": {"ad": "T", "il": "x", "tum_geceler": {"n": 200, "ortalama_c": 0.1, "ga95_c": [-0.1, 0.3]}}}}
+    k = bilgi.kesifler(mk, {})
+    assert [b["id"] for b in k] == ["istasyon_sapmasi:S"]  # anlamsız fark bulgu olmaz
+    # keşif verisi (kesimden önce) sınamaya girmez
+    once = [("S", "2026-01-%02d" % (i + 1), 5.0, 9.0) for i in range(28)]
+    o = bilgi.guncelle({}, k, once, "t1")
+    assert o["bulgular"][0]["durum"] == "aday" and o["bulgular"][0]["sinama"]["n"] == 0
+    tutan = once + [("S", "2026-12-%02d" % (i % 28 + 1) + ("" if i < 28 else "x"), 5.0, 4.0 - 0.1 * (i % 3)) for i in range(35)]
+    o = bilgi.guncelle(o, k, tutan, "t2")
+    assert o["bulgular"][0]["durum"] == "dogrulandi"
+    tutmayan = once + [("S", "2026-12-%02dx%d" % (i % 28 + 1, i), 5.0, 6.0 + 0.1 * (i % 3)) for i in range(35)]
+    o = bilgi.guncelle({}, k, tutmayan, "t3")
+    assert o["bulgular"] == [] and o["sayilar"]["silinen_toplam"] == 1
+
+
+def test_budama(tmp_path):
+    from datetime import datetime, timezone
+    from erken_uyari import budama
+    simdi = datetime(2026, 12, 30, 12, tzinfo=timezone.utc)
+    for g in ("2026-12-01", "2026-12-20"):
+        (tmp_path / "tahmin" / g).mkdir(parents=True)
+    assert budama.tahmin_buda(str(tmp_path), simdi) == ["2026-12-01"]
+    k = {1: {"gece": "2026-12-10", "olcum_c": None}, 2: {"gece": "2026-12-10", "olcum_c": 1.0},
+         3: {"gece": "2026-12-25", "olcum_c": None}}
+    kalan, n = budama.kayit_buda(k, simdi)
+    assert n == 1 and set(kalan) == {2, 3}

@@ -58,6 +58,13 @@ sapması önce düzeltilir. Topluluk verisi yoksa ya da 48 saatten eskiyse seviy
   Tüm geceler ve soğuk geceler (ölçüm ≤ 2 °C) için ayrı karar (kanit_yetersiz / fark_yok / yararli_aday / kotu).
   Yayındaki tahmine uygulanmaz; bir adayı uygulamak kullanıcı onayı ister (kural izi değişir, uzun test yeni döneme
   geçer). Günlük seyri `ogrenme_gecmisi.jsonl` biriktirir.
+- **Bilgi bankası** (`erken_uyari/bilgi.py` → `dogrulama/bilgi.json`): Ayaz kendi verisinden bulgu üretir (istasyon
+  sapması, yararlı düzeltme adayı) ve bulguyu yalnız keşfedildiği tarihten SONRA gelen, keşifte kullanılmamış ölçümlerle
+  sınar: 30 gece sonra etki aynı yönde anlamlıysa `dogrulandi`; ters yönde anlamlıysa ya da 90 gece sonra hâlâ
+  anlamsızsa `curudu` ve bankadan silinir. Doğrulanan bulgu da yayındaki tahmine onaysız uygulanmaz.
+- **Budama** (`erken_uyari/budama.py`): bilgi kirliliği olmasın diye 21 günden eski ham tahmin özetleri ve gecesinin
+  üzerinden 10 gün geçip ölçümü hâlâ gelmemiş kayıtlar çalışma dalından silinir (git geçmişinde kalır). Ölçümler,
+  ölçümlü kayıtlar, öğrenme geçmişi, bilgi bankası ve bülten arşivi silinmez.
 - **Bülten arşivi** (`arsiv/bulten.jsonl`): yayımlanan bültenin nokta × gece sayıları (seviye, don/ayaz olasılığı,
   P10–P90, yöntem, koşu) siteden `paylasim.json` sözleşmesiyle çekilip birikir; sayılar değişmediyse satır yazılmaz.
   Yalnız istasyonlar değil, yayımlanan her nokta tahmini sonradan sınanabilsin diye.
