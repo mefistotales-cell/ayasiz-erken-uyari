@@ -1,0 +1,205 @@
+{
+ "uretildi": "2026-12-16T15:49Z",
+ "kaynak_sagligi": {
+  "aifs": {
+   "durum": "tamam",
+   "veri_yasi_saat": 0.0,
+   "son_hata": null,
+   "hata_7g": 0,
+   "calisma_7g": 9
+  },
+  "bulten": {
+   "durum": "tamam",
+   "veri_yasi_saat": 0.0,
+   "son_hata": null,
+   "hata_7g": 0,
+   "calisma_7g": 6
+  },
+  "ens": {
+   "durum": "tamam",
+   "veri_yasi_saat": 0.0,
+   "son_hata": null,
+   "hata_7g": 0,
+   "calisma_7g": 9
+  },
+  "gefs": {
+   "durum": "tamam",
+   "veri_yasi_saat": 0.0,
+   "son_hata": null,
+   "hata_7g": 0,
+   "calisma_7g": 9
+  },
+  "kayit": {
+   "durum": "tamam",
+   "veri_yasi_saat": 0.0,
+   "son_hata": null,
+   "hata_7g": 0,
+   "calisma_7g": 9
+  },
+  "lst": {
+   "durum": "tamam",
+   "veri_yasi_saat": 0.0,
+   "son_hata": null,
+   "hata_7g": 0,
+   "calisma_7g": 9
+  },
+  "met": {
+   "durum": "tamam",
+   "veri_yasi_saat": 0.0,
+   "son_hata": null,
+   "hata_7g": 0,
+   "calisma_7g": 9
+  },
+  "metar": {
+   "durum": "tamam",
+   "veri_yasi_saat": 0.0,
+   "son_hata": null,
+   "hata_7g": 0,
+   "calisma_7g": 9
+  },
+  "synop": {
+   "durum": "tamam",
+   "veri_yasi_saat": 0.0,
+   "son_hata": null,
+   "hata_7g": 0,
+   "calisma_7g": 7
+  },
+  "ttb": {
+   "durum": "tamam",
+   "veri_yasi_saat": 0.0,
+   "son_hata": null,
+   "hata_7g": 0,
+   "calisma_7g": 12
+  }
+ },
+ "hata_toplam_7g": 0,
+ "olcum": {
+  "METAR": {
+   "istasyon": 4,
+   "son_7_gece_olcum": 19,
+   "en_yeni_gece": "2026-12-15"
+  },
+  "SYNOP": {
+   "istasyon": 7,
+   "son_7_gece_olcum": 14,
+   "en_yeni_gece": "2026-12-15"
+  },
+  "TTB": {
+   "istasyon": 6,
+   "son_7_gece_olcum": 0,
+   "istasyonlar": {
+    "00204B2B": {
+     "ad": "Ali Efendioğlu",
+     "son_olcum": "2026-12-16T18:00:01+03:00",
+     "veri_yasi_saat": 0.8,
+     "son_24s_saat": 7,
+     "kesinti_sayisi": 0,
+     "teshis": "tamam"
+    },
+    "00204B79": {
+     "ad": "Hacıbozan",
+     "son_olcum": "2026-12-16T05:45:16+03:00",
+     "veri_yasi_saat": 13.0,
+     "son_24s_saat": 1,
+     "kesinti_sayisi": 1,
+     "teshis": "cihaz haberleşmiyor: enerji (pil, panel) ya da bağlantı kesintisi olası, yerinde bakım gerekir"
+    },
+    "00204B86": {
+     "ad": "Camilimanda",
+     "son_olcum": "2026-12-16T18:00:01+03:00",
+     "veri_yasi_saat": 0.8,
+     "son_24s_saat": 7,
+     "kesinti_sayisi": 0,
+     "teshis": "tamam"
+    },
+    "00204BA6": {
+     "ad": "Deliminnet",
+     "son_olcum": "2026-12-16T18:00:15+03:00",
+     "veri_yasi_saat": 0.8,
+     "son_24s_saat": 8,
+     "kesinti_sayisi": 0,
+     "teshis": "tamam"
+    },
+    "00204D62": {
+     "ad": "Özlüce",
+     "son_olcum": "2026-12-16T18:00:09+03:00",
+     "veri_yasi_saat": 0.8,
+     "son_24s_saat": 8,
+     "kesinti_sayisi": 0,
+     "teshis": "tamam"
+    },
+    "00212B8D": {
+     "ad": "Verimli İklim İstasyonu",
+     "son_olcum": "2026-12-16T18:00:01+03:00",
+     "veri_yasi_saat": 0.8,
+     "son_24s_saat": 8,
+     "kesinti_sayisi": 0,
+     "teshis": "tamam"
+    }
+   }
+  }
+ },
+ "kalite": {
+  "kullanilan": [
+   "LTAF",
+   "LTAG",
+   "LTDA",
+   "LTDB"
+  ],
+  "disarida": {
+   "SYN:17246": "yeni",
+   "SYN:17248": "yeni",
+   "SYN:17320": "yeni",
+   "SYN:17330": "yeni",
+   "SYN:17340": "yeni",
+   "SYN:17355": "yeni",
+   "SYN:17370": "yeni",
+   "TTB:00204B2B": "yeni",
+   "TTB:00204B79": "yeni",
+   "TTB:00204B86": "yeni",
+   "TTB:00204BA6": "yeni",
+   "TTB:00204D62": "yeni",
+   "TTB:00212B8D": "yeni"
+  },
+  "komsu_il": [
+   "SYN:17246",
+   "SYN:17248"
+  ]
+ },
+ "kayit": {
+  "toplam": 883,
+  "olcumlu": 20,
+  "pencere_oncesi_olcumlu": 0
+ },
+ "dogruluk": {
+  "tum_eslesmeler": {},
+  "ortak_geceler": {
+   "istasyon_gece": 0,
+   "kaynaklar": {}
+  },
+  "eslesen_kayit": 0,
+  "gece_sayisi": 0
+ },
+ "dogruluk_komsu_il": {
+  "tum_eslesmeler": {},
+  "ortak_geceler": {
+   "istasyon_gece": 0,
+   "kaynaklar": {}
+  },
+  "eslesen_kayit": 0,
+  "gece_sayisi": 0
+ },
+ "canli_test": {
+  "sinanan_gece": 0,
+  "don_olayi": 0,
+  "ayaz_olayi": 0,
+  "gereken_don_olayi": 30,
+  "bekleyen_gece": 5,
+  "kural": "yalnız gece penceresinden önce alınmış ENS tahmini ile o gecenin ölçümü eşleşir"
+ },
+ "ogrenme": {
+  "dogrulandi": 0,
+  "aday": 5,
+  "silinen_toplam": 0
+ }
+}

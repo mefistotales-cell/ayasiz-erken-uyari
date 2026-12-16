@@ -1,11 +1,11 @@
 {
- "denetim": "2026-12-16T14:46Z",
+ "denetim": "2026-12-16T15:49Z",
  "kaynaklar": {
   "aifs": {
-   "son_calisma": "2026-12-16T14:45Z",
-   "son_basarili": "2026-12-16T14:45Z",
+   "son_calisma": "2026-12-16T15:48Z",
+   "son_basarili": "2026-12-16T15:48Z",
    "son_hata": null,
-   "calisma_7g": 8,
+   "calisma_7g": 9,
    "hata_7g": 0,
    "kosu": "2026-12-16T00Z",
    "yas_saat": 0.0,
@@ -13,85 +13,8 @@
    "beklenen_en_uzun_aralik_saat": 14
   },
   "bulten": {
-   "son_calisma": "2026-12-16T14:45Z",
-   "son_basarili": "2026-12-16T14:45Z",
-   "son_hata": null,
-   "calisma_7g": 5,
-   "hata_7g": 0,
-   "kosu": null,
-   "yas_saat": 0.0,
-   "durum": "tamam",
-   "beklenen_en_uzun_aralik_saat": 14
-  },
-  "ens": {
-   "son_calisma": "2026-12-16T14:45Z",
-   "son_basarili": "2026-12-16T14:45Z",
-   "son_hata": null,
-   "calisma_7g": 8,
-   "hata_7g": 0,
-   "kosu": "2026-12-16T00Z",
-   "yas_saat": 0.0,
-   "durum": "tamam",
-   "beklenen_en_uzun_aralik_saat": 14
-  },
-  "gefs": {
-   "son_calisma": "2026-12-16T14:45Z",
-   "son_basarili": "2026-12-16T14:45Z",
-   "son_hata": null,
-   "calisma_7g": 8,
-   "hata_7g": 0,
-   "kosu": "2026-12-16T06Z",
-   "yas_saat": 0.0,
-   "durum": "tamam",
-   "beklenen_en_uzun_aralik_saat": 14
-  },
-  "kayit": {
-   "son_calisma": "2026-12-16T14:45Z",
-   "son_basarili": "2026-12-16T14:45Z",
-   "son_hata": null,
-   "calisma_7g": 8,
-   "hata_7g": 0,
-   "kosu": null,
-   "yas_saat": 0.0,
-   "durum": "tamam",
-   "beklenen_en_uzun_aralik_saat": 14
-  },
-  "lst": {
-   "son_calisma": "2026-12-16T14:45Z",
-   "son_basarili": "2026-12-16T14:45Z",
-   "son_hata": null,
-   "calisma_7g": 8,
-   "hata_7g": 0,
-   "kosu": null,
-   "yas_saat": 0.0,
-   "durum": "tamam",
-   "beklenen_en_uzun_aralik_saat": 14
-  },
-  "met": {
-   "son_calisma": "2026-12-16T14:45Z",
-   "son_basarili": "2026-12-16T14:45Z",
-   "son_hata": null,
-   "calisma_7g": 8,
-   "hata_7g": 0,
-   "kosu": null,
-   "yas_saat": 0.0,
-   "durum": "tamam",
-   "beklenen_en_uzun_aralik_saat": 14
-  },
-  "metar": {
-   "son_calisma": "2026-12-16T14:45Z",
-   "son_basarili": "2026-12-16T14:45Z",
-   "son_hata": null,
-   "calisma_7g": 8,
-   "hata_7g": 0,
-   "kosu": null,
-   "yas_saat": 0.0,
-   "durum": "tamam",
-   "beklenen_en_uzun_aralik_saat": 14
-  },
-  "synop": {
-   "son_calisma": "2026-12-16T14:45Z",
-   "son_basarili": "2026-12-16T14:45Z",
+   "son_calisma": "2026-12-16T15:48Z",
+   "son_basarili": "2026-12-16T15:48Z",
    "son_hata": null,
    "calisma_7g": 6,
    "hata_7g": 0,
@@ -100,14 +23,91 @@
    "durum": "tamam",
    "beklenen_en_uzun_aralik_saat": 14
   },
-  "ttb": {
-   "son_calisma": "2026-12-16T14:21Z",
-   "son_basarili": "2026-12-16T14:21Z",
+  "ens": {
+   "son_calisma": "2026-12-16T15:48Z",
+   "son_basarili": "2026-12-16T15:48Z",
+   "son_hata": null,
+   "calisma_7g": 9,
+   "hata_7g": 0,
+   "kosu": "2026-12-16T00Z",
+   "yas_saat": 0.0,
+   "durum": "tamam",
+   "beklenen_en_uzun_aralik_saat": 14
+  },
+  "gefs": {
+   "son_calisma": "2026-12-16T15:48Z",
+   "son_basarili": "2026-12-16T15:48Z",
+   "son_hata": null,
+   "calisma_7g": 9,
+   "hata_7g": 0,
+   "kosu": "2026-12-16T06Z",
+   "yas_saat": 0.0,
+   "durum": "tamam",
+   "beklenen_en_uzun_aralik_saat": 14
+  },
+  "kayit": {
+   "son_calisma": "2026-12-16T15:48Z",
+   "son_basarili": "2026-12-16T15:48Z",
    "son_hata": null,
    "calisma_7g": 9,
    "hata_7g": 0,
    "kosu": null,
-   "yas_saat": 0.4,
+   "yas_saat": 0.0,
+   "durum": "tamam",
+   "beklenen_en_uzun_aralik_saat": 14
+  },
+  "lst": {
+   "son_calisma": "2026-12-16T15:48Z",
+   "son_basarili": "2026-12-16T15:48Z",
+   "son_hata": null,
+   "calisma_7g": 9,
+   "hata_7g": 0,
+   "kosu": null,
+   "yas_saat": 0.0,
+   "durum": "tamam",
+   "beklenen_en_uzun_aralik_saat": 14
+  },
+  "met": {
+   "son_calisma": "2026-12-16T15:48Z",
+   "son_basarili": "2026-12-16T15:48Z",
+   "son_hata": null,
+   "calisma_7g": 9,
+   "hata_7g": 0,
+   "kosu": null,
+   "yas_saat": 0.0,
+   "durum": "tamam",
+   "beklenen_en_uzun_aralik_saat": 14
+  },
+  "metar": {
+   "son_calisma": "2026-12-16T15:48Z",
+   "son_basarili": "2026-12-16T15:48Z",
+   "son_hata": null,
+   "calisma_7g": 9,
+   "hata_7g": 0,
+   "kosu": null,
+   "yas_saat": 0.0,
+   "durum": "tamam",
+   "beklenen_en_uzun_aralik_saat": 14
+  },
+  "synop": {
+   "son_calisma": "2026-12-16T15:48Z",
+   "son_basarili": "2026-12-16T15:48Z",
+   "son_hata": null,
+   "calisma_7g": 7,
+   "hata_7g": 0,
+   "kosu": null,
+   "yas_saat": 0.0,
+   "durum": "tamam",
+   "beklenen_en_uzun_aralik_saat": 14
+  },
+  "ttb": {
+   "son_calisma": "2026-12-16T15:47Z",
+   "son_basarili": "2026-12-16T15:47Z",
+   "son_hata": null,
+   "calisma_7g": 12,
+   "hata_7g": 0,
+   "kosu": null,
+   "yas_saat": 0.0,
    "durum": "tamam",
    "beklenen_en_uzun_aralik_saat": 3
   }
@@ -118,18 +118,18 @@
   "TTB:00212B8D": {
    "ad": "Verimli İklim İstasyonu",
    "durum": "tamam",
-   "son_olcum": "2026-12-16T17:00:01+03:00",
-   "son_24s_saat": 7,
-   "en_uzun_bosluk_saat": 14.6,
+   "son_olcum": "2026-12-16T18:00:01+03:00",
+   "son_24s_saat": 8,
+   "en_uzun_bosluk_saat": 2.0,
    "sayilan_gece": 0,
    "gece": 1
   },
   "TTB:00204B2B": {
    "ad": "Ali Efendioğlu",
    "durum": "tamam",
-   "son_olcum": "2026-12-16T17:00:01+03:00",
-   "son_24s_saat": 6,
-   "en_uzun_bosluk_saat": 14.6,
+   "son_olcum": "2026-12-16T18:00:01+03:00",
+   "son_24s_saat": 7,
+   "en_uzun_bosluk_saat": 3.0,
    "sayilan_gece": 0,
    "gece": 1
   },
@@ -138,34 +138,34 @@
    "durum": "ölçüm gelmiyor",
    "son_olcum": "2026-12-16T05:45:16+03:00",
    "son_24s_saat": 1,
-   "en_uzun_bosluk_saat": 12.4,
+   "en_uzun_bosluk_saat": 13.0,
    "sayilan_gece": 0,
    "gece": 1
   },
   "TTB:00204B86": {
    "ad": "Camilimanda",
    "durum": "tamam",
-   "son_olcum": "2026-12-16T16:00:01+03:00",
-   "son_24s_saat": 6,
-   "en_uzun_bosluk_saat": 14.6,
+   "son_olcum": "2026-12-16T18:00:01+03:00",
+   "son_24s_saat": 7,
+   "en_uzun_bosluk_saat": 3.0,
    "sayilan_gece": 0,
    "gece": 1
   },
   "TTB:00204BA6": {
    "ad": "Deliminnet",
    "durum": "tamam",
-   "son_olcum": "2026-12-16T17:00:16+03:00",
-   "son_24s_saat": 7,
-   "en_uzun_bosluk_saat": 14.6,
+   "son_olcum": "2026-12-16T18:00:15+03:00",
+   "son_24s_saat": 8,
+   "en_uzun_bosluk_saat": 3.0,
    "sayilan_gece": 0,
    "gece": 1
   },
   "TTB:00204D62": {
    "ad": "Özlüce",
    "durum": "tamam",
-   "son_olcum": "2026-12-16T17:00:09+03:00",
-   "son_24s_saat": 7,
-   "en_uzun_bosluk_saat": 14.6,
+   "son_olcum": "2026-12-16T18:00:09+03:00",
+   "son_24s_saat": 8,
+   "en_uzun_bosluk_saat": 3.0,
    "sayilan_gece": 0,
    "gece": 1
   }
