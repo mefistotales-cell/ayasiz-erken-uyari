@@ -46,7 +46,7 @@ jobs:
         if: always()
         run: |
           python3 -E -s -B -m erken_uyari.paylasim --yaz .veri
-          git -C .veri add gozlem/ttb.jsonl gozlem/ttb_gece.json gozlem/ttb_durum.jsonl paylasim.json
+          git -C .veri add gozlem/ttb.jsonl gozlem/ttb_saatlik.jsonl gozlem/ttb_gece.json gozlem/ttb_durum.jsonl paylasim.json
           if git -C .veri diff --cached --quiet; then echo "Değişiklik yok."; exit 0; fi
           git -C .veri commit -q -m "TTB istasyonları $(TZ=Europe/Istanbul date '+%F %H:%M') (otomatik)"
           for i in 1 2 3; do
