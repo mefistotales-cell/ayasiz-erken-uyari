@@ -1,0 +1,35 @@
+name: İstasyon arama (NOAA ISD, elle)
+# NOAA Integrated Surface Database istasyon listesinden Adana, Mersin, Hatay çevresindeki istasyonları ve
+# son yıllardaki veri kapsamını listeler. Yalnız okur, hiçbir yere yazmaz.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Bölgedeki istasyonlar
+        run: |
+          curl -sSfL -m 120 https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv -o isd.csv
+          python3 - <<'PY' | tee liste.txt
+          import csv
+          for r in csv.DictReader(open("isd.csv", encoding="latin-1")):
+              try:
+                  la, lo = float(r["LAT"]), float(r["LON"])
+              except ValueError:
+                  continue
+              if 35.7 <= la <= 37.8 and 32.4 <= lo <= 36.8 and r["END"] >= "20240101":
+                  print(r["USAF"], r["WBAN"], r["CTRY"], r["STATION NAME"], la, lo, r["ELEV(M)"], r["BEGIN"], r["END"], sep=" | ")
+          PY
+          grep -i "17645\|TIGEM\|HTTG" liste.txt || echo "17645 / TIGEM listede yok"
+      - name: 2026 kapsamı (gözlem sayısı)
+        run: |
+          for id in $(cut -d'|' -f1,2 liste.txt | tr -d ' ' | tr '|' '-'); do
+            n=$(curl -sfL -m 60 "https://www.ncei.noaa.gov/data/global-hourly/access/2026/${id}.csv" | wc -l)
+            echo "$id 2026 satır: $n"
+          done | tee -a "$GITHUB_STEP_SUMMARY"
+          { echo '### Bölge istasyonları'; echo '```'; cat liste.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
