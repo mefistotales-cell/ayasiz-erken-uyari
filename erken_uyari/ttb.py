@@ -187,8 +187,12 @@ def calistir(cikti, html=None, simdi=None):
     istasyonlar = ayikla(html if html is not None else sayfa_getir())
     yol, yeni = kaydet(cikti, istasyonlar)
     noktalar = ayar_noktalar()
+    # Sayfa bir istasyonu o an boş (sıcaklık null) verirse istasyon listeden düşmesin: kayıttaki son okuması kullanılır.
+    # Yoksa eşleştirme o çalışmada TTB istasyonunu hiç görmez.
+    son = {i: {k: v for k, v in r[-1].items() if k != "_z"} for i, r in okumalar(yol).items()} if os.path.exists(yol) else {}
+    son.update({s["id"]: s for s in istasyonlar})
     ozet = {}
-    for s in istasyonlar:
+    for s in son.values():
         nid, km = en_yakin_nokta(s["enlem"], s["boylam"], noktalar)
         ozet[s["id"]] = {"ad": s["ad"], "enlem": s["enlem"], "boylam": s["boylam"], "rakim_m": s["rakim_m"],
                          "en_yakin_nokta": nid, "uzaklik_km": km}
@@ -197,9 +201,9 @@ def calistir(cikti, html=None, simdi=None):
     sure = sureklilik(yol, pencere, simdi)
     yaz_json(os.path.join(cikti, "gozlem", "ttb_gece.json"),
              {"kaynak": KAYNAK, "guncelleme": simdi.strftime("%Y-%m-%dT%H:%MZ"), "istasyonlar": ozet,
-              "geceler": geceler, "son_olcum": {s["id"]: s for s in istasyonlar}, "sureklilik": sure,
+              "geceler": geceler, "son_olcum": son, "sureklilik": sure,
               "kalite_kurali": "aralik −20…50 °C, 90 dk'da 6 °C'den büyük sıçrama, 6 okuma takılı değer: gece en düşüğüne girmez"})
-    return {"istasyon": len(istasyonlar), "yeni_kayit": yeni, "gece": sum(len(v) for v in geceler.values()),
+    return {"istasyon": len(son), "sayfada_olcumlu": len(istasyonlar), "yeni_kayit": yeni, "gece": sum(len(v) for v in geceler.values()),
             "olcum_gelmeyen": sorted(i for i, v in sure.items() if v["durum"] != "tamam")}
 
 

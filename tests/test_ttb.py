@@ -64,3 +64,13 @@ def test_sureklilik(tmp_path):
     g = s["A"]["geceler"]["2026-12-15"]
     assert g["sayilir"] and g["dilim"] == 4 and g["okuma"] == 16
     assert s["A"]["durum"] == "tamam"
+
+
+def test_sayfa_bos_gelince_istasyon_listeden_dusmez(tmp_path):
+    z = datetime(2026, 12, 16, 17, 0, tzinfo=TR)
+    ttb.calistir(str(tmp_path), html=_sayfa([_ist(z, 14.0)]))
+    r = ttb.calistir(str(tmp_path), html=_sayfa([_ist(z + timedelta(hours=1), None)]))  # sayfa sıcaklığı null
+    g = json.load(open(tmp_path / "gozlem" / "ttb_gece.json"))
+    assert r["istasyon"] == 1 and r["sayfada_olcumlu"] == 0
+    assert g["istasyonlar"]["00204B79"]["en_yakin_nokta"] == "hacibozan"
+    assert g["son_olcum"]["00204B79"]["sicaklik_c"] == 14.0
