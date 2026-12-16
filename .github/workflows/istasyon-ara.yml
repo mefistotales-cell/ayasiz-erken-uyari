@@ -26,10 +26,15 @@ jobs:
                   print(r["USAF"], r["WBAN"], r["CTRY"], r["STATION NAME"], la, lo, r["ELEV(M)"], r["BEGIN"], r["END"], sep=" | ")
           PY
           grep -i "17645\|TIGEM\|HTTG" liste.txt || echo "17645 / TIGEM listede yok"
-      - name: 2026 kapsamı (gözlem sayısı)
+      - name: Güncel veri var mı (yanıt koduyla)
         run: |
-          for id in $(cut -d'|' -f1,2 liste.txt | tr -d ' ' | tr '|' '-'); do
-            n=$(curl -sfL -m 60 "https://www.ncei.noaa.gov/data/global-hourly/access/2026/${id}.csv" | wc -l)
-            echo "$id 2026 satır: $n"
+          for id in 17340099999 17330099999 17320099999 17352099999 17370099999 17372599999 17355099999; do
+            u="https://www.ncei.noaa.gov/data/global-hourly/access/2026/${id}.csv"
+            k=$(curl -sL -m 60 -o g.csv -w "%{http_code}" "$u"); echo "ISD $id: HTTP $k, $(wc -l < g.csv) satır, son: $(tail -1 g.csv | cut -c1-60)"
+            u="https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations=${id}&startDate=2026-12-10&endDate=2026-12-16&format=csv&dataTypes=TMP"
+            k=$(curl -sL -m 60 -o a.csv -w "%{http_code}" "$u"); echo "API $id: HTTP $k, $(wc -l < a.csv) satır, son: $(tail -1 a.csv | cut -c1-80)"
           done | tee -a "$GITHUB_STEP_SUMMARY"
-          { echo '### Bölge istasyonları'; echo '```'; cat liste.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          for b in 17340 17370 17372; do
+            k=$(curl -sL -m 60 -o o.txt -w "%{http_code}" "https://www.ogimet.com/cgi-bin/getsynop?block=${b}&begin=202612150000&end=202612160600")
+            echo "OGIMET $b: HTTP $k, $(wc -l < o.txt) satır: $(head -2 o.txt | cut -c1-120)"
+          done | tee -a "$GITHUB_STEP_SUMMARY"
