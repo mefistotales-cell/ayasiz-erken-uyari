@@ -220,3 +220,21 @@ def test_olcum_guncelle_yalniz_olcumu_degistirir(tmp_path):
     assert len(b["kaynaklar"]) == 2
     olcum_guncelle.guncelle(b, str(tmp_path), simdi)
     assert len(b["kaynaklar"]) == 2 and len(n["olcum"]) == 1
+
+
+def test_uyari_turleri_ayri_ve_bitki_suresi():
+    from ayaz import calistir
+    esik = ayar("esikler.json")
+    bas = datetime(2026, 12, 15, 12, tzinfo=TR)
+    sic = []
+    for i in range(48):
+        z = bas + timedelta(hours=i)
+        soguk = z.day == 16 and 1 <= z.hour <= 5  # 5 saat −3 °C
+        sic.append(-3.0 if soguk else (1.5 if 18 <= z.hour or z.hour <= 9 else 15.0))
+    g = don.geceler(_met(bas, sic), esik, simdi=bas)
+    assert g[0]["urun_saat"]["narenciye_meyve"] == 5
+    n = [{"don": {"geceler": [dict(g[0]), dict(g[1], ens={"don_olasilik_yuzde": 12, "ayaz_olasilik_yuzde": 45})]}}]
+    calistir.uyari_turleri(n, esik)
+    t0, t1 = n[0]["don"]["geceler"][0]["turler"], n[0]["don"]["geceler"][1]["turler"]
+    assert t0["don"]["uyari"] and t0["bitki"][0]["uyari"] and t0["bitki"][0]["tahmin_saat"] == 5
+    assert not t1["don"]["uyari"] and t1["ayaz"]["uyari"] and t1["ayaz"]["kaynak"] == "ens_kalibre" and t1["bitki"] == []

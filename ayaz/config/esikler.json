@@ -1,15 +1,48 @@
 {
   "aciklama": "Gece en düşük hava sıcaklığına (2 m, MET Norway tahmini) göre işletme eşikleri. 2 m'deki sıcaklık, bitki seviyesindeki sıcaklıktan genellikle yüksektir; açık ve rüzgârsız gecelerde fark büyür. Bu yüzden 0 °C'nin üstündeki değerler de 'orta' risk sayılır. Eşikler cukurovadefteri.com hava kutusundaki don ipucuyla (gece en düşük ≤ 2 °C) uyumludur. Ürüne ve gelişme dönemine özgü kritik eşikler, kaynaklı değerler bulununca 'urun_esikleri' altına eklenir; kaynaksız değer yazılmaz.",
   "seviyeler": [
-    {"id": "yuksek", "ad": "Yüksek", "en_cok_c": 0.0, "aciklama": "Gece en düşük sıcaklık 0 °C veya altında: don bekleniyor."},
-    {"id": "orta", "ad": "Orta", "en_cok_c": 2.0, "aciklama": "0 ile 2 °C arası: özellikle açık ve rüzgârsız gecede bitki seviyesinde don olabilir."},
-    {"id": "dusuk", "ad": "Düşük", "en_cok_c": null, "aciklama": "2 °C üstü: don beklenmiyor."}
+    {
+      "id": "yuksek",
+      "ad": "Yüksek",
+      "en_cok_c": 0.0,
+      "aciklama": "Gece en düşük sıcaklık 0 °C veya altında: don bekleniyor."
+    },
+    {
+      "id": "orta",
+      "ad": "Orta",
+      "en_cok_c": 2.0,
+      "aciklama": "0 ile 2 °C arası: özellikle açık ve rüzgârsız gecede bitki seviyesinde don olabilir."
+    },
+    {
+      "id": "dusuk",
+      "ad": "Düşük",
+      "en_cok_c": null,
+      "aciklama": "2 °C üstü: don beklenmiyor."
+    }
   ],
   "radyasyon_kosulu": {
     "aciklama": "En düşük sıcaklık saatinde bulutluluk ve rüzgâr düşükse yer yüzeyi daha çok soğur (radyasyon donu). Bu yalnızca bilgi işaretidir, seviyeyi değiştirmez.",
     "bulut_en_cok_yuzde": 30,
     "ruzgar_en_cok_ms": 2.0
   },
-  "gece_penceresi": {"baslangic_saat": 18, "bitis_saat": 9},
-  "urun_esikleri": []
+  "gece_penceresi": {
+    "baslangic_saat": 18,
+    "bitis_saat": 9
+  },
+  "urun_esikleri": [
+    {
+      "id": "narenciye_meyve",
+      "ad": "Narenciye meyvesi (portakal grubu)",
+      "sicaklik_c": -2.2,
+      "sure_saat": 4,
+      "anlam": "Meyve −2,2 °C (28 °F) veya altında 4 saat ve daha uzun kalırsa meyvede donma hasarı başlar; daha soğuk ya da daha uzun sürede hasar artar.",
+      "kaynak": "UF/IFAS EDIS CH182 (Florida Üniversitesi, narenciyede don hasarı)",
+      "url": "https://edis.ifas.ufl.edu/publication/CH182",
+      "sinir": "Florida'da portakal için verilmiş meyve eşiği. Burada 2 m hava sıcaklığı tahminiyle (MET Norway saatlik) yaklaşık olarak uygulanır; meyve sıcaklığı, çeşit (mandarin, limon), olgunluk ve soğuğa alışma eşiği değiştirir. Süre yalnız saatlik tahmin adımı olan gecelerde hesaplanır."
+    }
+  ],
+  "uyari_turleri": {
+    "aciklama": "Her gece üç uyarı ayrı verilir: don (2 m hava sıcaklığı 0 °C altı ihtimali), ayaz (2 °C altı ihtimali; açık ve sakin gecede bitki üstünde kırağı/don), bitki stresi (kaynaklı ürün eşiği ve süresi). Ayaz ve don ihtimali kalibre ECMWF ENS'ten; ENS yoksa MET Norway gece en düşüğünden. Bitki stresi tahmin sayılarını ve seviyeyi değiştirmez.",
+    "ihtimal_esigi_yuzde": 30
+  }
 }

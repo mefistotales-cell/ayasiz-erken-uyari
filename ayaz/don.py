@@ -74,6 +74,10 @@ def geceler(met, esikler, gece_sayisi=5, simdi=None):
             and bulut <= rk["bulut_en_cok_yuzde"] and ruzgar <= rk["ruzgar_en_cok_ms"],
             "cozunurluk_saat": max(adimlar) if adimlar else None,
             "seviye": seviye_bul(d["air_temperature"], esikler),
+            # Kaynaklı ürün eşikleri: eşik altında kaç saat (yalnız saatlik adımlı gecede; değilse None)
+            "urun_saat": {u["id"]: (sum(1 for _, x in pencere if x["air_temperature"] <= u["sicaklik_c"])
+                                    if adimlar and max(adimlar) <= 1.0 else None)
+                          for u in esikler.get("urun_esikleri", [])},
         })
         if len(sonuc) == gece_sayisi:
             break

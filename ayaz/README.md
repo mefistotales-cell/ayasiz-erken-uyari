@@ -64,3 +64,8 @@ sapması önce düzeltilir. Topluluk verisi yoksa ya da 48 saatten eskiyse seviy
   ortanca ≤ 4 °C olan don riskli geceler) ve aynı gecede istasyonlar arası fark, %95 aralıkla. Bültende `mikroklima`
   alanı ve sitede "Yerel farklar" olarak gösterilir; tahmin sayılarını değiştirmez. İki kışta Çukurova Havalimanı
   (Tarsus) modelden ortalama 1,1 °C (don riskli gecelerde 1,4 °C) soğuk.
+- **Uyarı türleri** (`ayaz/calistir.py uyari_turleri`, bültende her gecede `turler`): don (0 °C altı ihtimali ≥ %30),
+  ayaz (2 °C altı ihtimali ≥ %30; `acik_sakin` işaretiyle) ve bitki stresi ayrı verilir. Bitki stresi yalnız kaynaklı
+  ürün eşiğiyle (`ayaz/config/esikler.json urun_esikleri`): narenciye meyvesi −2,2 °C (28 °F) altında ≥ 4 saat
+  (UF/IFAS EDIS CH182). Süre MET Norway saatlik tahmininden, yalnız saatlik adımlı gecelerde; seviye ve tahmin sayıları
+  değişmez.

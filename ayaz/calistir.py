@@ -231,6 +231,30 @@ def mikroklima_ozet(yol=MIKROKLIMA):
             "istasyonlar": sorted(ist, key=lambda x: x["fark_c"])} if ist else None
 
 
+def uyari_turleri(noktalar, esikler):
+    """Her geceye üç ayrı uyarı yazar (g["turler"]); seviye ve tahmin sayıları değişmez.
+    don: 0 °C altı, ayaz: 2 °C altı (açık-sakin işaretiyle), bitki: kaynaklı ürün eşiği ve süresi (config urun_esikleri)."""
+    esik = esikler.get("uyari_turleri", {}).get("ihtimal_esigi_yuzde", 30)
+    urunler = esikler.get("urun_esikleri", [])
+    for n in noktalar:
+        for g in (n.get("don") or {}).get("geceler", []):
+            en = g.get("ens")
+            if en:
+                don = {"ihtimal_yuzde": en["don_olasilik_yuzde"], "uyari": en["don_olasilik_yuzde"] >= esik, "kaynak": "ens_kalibre"}
+                ayaz = {"ihtimal_yuzde": en["ayaz_olasilik_yuzde"], "uyari": en["ayaz_olasilik_yuzde"] >= esik, "kaynak": "ens_kalibre"}
+            else:
+                don = {"ihtimal_yuzde": None, "uyari": g["en_dusuk_c"] <= 0.0, "kaynak": "met"}
+                ayaz = {"ihtimal_yuzde": None, "uyari": g["en_dusuk_c"] <= 2.0, "kaynak": "met"}
+            ayaz["acik_sakin"] = bool(g.get("acik_sakin"))
+            bitki = []
+            for u in urunler:
+                saat = (g.get("urun_saat") or {}).get(u["id"])
+                if saat:
+                    bitki.append({"id": u["id"], "ad": u["ad"], "esik_c": u["sicaklik_c"], "sure_saat": u["sure_saat"],
+                                  "tahmin_saat": saat, "uyari": saat >= u["sure_saat"], "kaynak": "met_saatlik", "dayanak": u["kaynak"]})
+            g["turler"] = {"don": don, "ayaz": ayaz, "bitki": bitki}
+
+
 def kaynak_yasi(tv, simdi):
     """Bültene giren topluluk koşusunun yaşı (saat). Eşik aşılırsa topluluk hiç kullanılmaz (topluluk.EN_ESKI_SAAT)."""
     if not tv:
@@ -253,7 +277,11 @@ def bulten(simdi=None, veri_dizini="cikti", topluluk_dizini=None):
     except Exception as e:  # topluluk verisi bozuksa bülten MET Norway ile sürer
         hatalar.append({"nokta": "*", "modul": "topluluk", "hata": f"{type(e).__name__}: {e}"[:300]})
         tv, tsay = None, 0
+    uyari_turleri(noktalar, esikler)
     kaynaklar = KAYNAKLAR + ([ENS_KAYNAK, METAR_KAYNAK] if tsay else [])
+    if any(g.get("turler", {}).get("bitki") for n in noktalar for g in (n.get("don") or {}).get("geceler", [])):
+        kaynaklar.append({"ad": "UF/IFAS EDIS CH182: narenciyede don hasarı", "url": "https://edis.ifas.ufl.edu/publication/CH182",
+                          "lisans": "kamu yayını, atıfla", "kullanim": "narenciye meyvesi için −2,2 °C / 4 saat eşiği (bitki stresi)"})
     bolgeler = kuraklik_bolgeleri(noktalar)
     yerel_baglam(noktalar)
     try:
