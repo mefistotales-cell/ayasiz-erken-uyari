@@ -1,5 +1,54 @@
 {
- "guncellendi": "2026-12-15T22:10Z",
+ "guncellendi": "2026-12-16T07:09Z",
  "topluluk": {},
- "met": {}
+ "met": {},
+ "yayin_kurali": {
+  "aciklama": "Canlı (ileriye dönük) doğrulama: yayımlanan uyarı ile ertesi sabah ölçülen gece en düşüğü.",
+  "don_yuksek_le_0": {
+   "n": 0,
+   "olay": 0,
+   "uyari": 0,
+   "yakalanan": 0,
+   "kacan": 0,
+   "yanlis_alarm": 0,
+   "dogru_sessiz": 0,
+   "yakalama_orani": null,
+   "yakalama_ga95": null,
+   "kacirma_orani": null,
+   "kacirma_ga95": null,
+   "yanlis_alarm_orani": null,
+   "yanlis_alarm_ga95": null,
+   "bos_gece_alarm_orani": null
+  },
+  "ayaz_orta_ustu_le_2": {
+   "n": 0,
+   "olay": 0,
+   "uyari": 0,
+   "yakalanan": 0,
+   "kacan": 0,
+   "yanlis_alarm": 0,
+   "dogru_sessiz": 0,
+   "yakalama_orani": null,
+   "yakalama_ga95": null,
+   "kacirma_orani": null,
+   "kacirma_ga95": null,
+   "yanlis_alarm_orani": null,
+   "yanlis_alarm_ga95": null,
+   "bos_gece_alarm_orani": null
+  }
+ },
+ "ortak_geceler": {
+  "kaynaklar": [],
+  "gece_sayisi": 0,
+  "kaynak": {}
+ },
+ "pencere": {
+  "olcum": "yerel 18:00 – ertesi 09:00; dört dilimin (18–22, 22–02, 02–06, 06–09) her birinde ölçüm şart",
+  "met": "18:00–09:00 saatlik",
+  "ens": "18:00–09:00, 3 saatlik en düşük (mn2t3)",
+  "gefs": "21:00–09:00, 6 saatlik en düşük (18–21 arası yok; en düşük çoğunlukla sabaha karşı)",
+  "aifs": "21:00, 03:00, 09:00 anlık değerler (sıcak yanlı)",
+  "kural": "yalnız gece penceresi başlamadan alınmış tahmin (pencere_oncesi) ölçülür"
+ },
+ "dislanan_pencere_ici": 20
 }
