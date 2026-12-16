@@ -123,3 +123,18 @@ def test_paylasim_manifest_ve_cek(tmp_path):
     assert s["durum"] == "tamam" and s["veri"] == {"istasyonlar": {}}
     assert paylasim.cek("ayaz", "gozlem/synop_gece.json", sema=2, simdi=t, getir=getir)["durum"] == "sema_farkli"
     assert paylasim.cek("agroengine", "x.json")["durum"] == "yok"
+
+
+def test_ogrenme_ileriye_donuk_ve_karar():
+    from erken_uyari import ogrenme
+    # İstasyon hep 1 °C sıcak tahmin ediyor: öğrenilen sapma sonraki gecelerde hatayı sıfırlar, ilk geceler düzeltilmez
+    kay = [{"istasyon": "X", "gece": "2025-01-%02d" % (i + 1), "oncu_gun": 0, "uyeler": [5.0 + (i % 3)] * 3,
+            "olcum_c": 4.0 + (i % 3)} for i in range(28)]
+    hata, _ = ogrenme.degerlendir(ogrenme.ciftler([], kay))
+    assert hata["yok"] == [1.0] * 28
+    assert hata["mevcut"][:5] == [1.0] * 5 and all(abs(x) < 1e-9 for x in hata["mevcut"][5:])
+    assert ogrenme.karar([-0.3, -0.1], 59) == "kanit_yetersiz"
+    assert ogrenme.karar([-0.3, -0.1], 60) == "yararli_aday"
+    assert ogrenme.karar([-0.1, 0.1], 100) == "fark_yok"
+    o = ogrenme.hesapla([], kay)
+    assert o["uygulanan"] == "mevcut" and o["adaylar"]["yok"]["karar"] == "kanit_yetersiz"

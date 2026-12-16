@@ -26,7 +26,7 @@ from datetime import date, datetime, timedelta, timezone
 from . import ens, gozlem, kalite
 from .ortak import TR, ayar, yaz_json
 
-KAYNAKLAR = ("met", "ens", "aifs", "gefs", "metar", "synop", "lst", "kayit")
+KAYNAKLAR = ("met", "ens", "aifs", "gefs", "metar", "synop", "lst", "kayit", "bulten")
 
 
 def noktalar():
@@ -179,6 +179,45 @@ def topla_synop(cikti, simdi, gunluk):
     return {"rapor": len(raporlar), "yeni_gece": sayi}
 
 
+def topla_bulten(cikti, simdi, gunluk):
+    """Yayımlanan Ayaz bülteninin sayılarını arşive ekler (arsiv/bulten.jsonl): nokta × gece seviye, olasılık, aralık.
+    Site'den paylasim.json sözleşmesiyle salt okunur çekilir; sayılar değişmediyse yeni satır yazılmaz. Böylece yalnız
+    istasyonlar değil, yayımlanan her nokta tahmini sonradan ölçüm ve uyduyla sınanabilir."""
+    import hashlib
+    from . import paylasim
+    s = paylasim.cek("site", "yayin/site/ayaz/gunluk.json", simdi=simdi)
+    if s["durum"] not in ("tamam", "eski"):
+        raise RuntimeError("bülten çekilemedi: %s %s" % (s["durum"], s.get("not", "")))
+    b = s["veri"]
+    satirlar = []
+    for il in b.get("iller", []):
+        for n in il.get("noktalar", []):
+            for g in (n.get("don") or {}).get("geceler", []):
+                e = g.get("ens") or {}
+                satirlar.append({"nokta": n["id"], "gece": g["gece"], "seviye": g.get("seviye"),
+                                 "kaynak": g.get("seviye_kaynagi"), "met_c": g.get("en_dusuk_c"),
+                                 "don_yuzde": e.get("don_olasilik_yuzde"), "ayaz_yuzde": e.get("ayaz_olasilik_yuzde"),
+                                 "p10_c": e.get("p10_c"), "p50_c": e.get("p50_c"), "p90_c": e.get("p90_c"),
+                                 "yontem": e.get("yontem"), "kosu": e.get("kosu"), "acik_sakin": g.get("acik_sakin"),
+                                 "turler": g.get("turler")})
+    oz = hashlib.sha256(json.dumps(satirlar, sort_keys=True).encode()).hexdigest()[:16]
+    yol = _yolla(cikti, "arsiv", "bulten.jsonl")
+    son = None
+    if os.path.exists(yol):
+        with open(yol, "rb") as f:
+            f.seek(max(0, os.path.getsize(yol) - 400000))
+            kuyruk = [l for l in f.read().decode("utf-8", "ignore").splitlines() if l.startswith("{")]
+        son = json.loads(kuyruk[-1]).get("ozet") if kuyruk else None
+    if oz == son:
+        gunluk("bulten: sayılar değişmedi, arşive eklenmedi")
+        return {"yeni": False}
+    with open(yol, "a", encoding="utf-8") as f:
+        f.write(json.dumps({"uretildi": b.get("uretildi"), "alindi": simdi.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+                            "ozet": oz, "satirlar": satirlar}, ensure_ascii=False, separators=(",", ":")) + "\n")
+    gunluk("bulten: %d satır arşive eklendi (%s)" % (len(satirlar), b.get("uretildi")))
+    return {"yeni": True, "satir": len(satirlar)}
+
+
 def kayit_guncelle(cikti, simdi, gunluk):
     """Her istasyon × gece × kaynak × koşu için tahmini ve (varsa) ölçümü kayda yazar; ölçütleri yeniden hesaplar."""
     from . import dogrulama
@@ -284,6 +323,13 @@ def kayit_guncelle(cikti, simdi, gunluk):
     yaz_json(_yolla(cikti, "dogrulama", "uzun_test.json"), dict(
         uzun_test.hesapla(list(kayitlar.values()), kullan, izi),
         guncellendi=simdi.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")))
+    # Sürekli öğrenme (gölge mod): yayındaki tahmine uygulanmaz, yalnız sınanır ve birikir
+    from . import ogrenme
+    try:
+        og = ogrenme.yaz(cikti, gecerli, simdi.astimezone(timezone.utc))
+        gunluk("ogrenme: %d çift; karar %s" % (og["cift_sayisi"], {a: v.get("karar") for a, v in og["adaylar"].items() if "karar" in v}))
+    except Exception as e:  # öğrenme hatası kaydı düşürmez
+        gunluk("ogrenme: hata %s" % e)
     eslesen = {ad: len(v) for ad, v in topluluk.items()}
     eslesen["met"] = len(met_k)
     gunluk("kayit: %d kayıt, ölçümle eşleşen: %s" % (len(kayitlar), eslesen))
@@ -369,7 +415,7 @@ def topla_lst(cikti, simdi, gunluk):
     return {"yeni_kayit": yeni}
 
 
-ISLEV = {"met": topla_met, "lst": topla_lst, "ens": topla_ens, "aifs": topla_aifs, "gefs": topla_gefs, "metar": topla_metar, "synop": topla_synop,
+ISLEV = {"met": topla_met, "lst": topla_lst, "ens": topla_ens, "aifs": topla_aifs, "gefs": topla_gefs, "metar": topla_metar, "synop": topla_synop, "bulten": topla_bulten,
          "kayit": kayit_guncelle}
 
 

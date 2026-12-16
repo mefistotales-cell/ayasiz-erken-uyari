@@ -11,6 +11,7 @@
     {"yol": "gozlem/metar_gece.json", "tur": "olcum", "sema": 1, "aciklama": "METAR gece en düşükleri (türetilmiş)"},
     {"yol": "gozlem/synop_gece.json", "tur": "olcum", "sema": 1, "aciklama": "MGM SYNOP gece en düşükleri (türetilmiş; ham rapor yok)"},
     {"yol": "gozlem/ttb_gece.json", "tur": "olcum", "sema": 1, "aciklama": "TTB istasyonları gece en düşükleri"},
+    {"yol": "dogrulama/ogrenme.json", "tur": "dogrulama", "sema": 1, "aciklama": "Sürekli öğrenme: gölge adaylar ve kararları"},
     {"yol": "uydu/lst_gece.jsonl", "tur": "uydu", "sema": 1, "aciklama": "Uydu yüzey sıcaklığı gece değerleri"}
   ],
   "kaynaklar": {

@@ -52,6 +52,15 @@ sapması önce düzeltilir. Topluluk verisi yoksa ya da 48 saatten eskiyse seviy
 - **Kaynak sağlığı** (`erken_uyari/saglik.py` → `dogrulama/saglik.json`, geçmiş `durum_gecmis.jsonl`): kaynak başına son
   başarılı çalışma, son hata, son 7 günün çalışma ve hata sayısı; zamanlanmış çalışma atlanırsa `gecikmis` görünür.
 
+- **Sürekli öğrenme, gölge mod** (`erken_uyari/ogrenme.py` → `dogrulama/ogrenme.json`, `ogrenme_gecmisi.jsonl`): her
+  veri toplamada iki kışlık geriye dönük kayıt ve biriken canlı çiftlerle aday düzeltmeler (sapma yok / 14 gece / 30
+  gece / soğuk-ılık ayrı) ileriye dönük, sızıntısız sınanır: her gece yalnız önceki gecelerin ölçümüyle düzeltilir.
+  Tüm geceler ve soğuk geceler (ölçüm ≤ 2 °C) için ayrı karar (kanit_yetersiz / fark_yok / yararli_aday / kotu).
+  Yayındaki tahmine uygulanmaz; bir adayı uygulamak kullanıcı onayı ister (kural izi değişir, uzun test yeni döneme
+  geçer). Günlük seyri `ogrenme_gecmisi.jsonl` biriktirir.
+- **Bülten arşivi** (`arsiv/bulten.jsonl`): yayımlanan bültenin nokta × gece sayıları (seviye, don/ayaz olasılığı,
+  P10–P90, yöntem, koşu) siteden `paylasim.json` sözleşmesiyle çekilip birikir; sayılar değişmediyse satır yazılmaz.
+  Yalnız istasyonlar değil, yayımlanan her nokta tahmini sonradan sınanabilsin diye.
 - **Programlar arası paylaşım** (`config/paylasim.json`, `erken_uyari/paylasim.py`): Ayaz, site ve ileride AgroEngine
   ayrı depo ve dallarda ilerler, birleşmez, birbirinin koduna yazmaz. Her üretici işlenmiş çıktısının yanına
   `paylasim.json` koyar (Ayaz: `veri` dalının kökü; site: `yayin/site/paylasim.json`): üretim anı, dosya başına şema
