@@ -36,10 +36,18 @@ jobs:
       - name: Oku
         run: python3 -E -s -B -m erken_uyari.ttb --cikti .veri
 
+      - name: Kaynak sağlığı
+        if: always()
+        run: |
+          # Veri toplama iş akışı (günde iki kez) atlanmışsa burada uyarı çıkar; kırmızıya yalnız veri-topla düşer.
+          python3 -E -s -B -m erken_uyari.saglik --cikti .veri > saglik.txt || echo "::warning::Gecikmiş ya da hatalı kaynak var (dogrulama/saglik.json)"
+          cat saglik.txt
+
       - name: İşle ve gönder
+        if: always()
         run: |
           cd .veri
-          git add gozlem/ttb.jsonl gozlem/ttb_gece.json
+          git add gozlem/ttb.jsonl gozlem/ttb_gece.json durum_gecmis.jsonl dogrulama/saglik.json
           if git diff --cached --quiet; then echo "Değişiklik yok."; exit 0; fi
           git commit -q -m "TTB istasyonları $(TZ=Europe/Istanbul date '+%F %H:%M') (otomatik)"
           for i in 1 2 3; do

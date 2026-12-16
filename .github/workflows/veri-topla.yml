@@ -57,6 +57,14 @@ jobs:
           python3 -m erken_uyari.toplayici --cikti .veri | tee topla.log
           { echo '### Ayaz veri toplama'; echo '```'; cat .veri/durum.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Kaynak sağlığı
+        run: |
+          # Kaynak başına son başarılı çalışma ve hata; TTB saatlik iş akışının da denetimi (dogrulama/saglik.json)
+          if python3 -E -s -B -m erken_uyari.saglik --cikti .veri > saglik.txt; then s=0; else s=1; fi
+          { echo '### Kaynak sağlığı'; echo '```'; cat saglik.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          cat saglik.txt
+          echo "SAGLIK_SORUNU=$s" >> "$GITHUB_ENV"
+
       - name: İşle ve gönder
         run: |
           cd .veri
@@ -67,4 +75,10 @@ jobs:
             git push -q origin HEAD:veri && exit 0
             git pull -q --rebase origin veri; sleep $((i * 10))
           done
+          exit 1
+
+      - name: Sağlık sonucu
+        if: env.SAGLIK_SORUNU == '1'
+        run: |
+          echo "::error::Gecikmiş ya da hatası süren kaynak var; ayrıntı .veri/dogrulama/saglik.json ve özet sekmesinde."
           exit 1

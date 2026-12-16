@@ -123,6 +123,35 @@ def _olcutler(satirlar):
             "olaylar": olay}
 
 
+def _wilson(k, n, z=1.96):
+    """Oran için %95 Wilson güven aralığı (küçük örnekte normal yaklaşımdan güvenilir)."""
+    if not n:
+        return None
+    p = k / n
+    m = z * z / n
+    orta = (p + m / 2) / (1 + m)
+    yari = z * ((p * (1 - p) + m / 4) / n) ** 0.5 / (1 + m)
+    return [round(max(0.0, orta - yari), 2), round(min(1.0, orta + yari), 2)]
+
+
+def olay_tablosu(ciftler):
+    """ciftler: [(uyari_verildi, olay_gerceklesti)] -> karşılıklı tablo ve oranlar (%95 güven aralığıyla).
+
+    yakalama_orani (POD) = yakalanan / olay; kacirma_orani = kacan / olay = 1 − POD;
+    yanlis_alarm_orani (FAR, false alarm ratio) = yanlış alarm / verilen uyarı;
+    bos_gece_alarm_orani (POFD) = yanlış alarm / olaysız gece."""
+    y = sum(1 for u, g in ciftler if u and g)
+    k = sum(1 for u, g in ciftler if not u and g)
+    ya = sum(1 for u, g in ciftler if u and not g)
+    d = sum(1 for u, g in ciftler if not u and not g)
+    oran = lambda a, b: round(a / b, 2) if b else None
+    return {"n": len(ciftler), "olay": y + k, "uyari": y + ya, "yakalanan": y, "kacan": k, "yanlis_alarm": ya, "dogru_sessiz": d,
+            "yakalama_orani": oran(y, y + k), "yakalama_ga95": _wilson(y, y + k),
+            "kacirma_orani": oran(k, y + k), "kacirma_ga95": _wilson(k, y + k),
+            "yanlis_alarm_orani": oran(ya, y + ya), "yanlis_alarm_ga95": _wilson(ya, y + ya),
+            "bos_gece_alarm_orani": oran(ya, ya + d)}
+
+
 def duzeltme_uygula(kayitlar, pencere_gece=14, en_az_gece=5):
     """Her kayda, aynı istasyon ve öncü sürede yalnız ÖNCEKİ gecelerin p50 hatalarından kayan ortalama sapma ekler."""
     from .ens import yuzdelik

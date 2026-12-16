@@ -12,7 +12,7 @@ Kaynaklar birbirinden bağımsızdır: biri hata verirse diğerleri toplanır, h
   tahmin/<gün>/<saat>-met.json, tahmin/<gün>/<koşu>-ens.json   (her çalışmanın ham özeti; üzerine yazılmaz)
   gozlem/metar_gece.json                                       (istasyon × gece en düşüğü; birikir)
   dogrulama/kayit.jsonl, dogrulama/ozet.json                    (tahmin-gerçekleşme kaydı ve ölçütler)
-  durum.json                                                    (son çalışma, kaynak başına sonuç)
+  durum.json, durum_gecmis.jsonl                                (son çalışma ve bütün çalışmalar, kaynak başına sonuç)
 
 Kullanım: python3 -m erken_uyari.toplayici --cikti <klasör> [--kaynak met --kaynak ens ...]
 """
@@ -152,6 +152,7 @@ def topla_metar(cikti, simdi, gunluk):
 def kayit_guncelle(cikti, simdi, gunluk):
     """Her istasyon × gece × kaynak × koşu için tahmini ve (varsa) ölçümü kayda yazar; ölçütleri yeniden hesaplar."""
     from . import dogrulama
+    pencere = ayar("esikler.json")["gece_penceresi"]
     gozlemler = {}
     yol_g = os.path.join(cikti, "gozlem", "metar_gece.json")
     if os.path.exists(yol_g):
@@ -190,6 +191,12 @@ def kayit_guncelle(cikti, simdi, gunluk):
                     bas = datetime.fromisoformat(kosu.replace("Z", "+00:00")) if "T" in kosu else None
                     if bas:
                         k["oncu_gun"] = (date.fromisoformat(gece) - bas.astimezone(TR).date()).days
+                    # Aynı zaman aralığı kuralı: tahmin, ölçülen gece penceresi (yerel 18:00) başlamadan ELDE olmalı.
+                    # Pencere içinde alınan tahmin (ör. 00:35 TSİ çalışması o gecenin tahmini) ölçütlere girmez.
+                    alindi = d.get("alindi")
+                    if alindi:
+                        k["alindi"] = alindi
+                        k["pencere_oncesi"] = datetime.fromisoformat(alindi.replace("Z", "+00:00")) < _pencere_bas(gece, pencere)
                     olc = (gozlemler.get(icao) or {}).get(gece)
                     k["olcum_c"] = olc["en_dusuk_c"] if olc else None
                     kayitlar[anahtar] = k
@@ -197,12 +204,13 @@ def kayit_guncelle(cikti, simdi, gunluk):
         for anahtar in sorted(kayitlar):
             f.write(json.dumps(kayitlar[anahtar], ensure_ascii=False) + "\n")
     os.replace(yol_k + ".tmp", yol_k)
-    # Ölçütler: ENS (üyelerden) ve MET (tek değer) ayrı, öncü süre başına
+    # Ölçütler: ENS (üyelerden) ve MET (tek değer) ayrı, öncü süre başına; yalnız pencere başlamadan alınmış tahminler.
+    gecerli = [k for k in kayitlar.values() if k.get("olcum_c") is not None and k.get("pencere_oncesi")]
     topluluk = {}
-    for k in kayitlar.values():
-        if k["kaynak"] != "met" and k.get("olcum_c") is not None:
+    for k in gecerli:
+        if k["kaynak"] != "met":
             topluluk.setdefault(k["kaynak"], []).append(dict(k, oncu_gun=k.get("oncu_gun", 0)))
-    met_k = [k for k in kayitlar.values() if k["kaynak"] == "met" and k.get("olcum_c") is not None]
+    met_k = [k for k in gecerli if k["kaynak"] == "met"]
     met_ozet = {}
     for k in met_k:
         g = met_ozet.setdefault(str(k.get("oncu_gun")), [])
@@ -211,11 +219,63 @@ def kayit_guncelle(cikti, simdi, gunluk):
         "guncellendi": simdi.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
         "topluluk": {ad: dogrulama.ozetle(liste) for ad, liste in topluluk.items()},
         "met": {o: {"n": len(h), "sapma_c": round(sum(h) / len(h), 2), "omh_c": round(sum(abs(x) for x in h) / len(h), 2)}
-                for o, h in met_ozet.items()}})
+                for o, h in met_ozet.items()},
+        "yayin_kurali": yayin_kurali_olc(list(kayitlar.values())),
+        "ortak_geceler": ortak_gece_karsilastir(gecerli),
+        "pencere": {"olcum": "yerel 18:00 – ertesi 09:00; dört dilimin (18–22, 22–02, 02–06, 06–09) her birinde ölçüm şart",
+                    "met": "18:00–09:00 saatlik", "ens": "18:00–09:00, 3 saatlik en düşük (mn2t3)",
+                    "gefs": "21:00–09:00, 6 saatlik en düşük (18–21 arası yok; en düşük çoğunlukla sabaha karşı)",
+                    "aifs": "21:00, 03:00, 09:00 anlık değerler (sıcak yanlı)",
+                    "kural": "yalnız gece penceresi başlamadan alınmış tahmin (pencere_oncesi) ölçülür"},
+        "dislanan_pencere_ici": sum(1 for k in kayitlar.values() if k.get("olcum_c") is not None and k.get("pencere_oncesi") is False)})
     eslesen = {ad: len(v) for ad, v in topluluk.items()}
     eslesen["met"] = len(met_k)
     gunluk("kayit: %d kayıt, ölçümle eşleşen: %s" % (len(kayitlar), eslesen))
     return {"kayit": len(kayitlar), "eslesen": eslesen}
+
+
+def _pencere_bas(gece, pencere):
+    g = date.fromisoformat(gece)
+    return datetime(g.year, g.month, g.day, pencere["baslangic_saat"], tzinfo=TR)
+
+
+def yayin_kurali_olc(kayitlar):
+    """Bültende yayımlanan kuralın kendisi: kalibre ENS olasılığı ≥ %30 → uyarı (yüksek: don ≤ 0 °C, orta: ayaz ≤ 2 °C).
+    İstasyon sapması yalnız o geceden önceki ölçümlerden. Her istasyon × gece için pencere öncesi en yeni ENS koşusu."""
+    from . import dogrulama, kalibrasyon
+    secili = {}
+    for k in kayitlar:
+        if k["kaynak"] == "ens" and k.get("olcum_c") is not None and k.get("pencere_oncesi"):
+            a = (k["istasyon"], k["gece"])
+            if a not in secili or k["kosu"] > secili[a]["kosu"]:
+                secili[a] = k
+    don, ayaz = [], []
+    for (ist, gece), k in sorted(secili.items()):
+        d = kalibrasyon.degerlendir(k["uyeler"], kalibrasyon.istasyon_sapmasi(kayitlar, ist, gece))
+        don.append((d["seviye"] == "yuksek", k["olcum_c"] <= 0.0))
+        ayaz.append((d["seviye"] in ("yuksek", "orta"), k["olcum_c"] <= 2.0))
+    return {"aciklama": "Canlı (ileriye dönük) doğrulama: yayımlanan uyarı ile ertesi sabah ölçülen gece en düşüğü.",
+            "don_yuksek_le_0": dogrulama.olay_tablosu(don), "ayaz_orta_ustu_le_2": dogrulama.olay_tablosu(ayaz)}
+
+
+def ortak_gece_karsilastir(gecerli):
+    """Kaynakları aynı istasyon × gece kümesinde karşılaştırır (her kaynağın pencere öncesi en yeni tahmini)."""
+    en_yeni = {}
+    for k in gecerli:
+        a = (k["istasyon"], k["gece"], k["kaynak"])
+        if a not in en_yeni or k["kosu"] > en_yeni[a]["kosu"]:
+            en_yeni[a] = k
+    kaynaklar = sorted({a[2] for a in en_yeni})
+    ortak = [(i, g) for (i, g) in {(a[0], a[1]) for a in en_yeni} if all((i, g, s) in en_yeni for s in kaynaklar)]
+    sonuc = {"kaynaklar": kaynaklar, "gece_sayisi": len(ortak), "kaynak": {}}
+    for s in kaynaklar:
+        h = []
+        for i, g in ortak:
+            k = en_yeni[(i, g, s)]
+            h.append((k["tahmin_c"] if s == "met" else k["p50_c"]) - k["olcum_c"])
+        if h:
+            sonuc["kaynak"][s] = {"sapma_c": round(sum(h) / len(h), 2), "omh_c": round(sum(abs(x) for x in h) / len(h), 2)}
+    return sonuc
 
 
 def topla_lst(cikti, simdi, gunluk):
@@ -251,6 +311,8 @@ def calistir(cikti, kaynaklar=KAYNAKLAR, simdi=None, gunluk=print):
             durum["kaynaklar"][ad] = {"durum": "hata", "sure_sn": round(time.time() - bas), "hata": ("%s: %s" % (type(e).__name__, e))[:300]}
             gunluk("%s HATA: %s" % (ad, traceback.format_exc(limit=2)))
     yaz_json(_yolla(cikti, "durum.json"), durum)
+    from . import saglik
+    saglik.gecmise_ekle(cikti, durum)  # durum.json her çalışmada değişir; geçmiş birikir
     return durum
 
 

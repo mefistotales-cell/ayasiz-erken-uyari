@@ -40,3 +40,15 @@ Ayaz bu depoda AgroEngine'den bağımsız yürür. Test: `python -m pytest tests
 2 °C altı olasılığı ≥ %30 → orta. Ayar 2024–25 kışında seçildi, 2025–26 kışında bağımsız test edildi (donların 41/58'i
 yakalandı, uyarıların %41'i boş). Bağlı METAR istasyonu olan noktalarda (Adana, Tarsus, Antakya) son 14 gecenin
 sapması önce düzeltilir. Topluluk verisi yoksa ya da 48 saatten eskiyse seviye MET Norway sıcaklığına göre verilir.
+
+## Doğrulama ve sağlık denetimi
+
+- **Bağımsız test** (`araclar/bagimsiz_test.py` → `veri/dogrulama/bagimsiz_test.json`): iki katlı, kışlara göre ayrık çapraz
+  doğrulama; ayar bir kışta seçilir, öbür kışta sınanır. Uyarı eşiği %30 sabittir (veriye bakılarak seçilmedi). Kaçırılan don
+  oranı ve yanlış alarm oranı %95 Wilson güven aralığıyla verilir.
+- **Canlı doğrulama** (`veri` dalı `dogrulama/ozet.json`): yalnız gece penceresi (yerel 18:00) başlamadan alınmış tahminler,
+  aynı pencerede (18:00–09:00, dört dilimin her birinde ölçüm) ölçülen gece en düşüğüyle karşılaştırılır. `yayin_kurali`
+  bültende yayımlanan kuralın kendisini ölçer; `ortak_geceler` kaynakları aynı istasyon × gece kümesinde karşılaştırır.
+- **Kaynak sağlığı** (`erken_uyari/saglik.py` → `dogrulama/saglik.json`, geçmiş `durum_gecmis.jsonl`): kaynak başına son
+  başarılı çalışma, son hata, son 7 günün çalışma ve hata sayısı; zamanlanmış çalışma atlanırsa `gecikmis` görünür.
+

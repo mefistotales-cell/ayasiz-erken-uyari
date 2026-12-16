@@ -14,6 +14,7 @@ import json
 import math
 import os
 import re
+import time
 import urllib.request
 from datetime import datetime, timezone
 
@@ -131,8 +132,18 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--cikti", required=True)
     a = p.parse_args(argv)
-    print(json.dumps(calistir(a.cikti), ensure_ascii=False))
-    return 0
+    from . import saglik
+    simdi = datetime.now(timezone.utc)
+    bas = time.time()
+    try:
+        sonuc = calistir(a.cikti, simdi=simdi)
+        durum = {"durum": "tamam", **sonuc}
+    except Exception as e:
+        sonuc, durum = None, {"durum": "hata", "hata": ("%s: %s" % (type(e).__name__, e))[:300]}
+    durum["sure_sn"] = round(time.time() - bas)
+    saglik.gecmise_ekle(a.cikti, {"calisma": simdi.strftime("%Y-%m-%dT%H:%MZ"), "kaynaklar": {"ttb": durum}})
+    print(json.dumps(durum, ensure_ascii=False))
+    return 0 if sonuc is not None else 1
 
 
 if __name__ == "__main__":
