@@ -127,7 +127,9 @@ def test_bulten_ag_olmadan_hatalari_kaydeder(monkeypatch, tmp_path):
     monkeypatch.setattr(kuraklik, "power_getir", patla)
     b = calistir.bulten(simdi=datetime(2026, 12, 15, 6, tzinfo=TR), veri_dizini=str(tmp_path))
     assert {i["il"] for i in b["iller"]} == {"Adana", "Mersin", "Hatay"}
-    assert len(b["hatalar"]) == 68
+    # don her nokta için (34), kuraklık her NASA POWER hücresi için bir kez (13)
+    assert len(b["hatalar"]) == 34 + 13
+    assert len(b["kuraklik_bolgeleri"]) == 13
     assert all(i["don_seviye"] == "veri_yok" for i in b["iller"])
     assert b["kaynaklar"] and b["uyari_notu"]
 
@@ -143,10 +145,11 @@ def test_nokta_listesi_uc_il_ve_koordinatlar_bolgede():
 def test_dogrulama_gercek_bicimde_bulteni_kabul_eder_bozugu_reddeder():
     from ayaz import dogrula
     nokta = {"id": "x", "don": {"geceler": [{"en_dusuk_c": 1.0, "seviye": "orta"}]},
-             "kuraklik": {"seviye": "dusuk", "et0_mm": 40.0}}
+             "kuraklik": {"seviye": "dusuk", "et0_mm": 40.0}, "kuraklik_hucre": "h1"}
     b = {"ad": "Ayaz: Don ve Kuraklık Bülteni", "surum": 1, "tarih": "2026-12-15", "uretildi": "x",
          "iller": [{"il": il, "noktalar": [dict(nokta) for _ in range(12)]} for il in ("Adana", "Mersin", "Hatay")],
-         "hatalar": [], "kaynaklar": [1], "uyari_notu": "n", "ozet": {"don": "a", "kuraklik": "b"}}
+         "hatalar": [], "kaynaklar": [1], "uyari_notu": "n", "ozet": {"don": "a", "kuraklik": "b"},
+         "kuraklik_bolgeleri": [{"id": "h1"}]}
     assert dogrula.sorunlar(b, date(2026, 12, 15)) == []
     assert any("eski" in x for x in dogrula.sorunlar(b, date(2026, 12, 20)))
     b["iller"][0]["noktalar"][0] = {"id": "y", "don": {"geceler": [{"en_dusuk_c": 80, "seviye": "orta"}]}}
@@ -170,3 +173,30 @@ def test_ciy_noktasi_ve_gunluk_ozet():
     g = don.gunler(met)
     assert g[0]["gun"] == "2026-12-15" and g[0]["en_yuksek_c"] == 23.0 and g[0]["en_dusuk_c"] == 0.0
     assert don.anlik(met)["sicaklik_c"] == 0.0
+
+
+def test_power_hucresi_tarsus_koyleri_ayni():
+    a = kuraklik.hucre(36.9177, 34.8928)   # Tarsus
+    b = kuraklik.hucre(37.0412, 34.9700)   # Sağlıklı (yaklaşık)
+    c = kuraklik.hucre(36.9914, 35.3308)   # Adana
+    assert a["id"] == b["id"] and a["enlem"] == 37.0 and a["boylam"] == 35.0
+    assert c["id"] != a["id"]
+
+
+def test_kuraklik_bolgeleri_hucreye_baglar():
+    k = {"seviye": "orta", "yuzdelik": 80.0}
+    nk = [{"id": "x", "ad": "X", "il": "Mersin", "ilce": "Tarsus", "enlem": 36.9, "boylam": 34.9,
+           "kuraklik_hucre": kuraklik.hucre(36.9, 34.9)["id"], "kuraklik": dict(k)},
+          {"id": "y", "ad": "Y", "il": "Mersin", "ilce": "Tarsus", "enlem": 37.1, "boylam": 35.1,
+           "kuraklik_hucre": kuraklik.hucre(37.1, 35.1)["id"], "kuraklik": dict(k)}]
+    b = calistir.kuraklik_bolgeleri(nk)
+    assert len(b) == 1 and b[0]["noktalar"] == ["x", "y"] and b[0]["ilceler"] == ["Tarsus"]
+    assert "50 km" in b[0]["cozunurluk"]
+
+
+def test_kaynak_uyumu():
+    from ayaz import topluluk
+    u = topluluk.uyum({"en_dusuk_c": 0.5}, {"p50_c": 1.0}, {"gefs": {"p50_c": 1.8}, "aifs": {"p50_c": 4.0}})
+    assert u["guven"] == "yuksek" and u["fark_c"] == 1.3 and "ecmwf_aifs_anlik" in u
+    u = topluluk.uyum({"en_dusuk_c": -2.0}, {"p50_c": 3.0}, {})
+    assert u["guven"] == "dusuk" and u["celiski"]

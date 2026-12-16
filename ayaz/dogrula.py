@@ -33,6 +33,9 @@ def sorunlar(b, bugun):
         for g in ((n.get("don") or {}).get("geceler") or []):
             if not -25 <= g.get("en_dusuk_c", 99) <= 35 or g.get("seviye") not in GECERLI_SEVIYE:
                 s.append(f"{n.get('id')}: don değeri aralık dışı")
+            u = g.get("uyum")
+            if u and u.get("guven") not in {"yuksek", "orta", "dusuk"}:
+                s.append(f"{n.get('id')}: kaynak uyumu geçersiz")
             e = g.get("ens")
             if e and not (0 <= e.get("don_olasilik_yuzde", -1) <= e.get("ayaz_olasilik_yuzde", -1) <= 100):
                 s.append(f"{n.get('id')}: topluluk olasılığı geçersiz")
@@ -41,6 +44,12 @@ def sorunlar(b, bugun):
             s.append(f"{n.get('id')}: kuraklık seviyesi geçersiz")
         if k.get("et0_mm") is not None and not 0 <= k["et0_mm"] <= 400:
             s.append(f"{n.get('id')}: ET0 aralık dışı")
+    bolge = {x.get("id") for x in b.get("kuraklik_bolgeleri") or []}
+    if not bolge:
+        s.append("kuraklık bölgeleri yok")
+    eksik = [n.get("id") for n in noktalar if n.get("kuraklik_hucre") not in bolge]
+    if eksik:
+        s.append(f"kuraklık bölgesi bağlanmamış nokta: {', '.join(map(str, eksik[:5]))}")
     if not b.get("kaynaklar") or not b.get("uyari_notu"):
         s.append("kaynak veya uyarı notu yok")
     if not (b.get("ozet") or {}).get("don") or not (b.get("ozet") or {}).get("kuraklik"):

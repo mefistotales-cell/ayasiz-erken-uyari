@@ -120,6 +120,16 @@ def degerlendir(guncel_tablo, iklim_tablo, enlem):
                 iklim_yagis_medyan_mm=round(yagislar[len(yagislar) // 2], 1) if yagislar else None)
 
 
+HUCRE = (0.5, 0.625)  # NASA POWER meteoroloji ızgarası (MERRA-2): enlem × boylam derece
+COZUNURLUK = "NASA POWER 0,5° × 0,625° hücre (~50 km)"
+
+
+def hucre(enlem, boylam):
+    """Noktanın düştüğü POWER hücresi: kimlik ve hücre merkezi. Aynı hücredeki noktalar aynı veriyi alır."""
+    he, hb = round(round(enlem / HUCRE[0]) * HUCRE[0], 3), round(round(boylam / HUCRE[1]) * HUCRE[1], 3)
+    return {"id": f"p{he:.3f}_{hb:.3f}".replace("-", "m"), "enlem": he, "boylam": hb}
+
+
 def power_getir(ist, bas, bit):
     return json_getir(POWER_URL.format(lat=ist["enlem"], lon=ist["boylam"], bas=bas.strftime("%Y%m%d"),
                                        bit=bit.strftime("%Y%m%d")), zaman_asimi=180)

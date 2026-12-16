@@ -5,6 +5,7 @@ Kullanım: python3 -E -s -B -m ayaz.calistir [--veri /var/lib/ayaz] [--topluluk 
 --topluluk verilirse (ya da AYAZ_TOPLULUK) don seviyesi kalibre ECMWF ENS olasılığına göre verilir (ayaz/topluluk.py).
 """
 import argparse
+import json
 import os
 import sys
 from datetime import date, datetime, timedelta
@@ -35,7 +36,8 @@ UYARI_NOTU = ("Bu bülten model tahminine ve uydu/yeniden analiz verisine dayan�
               "yakın ilçeler (örneğin Adana ile Ceyhan) aynı kuraklık değerini alabilir.")
 
 
-def nokta_hesapla(ist, esikler, simdi, iklim_dizini, hatalar):
+def nokta_hesapla(ist, esikler, simdi, iklim_dizini, hatalar, hucre_onbellek=None):
+    hucre_onbellek = {} if hucre_onbellek is None else hucre_onbellek
     sonuc = {k: ist.get(k) for k in ("id", "ad", "il", "ilce", "tur", "enlem", "boylam")}
     try:
         met = don.met_getir(ist)
@@ -48,14 +50,19 @@ def nokta_hesapla(ist, esikler, simdi, iklim_dizini, hatalar):
     except Exception as e:  # bir noktanın hatası bülteni durdurmaz
         hatalar.append({"nokta": ist["id"], "modul": "don", "hata": f"{type(e).__name__}: {e}"[:300]})
         sonuc["don"] = None
-    try:
-        bugun = simdi.date()
-        guncel = kuraklik.gunluk_tablo(kuraklik.power_getir(ist, bugun - timedelta(days=45), bugun))
-        iklim = kuraklik.iklim_tablosu(ist, iklim_dizini)
-        sonuc["kuraklik"] = kuraklik.degerlendir(guncel, iklim, ist["enlem"])
-    except Exception as e:
-        hatalar.append({"nokta": ist["id"], "modul": "kuraklik", "hata": f"{type(e).__name__}: {e}"[:300]})
-        sonuc["kuraklik"] = None
+    h = kuraklik.hucre(ist["enlem"], ist["boylam"])
+    sonuc["kuraklik_hucre"] = h["id"]
+    if h["id"] not in hucre_onbellek:  # kuraklık hücre başına bir kez, hücre merkezinde hesaplanır
+        try:
+            bugun = simdi.date()
+            guncel = kuraklik.gunluk_tablo(kuraklik.power_getir(h, bugun - timedelta(days=45), bugun))
+            iklim = kuraklik.iklim_tablosu(h, iklim_dizini)
+            hucre_onbellek[h["id"]] = kuraklik.degerlendir(guncel, iklim, h["enlem"])
+        except Exception as e:
+            hatalar.append({"nokta": ist["id"], "modul": "kuraklik", "hata": f"{type(e).__name__}: {e}"[:300]})
+            hucre_onbellek[h["id"]] = None
+    k = hucre_onbellek[h["id"]]
+    sonuc["kuraklik"] = dict(k, bolge=h["id"]) if k else None
     return sonuc
 
 
@@ -69,6 +76,52 @@ def _gun_adi(iso):
     aylar = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
     g = date.fromisoformat(iso)
     return f"{g.day} {aylar[g.month - 1]} {gunler[g.weekday()]}"
+
+
+KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _oku(yol):
+    try:
+        with open(os.path.join(KOK, yol), encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def yerel_baglam(noktalar):
+    """Uydu katmanları (DEM, WorldCover, MODIS gece yüzey sıcaklığı) noktaya yalnız BİLGİ olarak eklenir.
+    Testte uydu yerel farkı model hatasını açıklamadı (|r| ≤ 0,25), bu yüzden don sayılarını değiştirmez."""
+    statik = (_oku("config/statik/noktalar.json") or {}).get("noktalar") or {}
+    lst = (_oku("veri/uydu/lst_ozet.json") or {}).get("noktalar") or {}
+    for n in noktalar:
+        st, l = statik.get(n["id"]), lst.get(n["id"])
+        if not st and not l:
+            continue
+        b = {"kaynak_turu": "uydu", "etki": "bilgi; tahmini değiştirmez"}
+        if st:
+            b.update(rakim_m=st["arazi"]["rakim_m"], cukur_m=st["arazi"]["tpi_2km_m"], ortu=st["ortu"]["noktada"])
+        if l and l.get("soguk_gece", 0) >= 20:
+            b.update(soguk_gece_yuzey_farki_c=l["soguk_gece_yerel_fark_ort_c"], soguk_gece_sayisi=l["soguk_gece"])
+        n["yerel_baglam"] = b
+
+
+def kuraklik_bolgeleri(noktalar):
+    """Kuraklık bölgesi = NASA POWER hücresi (~50 km). Köy ve ilçeler kendi kuraklık değerini almaz, hücreye bağlanır."""
+    gruplar = {}
+    for n in noktalar:
+        if n.get("kuraklik_hucre"):
+            gruplar.setdefault(n["kuraklik_hucre"], []).append(n)
+    bolgeler = []
+    for hid, uyeler in gruplar.items():
+        k = next((n["kuraklik"] for n in uyeler if n.get("kuraklik")), None)
+        h = kuraklik.hucre(uyeler[0]["enlem"], uyeler[0]["boylam"])
+        bolgeler.append({"id": hid, "enlem": h["enlem"], "boylam": h["boylam"], "cozunurluk": kuraklik.COZUNURLUK,
+                         "iller": list(dict.fromkeys(n["il"] for n in uyeler)),
+                         "ilceler": list(dict.fromkeys(n.get("ilce") or n["ad"] for n in uyeler)),
+                         "noktalar": [n["id"] for n in uyeler],
+                         "kuraklik": {x: v for x, v in k.items() if x != "bolge"} if k else None})
+    return sorted(bolgeler, key=lambda b: (-SEVIYE_SIRA.get((b["kuraklik"] or {}).get("seviye", "veri_yok"), 0), b["iller"][0]))
 
 
 def _risk(n):
@@ -128,7 +181,9 @@ def bulten(simdi=None, veri_dizini="cikti", topluluk_dizini=None):
     esikler = ayar("esikler.json")
     istasyonlar = ayar("istasyonlar.json")["noktalar"]
     hatalar = []
-    noktalar = [nokta_hesapla(i, esikler, simdi, os.path.join(veri_dizini, "iklim"), hatalar) for i in istasyonlar]
+    hucre_onbellek = {}
+    noktalar = [nokta_hesapla(i, esikler, simdi, os.path.join(veri_dizini, "iklim"), hatalar, hucre_onbellek)
+                for i in istasyonlar]
     try:
         tv = topluluk.yukle(topluluk_dizini, simdi)
         tsay = topluluk.uygula(noktalar, tv) if tv else 0
@@ -136,6 +191,8 @@ def bulten(simdi=None, veri_dizini="cikti", topluluk_dizini=None):
         hatalar.append({"nokta": "*", "modul": "topluluk", "hata": f"{type(e).__name__}: {e}"[:300]})
         tv, tsay = None, 0
     kaynaklar = KAYNAKLAR + ([ENS_KAYNAK, METAR_KAYNAK] if tsay else [])
+    bolgeler = kuraklik_bolgeleri(noktalar)
+    yerel_baglam(noktalar)
     iller = []
     for il in dict.fromkeys(n["il"] for n in noktalar):
         ilnokta = [n for n in noktalar if n["il"] == il]
@@ -153,6 +210,12 @@ def bulten(simdi=None, veri_dizini="cikti", topluluk_dizini=None):
         "seviyeler": {"don": esikler["seviyeler"],
                       "kuraklik": {"yuksek": "≥ 90. yüzdelik", "orta": "75–90. yüzdelik", "dusuk": "< 75. yüzdelik"}},
         "kaynaklar": kaynaklar,
+        "kuraklik_bolgeleri": bolgeler,
+        "cozunurluk": {
+            "don": "ECMWF ENS 0,25° (~25 km) ızgaradan noktaya aradeğer + MET Norway nokta tahmini; köyler arasındaki fark "
+                   "esas olarak yükseklikten gelir, köye özgü ölçüm yoktur",
+            "kuraklik": "NASA POWER yaklaşık 0,5° × 0,625° (~50 km) hücre: aynı hücredeki ilçe ve köyler aynı değeri alır, "
+                        "bu yüzden kuraklık köy değil bölge göstergesidir (kuraklik_bolgeleri)"},
         "topluluk": ({"kosu": tv["kosu"], "gece": tsay, "kural": "0 °C altı olasılığı ≥ %30 yüksek; 2 °C altı olasılığı ≥ %30 orta"}
                      if tsay else None),
         "uyari_notu": UYARI_NOTU,

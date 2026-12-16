@@ -28,12 +28,18 @@ def yukle(dizin, simdi):
     kosu = datetime.strptime(d["kosu"], "%Y-%m-%dT%HZ").replace(tzinfo=timezone.utc)
     if (simdi.astimezone(timezone.utc) - kosu).total_seconds() / 3600 > EN_ESKI_SAAT:
         return None
+    ekler = {}
+    for ad in ("gefs", "aifs"):
+        y = os.path.join(os.path.dirname(dosyalar[-1]), os.path.basename(dosyalar[-1]).replace("-ens.json", f"-{ad}.json"))
+        if os.path.exists(y):
+            with open(y, encoding="utf-8") as f:
+                ekler[ad] = json.load(f)["noktalar"]
     kayitlar = []
     yol = os.path.join(dizin, "dogrulama", "kayit.jsonl")
     if os.path.exists(yol):
         with open(yol, encoding="utf-8") as f:
             kayitlar = [json.loads(s) for s in f if s.strip()]
-    return {"kosu": d["kosu"], "noktalar": d["noktalar"], "kayitlar": kayitlar}
+    return {"kosu": d["kosu"], "noktalar": d["noktalar"], "kayitlar": kayitlar, "ekler": ekler}
 
 
 def nokta_istasyon():
@@ -62,6 +68,7 @@ def uygula(noktalar, veri, ayarlar=None):
             k = kalibrasyon.degerlendir(e["uyeler"], sapma, a)
             k.update({"kosu": veri["kosu"], "uye_sayisi": len(e["uyeler"]), "istasyon": ist})
             g["ens"] = k
+            g["uyum"] = uyum(g, e, {ad: (v.get(n["id"]) or {}).get(g["gece"]) for ad, v in veri.get("ekler", {}).items()})
             g["seviye"] = k["seviye"]
             g["seviye_kaynagi"] = "ens_kalibre"
             sayi += 1
@@ -78,3 +85,21 @@ def en_kotu(geceler):
         return None
     return max(geceler, key=lambda g: (SIRA.get(g["seviye"], 0), (g.get("ens") or {}).get("don_olasilik_yuzde", -1),
                                         -g["en_dusuk_c"]))
+
+
+UYUM_ESIK_C = {"yuksek": 2.0, "orta": 4.0}  # modelleme seçimi: kaynakların gece en düşük ortancaları arasındaki en büyük fark
+
+
+def uyum(g, ens_gece, ekler):
+    """Kaynaklar aynı geceyi ne kadar benzer görüyor? ECMWF ENS, NOAA GEFS ve MET Norway karşılaştırılır; AIFS yalnız
+    anlık değer verdiği için (gece en düşüğünü sıcak gösterir) bilgi olarak yazılır, uyuma katılmaz."""
+    deger = {"ecmwf_ens": ens_gece.get("p50_c"), "met_norway": g.get("en_dusuk_c")}
+    if ekler.get("gefs"):
+        deger["noaa_gefs"] = ekler["gefs"].get("p50_c")
+    deger = {k: v for k, v in deger.items() if v is not None}
+    bilgi = {"ecmwf_aifs_anlik": ekler["aifs"].get("p50_c")} if ekler.get("aifs") else {}
+    if len(deger) < 2:
+        return {"kaynaklar_c": deger, **bilgi, "fark_c": None, "guven": "dusuk", "celiski": False}
+    fark = round(max(deger.values()) - min(deger.values()), 1)
+    guven = "yuksek" if fark <= UYUM_ESIK_C["yuksek"] else "orta" if fark <= UYUM_ESIK_C["orta"] else "dusuk"
+    return {"kaynaklar_c": deger, **bilgi, "fark_c": fark, "guven": guven, "celiski": guven == "dusuk"}
