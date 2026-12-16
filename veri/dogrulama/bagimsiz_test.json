@@ -1,0 +1,371 @@
+{
+ "uretildi": "2026-12-16T07:08Z",
+ "yontem": "Don tahmininin bağımsız testi: yanlış alarm ve kaçırılan don oranları, %95 güven aralığıyla.\n\nYöntem (iki katlı, zamana göre ayrık çapraz doğrulama):\n- Veriler: veri/dogrulama/geriye_test_kayitlar.jsonl (ECMWF ENS 50 üye × METAR ölçümü; 4 istasyon, 2024-25 ve 2025-26 kışları,\n  öncü süre 0 ve 2 gün). İstasyon sapma düzeltmesi yalnız o geceden ÖNCEKİ gecelerden hesaplanır (geleceğe bakılmaz).\n- Kat 1: yayılım ayarları (genişletme, sigma) 2024-25'te Brier puanıyla seçilir, 2025-26'da sınanır.\n  Kat 2: tersi. Sınanan kış ayar seçiminde hiç kullanılmaz.\n- Uyarı eşiği %30 sabittir (kullanıcı kararı, veriye bakılarak seçilmedi); böylece eşik de sınanan kıştan bağımsızdır.\n- Ayrıca yürürlükteki ayarlar (config/kalibrasyon.json, 2024-25'te seçildi) yalnız 2025-26'da raporlanır: yayımlanan\n  oranların resmî bağımsız sonucu budur.\nUyarı kuralı bültendekiyle aynıdır: P(≤0 °C) ≥ %30 → yüksek (don), değilse P(≤2 °C) ≥ %30 → orta (ayaz).",
+ "uyari_olasiligi": 0.3,
+ "kayit_sayisi": {
+  "2024-25": 958,
+  "2025-26": 968
+ },
+ "istasyonlar": [
+  "LTAF",
+  "LTAG",
+  "LTDA",
+  "LTDB"
+ ],
+ "yururlukteki_ayar_2025_26": {
+  "0": {
+   "don_le_0": {
+    "n": 484,
+    "olay": 29,
+    "uyari": 33,
+    "yakalanan": 19,
+    "kacan": 10,
+    "yanlis_alarm": 14,
+    "dogru_sessiz": 441,
+    "yakalama_orani": 0.66,
+    "yakalama_ga95": [
+     0.47,
+     0.8
+    ],
+    "kacirma_orani": 0.34,
+    "kacirma_ga95": [
+     0.2,
+     0.53
+    ],
+    "yanlis_alarm_orani": 0.42,
+    "yanlis_alarm_ga95": [
+     0.27,
+     0.59
+    ],
+    "bos_gece_alarm_orani": 0.03
+   },
+   "ayaz_le_2": {
+    "n": 484,
+    "olay": 71,
+    "uyari": 76,
+    "yakalanan": 57,
+    "kacan": 14,
+    "yanlis_alarm": 19,
+    "dogru_sessiz": 394,
+    "yakalama_orani": 0.8,
+    "yakalama_ga95": [
+     0.7,
+     0.88
+    ],
+    "kacirma_orani": 0.2,
+    "kacirma_ga95": [
+     0.12,
+     0.3
+    ],
+    "yanlis_alarm_orani": 0.25,
+    "yanlis_alarm_ga95": [
+     0.17,
+     0.36
+    ],
+    "bos_gece_alarm_orani": 0.05
+   }
+  },
+  "2": {
+   "don_le_0": {
+    "n": 484,
+    "olay": 29,
+    "uyari": 37,
+    "yakalanan": 22,
+    "kacan": 7,
+    "yanlis_alarm": 15,
+    "dogru_sessiz": 440,
+    "yakalama_orani": 0.76,
+    "yakalama_ga95": [
+     0.58,
+     0.88
+    ],
+    "kacirma_orani": 0.24,
+    "kacirma_ga95": [
+     0.12,
+     0.42
+    ],
+    "yanlis_alarm_orani": 0.41,
+    "yanlis_alarm_ga95": [
+     0.26,
+     0.57
+    ],
+    "bos_gece_alarm_orani": 0.03
+   },
+   "ayaz_le_2": {
+    "n": 484,
+    "olay": 71,
+    "uyari": 75,
+    "yakalanan": 56,
+    "kacan": 15,
+    "yanlis_alarm": 19,
+    "dogru_sessiz": 394,
+    "yakalama_orani": 0.79,
+    "yakalama_ga95": [
+     0.68,
+     0.87
+    ],
+    "kacirma_orani": 0.21,
+    "kacirma_ga95": [
+     0.13,
+     0.32
+    ],
+    "yanlis_alarm_orani": 0.25,
+    "yanlis_alarm_ga95": [
+     0.17,
+     0.36
+    ],
+    "bos_gece_alarm_orani": 0.05
+   }
+  }
+ },
+ "capraz_dogrulama": [
+  {
+   "egitim": "2024-25",
+   "test": "2025-26",
+   "secilen": {
+    "duzeltmeli": {
+     "genisletme": 0.5,
+     "sigma_c": 2.4,
+     "egitim_brier": 0.0672
+    },
+    "duzeltmesiz": {
+     "genisletme": 0.5,
+     "sigma_c": 3.5,
+     "egitim_brier": 0.0744
+    }
+   },
+   "sonuc": {
+    "0": {
+     "don_le_0": {
+      "n": 484,
+      "olay": 29,
+      "uyari": 30,
+      "yakalanan": 18,
+      "kacan": 11,
+      "yanlis_alarm": 12,
+      "dogru_sessiz": 443,
+      "yakalama_orani": 0.62,
+      "yakalama_ga95": [
+       0.44,
+       0.77
+      ],
+      "kacirma_orani": 0.38,
+      "kacirma_ga95": [
+       0.23,
+       0.56
+      ],
+      "yanlis_alarm_orani": 0.4,
+      "yanlis_alarm_ga95": [
+       0.25,
+       0.58
+      ],
+      "bos_gece_alarm_orani": 0.03
+     },
+     "ayaz_le_2": {
+      "n": 484,
+      "olay": 71,
+      "uyari": 78,
+      "yakalanan": 57,
+      "kacan": 14,
+      "yanlis_alarm": 21,
+      "dogru_sessiz": 392,
+      "yakalama_orani": 0.8,
+      "yakalama_ga95": [
+       0.7,
+       0.88
+      ],
+      "kacirma_orani": 0.2,
+      "kacirma_ga95": [
+       0.12,
+       0.3
+      ],
+      "yanlis_alarm_orani": 0.27,
+      "yanlis_alarm_ga95": [
+       0.18,
+       0.38
+      ],
+      "bos_gece_alarm_orani": 0.05
+     }
+    },
+    "2": {
+     "don_le_0": {
+      "n": 484,
+      "olay": 29,
+      "uyari": 36,
+      "yakalanan": 22,
+      "kacan": 7,
+      "yanlis_alarm": 14,
+      "dogru_sessiz": 441,
+      "yakalama_orani": 0.76,
+      "yakalama_ga95": [
+       0.58,
+       0.88
+      ],
+      "kacirma_orani": 0.24,
+      "kacirma_ga95": [
+       0.12,
+       0.42
+      ],
+      "yanlis_alarm_orani": 0.39,
+      "yanlis_alarm_ga95": [
+       0.25,
+       0.55
+      ],
+      "bos_gece_alarm_orani": 0.03
+     },
+     "ayaz_le_2": {
+      "n": 484,
+      "olay": 71,
+      "uyari": 73,
+      "yakalanan": 55,
+      "kacan": 16,
+      "yanlis_alarm": 18,
+      "dogru_sessiz": 395,
+      "yakalama_orani": 0.77,
+      "yakalama_ga95": [
+       0.66,
+       0.86
+      ],
+      "kacirma_orani": 0.23,
+      "kacirma_ga95": [
+       0.14,
+       0.34
+      ],
+      "yanlis_alarm_orani": 0.25,
+      "yanlis_alarm_ga95": [
+       0.16,
+       0.36
+      ],
+      "bos_gece_alarm_orani": 0.04
+     }
+    }
+   }
+  },
+  {
+   "egitim": "2025-26",
+   "test": "2024-25",
+   "secilen": {
+    "duzeltmeli": {
+     "genisletme": 0.5,
+     "sigma_c": 2.4,
+     "egitim_brier": 0.0456
+    },
+    "duzeltmesiz": {
+     "genisletme": 0.5,
+     "sigma_c": 2.4,
+     "egitim_brier": 0.0494
+    }
+   },
+   "sonuc": {
+    "0": {
+     "don_le_0": {
+      "n": 479,
+      "olay": 51,
+      "uyari": 42,
+      "yakalanan": 30,
+      "kacan": 21,
+      "yanlis_alarm": 12,
+      "dogru_sessiz": 416,
+      "yakalama_orani": 0.59,
+      "yakalama_ga95": [
+       0.45,
+       0.71
+      ],
+      "kacirma_orani": 0.41,
+      "kacirma_ga95": [
+       0.29,
+       0.55
+      ],
+      "yanlis_alarm_orani": 0.29,
+      "yanlis_alarm_ga95": [
+       0.17,
+       0.44
+      ],
+      "bos_gece_alarm_orani": 0.03
+     },
+     "ayaz_le_2": {
+      "n": 479,
+      "olay": 94,
+      "uyari": 110,
+      "yakalanan": 74,
+      "kacan": 20,
+      "yanlis_alarm": 36,
+      "dogru_sessiz": 349,
+      "yakalama_orani": 0.79,
+      "yakalama_ga95": [
+       0.69,
+       0.86
+      ],
+      "kacirma_orani": 0.21,
+      "kacirma_ga95": [
+       0.14,
+       0.31
+      ],
+      "yanlis_alarm_orani": 0.33,
+      "yanlis_alarm_ga95": [
+       0.25,
+       0.42
+      ],
+      "bos_gece_alarm_orani": 0.09
+     }
+    },
+    "2": {
+     "don_le_0": {
+      "n": 479,
+      "olay": 51,
+      "uyari": 41,
+      "yakalanan": 28,
+      "kacan": 23,
+      "yanlis_alarm": 13,
+      "dogru_sessiz": 415,
+      "yakalama_orani": 0.55,
+      "yakalama_ga95": [
+       0.41,
+       0.68
+      ],
+      "kacirma_orani": 0.45,
+      "kacirma_ga95": [
+       0.32,
+       0.59
+      ],
+      "yanlis_alarm_orani": 0.32,
+      "yanlis_alarm_ga95": [
+       0.2,
+       0.47
+      ],
+      "bos_gece_alarm_orani": 0.03
+     },
+     "ayaz_le_2": {
+      "n": 479,
+      "olay": 94,
+      "uyari": 113,
+      "yakalanan": 74,
+      "kacan": 20,
+      "yanlis_alarm": 39,
+      "dogru_sessiz": 346,
+      "yakalama_orani": 0.79,
+      "yakalama_ga95": [
+       0.69,
+       0.86
+      ],
+      "kacirma_orani": 0.21,
+      "kacirma_ga95": [
+       0.14,
+       0.31
+      ],
+      "yanlis_alarm_orani": 0.35,
+      "yanlis_alarm_ga95": [
+       0.26,
+       0.44
+      ],
+      "bos_gece_alarm_orani": 0.1
+     }
+    }
+   }
+  }
+ ],
+ "sinirlar": [
+  "Ölçüm 4 havaalanı METAR istasyonunda (Adana, İncirlik, Mersin bölgesi); köy ve bahçe ölçümü değildir. Çukur ve bahçe noktalarında don daha sık ve şiddetli olabilir; bu noktalar için oranlar TTB istasyonlarının canlı kaydı biriktikçe ayrıca raporlanacak.",
+  "Olay sayısı küçük olduğundan güven aralıkları geniştir; oranları aralıkla birlikte okuyun."
+ ]
+}
