@@ -1,5 +1,5 @@
 {
- "aciklama": "Don uyarısı noktaları. Koordinatlar TAGEM-DSİ 2017 Türkiye Ekim Dikim Rehberi istasyon listesinden (MGM istasyonları; AgroEngine deposu datasets/ekim/tagem_dsi_2017_istasyonlar.csv). Tarsus noktası cukurovadefteri.com hava kutusundaki Tarsus koordinatıdır. Kapsam: Adana, Mersin, Hatay. Rakımı kaynakta bulunmayan noktalarda rakim_m boştur; MET Norway kendi yükseklik modelini kullanır.",
+ "aciklama": "Don uyarısı noktaları. Koordinatlar TAGEM-DSİ 2017 Türkiye Ekim Dikim Rehberi istasyon listesinden (MGM istasyonları; AgroEngine deposu datasets/ekim/tagem_dsi_2017_istasyonlar.csv). Tarsus noktası cukurovadefteri.com hava kutusundaki Tarsus koordinatıdır. Kapsam: Adana, Mersin, Hatay ve Osmaniye (Kadirli). Kadirli MGM listesinde olmadığından koordinatı OpenStreetMap ilçe merkezinden alındı. Rakımı kaynakta bulunmayan noktalarda rakim_m boştur; MET Norway kendi yükseklik modelini kullanır.",
  "noktalar": [
   {
    "id": "adana",
@@ -374,6 +374,17 @@
    "kaynak": "MGM 17986",
    "ilce": "Samandağ",
    "tur": "ilce"
+  },
+  {
+   "id": "kadirli",
+   "ad": "Kadirli",
+   "il": "Osmaniye",
+   "ilce": "Kadirli",
+   "tur": "ilce",
+   "enlem": 37.374,
+   "boylam": 36.0975,
+   "rakim_m": null,
+   "kaynak": "OpenStreetMap (ODbL) relation 7070601"
   }
  ]
 }

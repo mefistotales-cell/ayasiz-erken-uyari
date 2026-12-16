@@ -1,6 +1,6 @@
 # Ayaz: Don ve Kuraklık Bülteni
 
-Adana, Mersin ve Hatay'daki 34 nokta (20 ilçe ve mahalle, Tarsus'ta 14 köy) için günde iki kez (05:40 ve 17:40 TSİ) üretilen erken uyarı bülteni.
+Adana, Mersin, Hatay ve Osmaniye'nin Kadirli ilçesindeki 35 nokta (21 ilçe ve mahalle, Tarsus'ta 14 köy) için günde iki kez (05:40 ve 17:40 TSİ) üretilen erken uyarı bülteni.
 AgroEngine motorundan bağımsızdır: yalnız Python standart kütüphanesini kullanır, ayrı kullanıcı (`ayaz`), ayrı klasör
 (`/opt/ayaz`, `/var/lib/ayaz`) ve 512 MB bellek sınırıyla çalışır. Siteye yazmaz.
 

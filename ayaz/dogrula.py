@@ -7,7 +7,11 @@ import json
 import sys
 from datetime import date, datetime
 
-from .ortak import TR
+from .ortak import TR, ayar
+
+_NOKTALAR = ayar("istasyonlar.json")["noktalar"]
+ILLER = list(dict.fromkeys(n["il"] for n in _NOKTALAR))
+NOKTA_SAYISI = len(_NOKTALAR)
 
 GECERLI_SEVIYE = {"yuksek", "orta", "dusuk", "veri_yok"}
 
@@ -22,10 +26,10 @@ def sorunlar(b, bugun):
     except (KeyError, ValueError):
         s.append("tarih yok")
     iller = b.get("iller") or []
-    if sorted(i.get("il") for i in iller) != ["Adana", "Hatay", "Mersin"]:
-        s.append("Adana, Mersin ve Hatay eksiksiz değil")
+    if sorted(i.get("il") for i in iller) != sorted(ILLER):
+        s.append("iller eksiksiz değil (%s)" % ", ".join(ILLER))
     noktalar = [n for i in iller for n in i.get("noktalar", [])]
-    if len(noktalar) < 34:
+    if len(noktalar) < NOKTA_SAYISI:
         s.append(f"nokta sayısı eksik: {len(noktalar)}")
     if len(b.get("hatalar", [])) > 8:
         s.append(f"hatalı nokta çok: {len(b['hatalar'])}")

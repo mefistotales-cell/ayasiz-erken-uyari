@@ -127,20 +127,20 @@ def test_bulten_ag_olmadan_hatalari_kaydeder(monkeypatch, tmp_path):
     monkeypatch.setattr(don, "met_getir", patla)
     monkeypatch.setattr(kuraklik, "power_getir", patla)
     b = calistir.bulten(simdi=datetime(2026, 12, 15, 6, tzinfo=TR), veri_dizini=str(tmp_path))
-    assert {i["il"] for i in b["iller"]} == {"Adana", "Mersin", "Hatay"}
-    # don her nokta için (34), kuraklık her NASA POWER hücresi için bir kez (13)
-    assert len(b["hatalar"]) == 34 + 13
-    assert len(b["kuraklik_bolgeleri"]) == 13
+    assert {i["il"] for i in b["iller"]} == {"Adana", "Mersin", "Hatay", "Osmaniye"}
+    # don her nokta için (35), kuraklık her NASA POWER hücresi için bir kez (14)
+    assert len(b["hatalar"]) == 35 + 14
+    assert len(b["kuraklik_bolgeleri"]) == 14
     assert all(i["don_seviye"] == "veri_yok" for i in b["iller"])
     assert b["kaynaklar"] and b["uyari_notu"]
 
 
 def test_nokta_listesi_uc_il_ve_koordinatlar_bolgede():
     noktalar = ayar("istasyonlar.json")["noktalar"]
-    assert len({n["id"] for n in noktalar}) == len(noktalar) == 34
+    assert len({n["id"] for n in noktalar}) == len(noktalar) == 35
     for n in noktalar:
         assert 35.8 < n["enlem"] < 37.6 and 32.5 < n["boylam"] < 36.5
-        assert n["il"] in ("Adana", "Mersin", "Hatay")
+        assert n["il"] in ("Adana", "Mersin", "Hatay", "Osmaniye")
 
 
 def test_dogrulama_gercek_bicimde_bulteni_kabul_eder_bozugu_reddeder():
@@ -148,7 +148,7 @@ def test_dogrulama_gercek_bicimde_bulteni_kabul_eder_bozugu_reddeder():
     nokta = {"id": "x", "don": {"geceler": [{"en_dusuk_c": 1.0, "seviye": "orta"}]},
              "kuraklik": {"seviye": "dusuk", "et0_mm": 40.0}, "kuraklik_hucre": "h1"}
     b = {"ad": "Ayaz: Don ve Kuraklık Bülteni", "surum": 1, "tarih": "2026-12-15", "uretildi": "x",
-         "iller": [{"il": il, "noktalar": [dict(nokta) for _ in range(12)]} for il in ("Adana", "Mersin", "Hatay")],
+         "iller": [{"il": il, "noktalar": [dict(nokta) for _ in range(12)]} for il in ("Adana", "Mersin", "Hatay", "Osmaniye")],
          "hatalar": [], "kaynaklar": [1], "uyari_notu": "n", "ozet": {"don": "a", "kuraklik": "b"},
          "kuraklik_bolgeleri": [{"id": "h1"}]}
     assert dogrula.sorunlar(b, date(2026, 12, 15)) == []
