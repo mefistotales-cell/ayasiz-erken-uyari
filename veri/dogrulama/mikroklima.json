@@ -1,0 +1,155 @@
+{
+ "aciklama": "fark_c = ölçülen gece en düşüğü − ECMWF ENS ortancası (negatif: istasyon modelden soğuk). Rapor amaçlıdır; tahmin sayılarını değiştirmez.",
+ "soguk_gece_kosulu": "ENS ortancası ≤ 4 °C",
+ "istasyonlar": {
+  "LTAF": {
+   "ad": "Adana Havalimanı",
+   "il": "Adana",
+   "tum_geceler": {
+    "n": 242,
+    "ortalama_c": -0.22,
+    "ss_c": 1.52,
+    "ga95_c": [
+     -0.41,
+     -0.03
+    ]
+   },
+   "soguk_geceler": {
+    "n": 28,
+    "ortalama_c": -0.5,
+    "ss_c": 1.7,
+    "ga95_c": [
+     -1.13,
+     0.13
+    ]
+   }
+  },
+  "LTAG": {
+   "ad": "İncirlik",
+   "il": "Adana",
+   "tum_geceler": {
+    "n": 239,
+    "ortalama_c": 0.16,
+    "ss_c": 1.42,
+    "ga95_c": [
+     -0.02,
+     0.34
+    ]
+   },
+   "soguk_geceler": {
+    "n": 38,
+    "ortalama_c": -0.3,
+    "ss_c": 1.47,
+    "ga95_c": [
+     -0.77,
+     0.17
+    ]
+   }
+  },
+  "LTDA": {
+   "ad": "Hatay Havalimanı",
+   "il": "Hatay",
+   "tum_geceler": {
+    "n": 241,
+    "ortalama_c": -0.47,
+    "ss_c": 2.85,
+    "ga95_c": [
+     -0.83,
+     -0.11
+    ]
+   },
+   "soguk_geceler": {
+    "n": 73,
+    "ortalama_c": -0.31,
+    "ss_c": 2.94,
+    "ga95_c": [
+     -0.98,
+     0.37
+    ]
+   }
+  },
+  "LTDB": {
+   "ad": "Çukurova Havalimanı (Tarsus)",
+   "il": "Mersin",
+   "tum_geceler": {
+    "n": 241,
+    "ortalama_c": -1.13,
+    "ss_c": 1.46,
+    "ga95_c": [
+     -1.32,
+     -0.95
+    ]
+   },
+   "soguk_geceler": {
+    "n": 43,
+    "ortalama_c": -1.45,
+    "ss_c": 1.4,
+    "ga95_c": [
+     -1.87,
+     -1.03
+    ]
+   }
+  }
+ },
+ "cift_farki": {
+  "LTAF−LTAG": {
+   "n": 239,
+   "ortalama_c": 0.0,
+   "ss_c": 1.39,
+   "ga95_c": [
+    -0.18,
+    0.18
+   ]
+  },
+  "LTAF−LTDA": {
+   "n": 241,
+   "ortalama_c": 1.98,
+   "ss_c": 2.57,
+   "ga95_c": [
+    1.65,
+    2.3
+   ]
+  },
+  "LTAF−LTDB": {
+   "n": 241,
+   "ortalama_c": 1.25,
+   "ss_c": 1.19,
+   "ga95_c": [
+    1.1,
+    1.4
+   ]
+  },
+  "LTAG−LTDA": {
+   "n": 239,
+   "ortalama_c": 1.95,
+   "ss_c": 2.69,
+   "ga95_c": [
+    1.61,
+    2.3
+   ]
+  },
+  "LTAG−LTDB": {
+   "n": 239,
+   "ortalama_c": 1.25,
+   "ss_c": 1.66,
+   "ga95_c": [
+    1.04,
+    1.46
+   ]
+  },
+  "LTDA−LTDB": {
+   "n": 241,
+   "ortalama_c": -0.73,
+   "ss_c": 2.51,
+   "ga95_c": [
+    -1.04,
+    -0.41
+   ]
+  }
+ },
+ "donem": {
+  "ilk_gece": "2024-12-01",
+  "son_gece": "2026-03-31",
+  "kaynak": "ECMWF ENS arşivi (öncü 0) ve METAR (IEM arşivi)"
+ }
+}

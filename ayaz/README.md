@@ -59,3 +59,8 @@ sapması önce düzeltilir. Topluluk verisi yoksa ya da 48 saatten eskiyse seviy
   düşük ya da ölçüm gelmiyor, `yeni` 3 geceden kısa kayıt. Canlı doğrulama ölçütlerine yalnız A ve B girer; sınıf her
   çalışmada yeniden hesaplanır. Aynı gece 15 km içindeki istasyonların ortancasından 5 °C'den büyük fark `komsu_farki`
   olarak raporlanır, dışlanmaz (vadi ile yamaç arasında gerçek olabilir). Eşikler bu projenin seçimidir.
+- **Mikroklima** (`erken_uyari/mikroklima.py`; geriye dönük `araclar/mikroklima.py` → `veri/dogrulama/mikroklima.json`,
+  canlı `dogrulama/mikroklima.json`): istasyonun gece en düşüğünün ECMWF ENS ortancasından ortalama farkı (tüm geceler ve
+  ortanca ≤ 4 °C olan don riskli geceler) ve aynı gecede istasyonlar arası fark, %95 aralıkla. Bültende `mikroklima`
+  alanı ve sitede "Yerel farklar" olarak gösterilir; tahmin sayılarını değiştirmez. İki kışta Çukurova Havalimanı
+  (Tarsus) modelden ortalama 1,1 °C (don riskli gecelerde 1,4 °C) soğuk.

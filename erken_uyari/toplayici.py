@@ -238,6 +238,16 @@ def kayit_guncelle(cikti, simdi, gunluk):
                     "aifs": "21:00, 03:00, 09:00 anlık değerler (sıcak yanlı)",
                     "kural": "yalnız gece penceresi başlamadan alınmış tahmin (pencere_oncesi) ölçülür"},
         "dislanan_pencere_ici": sum(1 for k in kayitlar.values() if k.get("olcum_c") is not None and k.get("pencere_oncesi") is False)})
+    # Mikroklima raporu (erken_uyari.mikroklima): yalnız kalite standardından geçen istasyonlar, pencere öncesi ENS
+    bilgi = {x["icao"]: {"ad": x["ad"], "il": x["il"]} for x in ayar("metar.json")["istasyonlar"]}
+    if os.path.exists(yol_t):
+        for iid, ist in t.get("istasyonlar", {}).items():
+            bilgi["TTB:" + iid] = {"ad": ist.get("ad"), "il": "Mersin", "ilce": "Tarsus"}
+    from . import mikroklima
+    yaz_json(_yolla(cikti, "dogrulama", "mikroklima.json"), dict(
+        mikroklima.hesapla([k for k in gecerli if k["kaynak"] == "ens"], bilgi),
+        guncellendi=simdi.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+        geriye_donuk="veri/dogrulama/mikroklima.json (main dalı; iki kış, havalimanları)"))
     eslesen = {ad: len(v) for ad, v in topluluk.items()}
     eslesen["met"] = len(met_k)
     gunluk("kayit: %d kayıt, ölçümle eşleşen: %s" % (len(kayitlar), eslesen))

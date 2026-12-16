@@ -39,3 +39,17 @@ def test_komsu_farki_yalniz_isaretler():
     d = {"a": {"g": 9.0}, "b": {"g": 2.0}, "c": {"g": 2.5}, "d": {"g": 1.5}}
     isaret = kalite.komsu_farki(d, k)
     assert [x["istasyon"] for x in isaret] == ["a"]
+
+
+def test_mikroklima_fark_ve_cift():
+    from erken_uyari import mikroklima
+    k = []
+    for g in range(12):
+        gece = f"2026-01-{g + 1:02d}"
+        k.append({"istasyon": "A", "gece": gece, "kosu": gece + "T00Z", "uyeler": [3.0, 3.0, 3.0], "olcum_c": 2.0})
+        k.append({"istasyon": "B", "gece": gece, "kosu": gece + "T00Z", "uyeler": [3.0, 3.0, 3.0], "olcum_c": 3.5})
+        k.append({"istasyon": "B", "gece": gece, "kosu": gece + "T12Z", "uyeler": [5.0], "olcum_c": 3.5, "kaynak": "gefs"})
+    s = mikroklima.hesapla(k)
+    assert s["istasyonlar"]["A"]["soguk_geceler"]["ortalama_c"] == -1.0
+    assert s["istasyonlar"]["B"]["tum_geceler"]["n"] == 12 and s["cift_farki"]["A−B"]["ortalama_c"] == -1.5
+    assert mikroklima.hesapla(k, kullan={"A"})["cift_farki"] == {}

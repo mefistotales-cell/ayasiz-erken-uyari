@@ -211,6 +211,26 @@ def ozet(noktalar):
     return {"don": don_cumle, "kuraklik": kur_cumle}
 
 
+MIKROKLIMA = os.path.join(os.path.dirname(__file__), "..", "veri", "dogrulama", "mikroklima.json")
+
+
+def mikroklima_ozet(yol=MIKROKLIMA):
+    """Geriye dönük ölçüm-model farkı (rapor; tahmin sayısını değiştirmez). Yalnız güven aralığı olan istasyonlar."""
+    if not os.path.exists(yol):
+        return None
+    with open(yol, encoding="utf-8") as f:
+        m = json.load(f)
+    ist = []
+    for i, v in m.get("istasyonlar", {}).items():
+        t, s = v.get("tum_geceler", {}), v.get("soguk_geceler", {})
+        if "ga95_c" not in t:
+            continue
+        ist.append({"istasyon": i, "ad": v.get("ad"), "il": v.get("il"), "fark_c": t["ortalama_c"], "ga95_c": t["ga95_c"], "n": t["n"],
+                    "soguk_fark_c": s.get("ortalama_c") if "ga95_c" in s else None, "soguk_ga95_c": s.get("ga95_c"), "soguk_n": s.get("n")})
+    return {"aciklama": m.get("aciklama"), "soguk_gece_kosulu": m.get("soguk_gece_kosulu"), "donem": m.get("donem"),
+            "istasyonlar": sorted(ist, key=lambda x: x["fark_c"])} if ist else None
+
+
 def kaynak_yasi(tv, simdi):
     """Bültene giren topluluk koşusunun yaşı (saat). Eşik aşılırsa topluluk hiç kullanılmaz (topluluk.EN_ESKI_SAAT)."""
     if not tv:
@@ -265,6 +285,7 @@ def bulten(simdi=None, veri_dizini="cikti", topluluk_dizini=None):
             "kuraklik": "NASA POWER yaklaşık 0,5° × 0,625° (~50 km) hücre: aynı hücredeki ilçe ve köyler aynı değeri alır, "
                         "bu yüzden kuraklık köy değil bölge göstergesidir (kuraklik_bolgeleri)"},
         "kaynak_yasi": kaynak_yasi(tv, simdi),
+        "mikroklima": mikroklima_ozet(),
         "topluluk": ({"kosu": tv["kosu"], "gece": tsay, "kural": "0 °C altı olasılığı ≥ %30 yüksek; 2 °C altı olasılığı ≥ %30 orta"}
                      if tsay else None),
         "uyari_notu": UYARI_NOTU,
