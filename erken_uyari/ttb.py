@@ -57,7 +57,7 @@ def ayikla(html):
             k[b] = _sayi(s.get(a))
         if k["sicaklik_c"] is None or not -30 <= k["sicaklik_c"] <= 50:
             continue
-        cikti.append(k)
+        cikti.append({a: v for a, v in k.items() if v is not None})  # boş (null) alan kayda yazılmaz
     return cikti
 
 
@@ -182,9 +182,24 @@ def sureklilik(yol, pencere, simdi, gece_sayisi=7):
     return sonuc
 
 
+YENIDEN_DENE, BEKLE_SN = 2, 90
+
+
+def sayfa_oku(bekle=time.sleep):
+    """Sayfa istasyonların sıcaklığını geçici olarak null verebilir (saat başı yükleme anı). Hiç ölçüm yoksa
+    BEKLE_SN saniye arayla YENIDEN_DENE kez daha okunur; ölçümü olan okuma yoksa en son okuma döner."""
+    istasyonlar = ayikla(sayfa_getir())
+    for _ in range(YENIDEN_DENE):
+        if istasyonlar:
+            break
+        bekle(BEKLE_SN)
+        istasyonlar = ayikla(sayfa_getir())
+    return istasyonlar
+
+
 def calistir(cikti, html=None, simdi=None):
     simdi = simdi or datetime.now(timezone.utc)
-    istasyonlar = ayikla(html if html is not None else sayfa_getir())
+    istasyonlar = ayikla(html) if html is not None else sayfa_oku()
     yol, yeni = kaydet(cikti, istasyonlar)
     noktalar = ayar_noktalar()
     # Sayfa bir istasyonu o an boş (sıcaklık null) verirse istasyon listeden düşmesin: kayıttaki son okuması kullanılır.
@@ -194,7 +209,7 @@ def calistir(cikti, html=None, simdi=None):
     ozet = {}
     for s in son.values():
         nid, km = en_yakin_nokta(s["enlem"], s["boylam"], noktalar)
-        ozet[s["id"]] = {"ad": s["ad"], "enlem": s["enlem"], "boylam": s["boylam"], "rakim_m": s["rakim_m"],
+        ozet[s["id"]] = {"ad": s.get("ad"), "enlem": s["enlem"], "boylam": s["boylam"], "rakim_m": s.get("rakim_m"),
                          "en_yakin_nokta": nid, "uzaklik_km": km}
     pencere = ayar("esikler.json")["gece_penceresi"]
     geceler = gece_enkucukleri(yol, pencere)

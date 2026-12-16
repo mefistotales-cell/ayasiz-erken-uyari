@@ -132,12 +132,13 @@ def yerel_olcum(noktalar, topluluk_dizini, simdi):
         yas = (simdi - datetime.fromisoformat(son["zaman"])).total_seconds() / 3600
         geceler = d.get("geceler", {}).get(iid, {})
         gece = max(geceler) if geceler else None
-        n.setdefault("olcum", []).append({
-            "kaynak_turu": "olcum", "istasyon": ist["ad"], "uzaklik_km": ist["uzaklik_km"], "rakim_m": ist.get("rakim_m"),
-            "son_zaman": son["zaman"], "olcum_geliyor": yas <= 3,
-            "son": ({k: son.get(k) for k in ("zaman", "sicaklik_c", "nem_yuzde", "ruzgar_kmsa", "yagis_bugun_mm",
-                                            "yaprak_islakligi_dk", "toprak_kpa")} if yas <= 3 else None),
-            "son_gece": dict(geceler[gece], gece=gece) if gece else None})
+        o = {"kaynak_turu": "olcum", "istasyon": ist.get("ad"), "uzaklik_km": ist["uzaklik_km"], "rakim_m": ist.get("rakim_m"),
+             "son_zaman": son["zaman"], "olcum_geliyor": yas <= 3,
+             "son": ({k: son[k] for k in ("zaman", "sicaklik_c", "nem_yuzde", "ruzgar_kmsa", "yagis_bugun_mm",
+                                         "yaprak_islakligi_dk", "toprak_kpa") if son.get(k) is not None} if yas <= 3 else None),
+             "son_gece": dict(geceler[gece], gece=gece) if gece else None}
+        # Boş (null) alan bültene yazılmaz: sayfa eksik alanı "yok" sayar
+        n.setdefault("olcum", []).append({k: v for k, v in o.items() if v is not None})
         sayi += 1
     return sayi
 

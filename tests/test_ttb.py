@@ -74,3 +74,18 @@ def test_sayfa_bos_gelince_istasyon_listeden_dusmez(tmp_path):
     assert r["istasyon"] == 1 and r["sayfada_olcumlu"] == 0
     assert g["istasyonlar"]["00204B79"]["en_yakin_nokta"] == "hacibozan"
     assert g["son_olcum"]["00204B79"]["sicaklik_c"] == 14.0
+
+
+def test_null_alan_kayda_yazilmaz():
+    z = datetime(2026, 12, 16, 8, 0, tzinfo=TR)
+    k = ttb.ayikla(_sayfa([_ist(z, 9.2, None)]))[0]
+    assert "saat_en_dusuk_c" not in k and None not in k.values()
+
+
+def test_sayfa_bos_gelince_yeniden_okunur(monkeypatch):
+    z = datetime(2026, 12, 16, 17, 0, tzinfo=TR)
+    sayfalar = iter([_sayfa([_ist(z, None)]), _sayfa([_ist(z, 13.5)])])
+    monkeypatch.setattr(ttb, "sayfa_getir", lambda: next(sayfalar))
+    bekleme = []
+    k = ttb.sayfa_oku(bekle=bekleme.append)
+    assert k[0]["sicaklik_c"] == 13.5 and bekleme == [ttb.BEKLE_SN]
