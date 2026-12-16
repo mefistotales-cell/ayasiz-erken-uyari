@@ -1,0 +1,12 @@
+{
+  "aciklama": "Saatte bir rapor veren MGM SYNOP istasyonları (WMO numarası). Veri OGIMET üzerinden (WMO GTS yayını) okunur; ham rapor depoya yazılmaz, yalnız gece en düşüğü. Koordinatlar NOAA ISD istasyon listesinden. Adana (17350/17352), Çukurova Havalimanı (17345) ve Hatay Havalimanı (17371) üç saatte bir rapor verir ve METAR ile zaten ölçülür; eklenmedi.",
+  "kaynak": "OGIMET getsynop (https://www.ogimet.com), köken MGM sinoptik istasyonu",
+  "en_az_gozlem": 12,
+  "istasyonlar": [
+    {"wmo": "17340", "ad": "Mersin", "il": "Mersin", "enlem": 36.8, "boylam": 34.633, "rakim_m": 3},
+    {"wmo": "17330", "ad": "Silifke", "il": "Mersin", "enlem": 36.383, "boylam": 33.933, "rakim_m": 15},
+    {"wmo": "17320", "ad": "Anamur", "il": "Mersin", "enlem": 36.083, "boylam": 32.833, "rakim_m": 4},
+    {"wmo": "17355", "ad": "Osmaniye", "il": "Osmaniye", "enlem": 37.1, "boylam": 36.25, "rakim_m": 94},
+    {"wmo": "17370", "ad": "İskenderun", "il": "Hatay", "enlem": 36.573, "boylam": 36.154, "rakim_m": 8}
+  ]
+}

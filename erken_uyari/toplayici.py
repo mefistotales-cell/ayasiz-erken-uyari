@@ -26,15 +26,19 @@ from datetime import date, datetime, timedelta, timezone
 from . import ens, gozlem, kalite
 from .ortak import TR, ayar, yaz_json
 
-KAYNAKLAR = ("met", "ens", "aifs", "gefs", "metar", "lst", "kayit")
+KAYNAKLAR = ("met", "ens", "aifs", "gefs", "metar", "synop", "lst", "kayit")
 
 
 def noktalar():
-    """34 Ayaz noktası + 4 METAR istasyonu (istasyonlar `tur: istasyon`, kimlik ICAO kodu)."""
+    """Ayaz noktaları + METAR istasyonları (kimlik ICAO kodu) + SYNOP istasyonları (kimlik SYN:<wmo>), `tur: istasyon`."""
     from ayaz.ortak import ayar as ayaz_ayar
     n = [dict(x) for x in ayaz_ayar("istasyonlar.json")["noktalar"]]
     for s in ayar("metar.json")["istasyonlar"]:
         n.append({"id": s["icao"], "ad": s["ad"], "il": s["il"], "tur": "istasyon", "enlem": s["enlem"],
+                  "boylam": s["boylam"], "rakim_m": s["rakim_m"]})
+    # SYNOP istasyonları: tahmin istasyonun kendi konumunda toplanır (kimlik "SYN:<wmo>")
+    for s in ayar("synop.json")["istasyonlar"]:
+        n.append({"id": "SYN:" + s["wmo"], "ad": s["ad"], "il": s["il"], "tur": "istasyon", "enlem": s["enlem"],
                   "boylam": s["boylam"], "rakim_m": s["rakim_m"]})
     return n
 
@@ -153,6 +157,28 @@ def topla_metar(cikti, simdi, gunluk):
     return {"yeni_gece": sayi}
 
 
+def topla_synop(cikti, simdi, gunluk):
+    """MGM SYNOP (OGIMET): son 60 saatin saatlik raporlarından gece en düşükleri; gozlem/synop_gece.json'a birikir."""
+    from . import synop
+    m, e = ayar("synop.json"), ayar("esikler.json")
+    raporlar = synop.getir([s["wmo"] for s in m["istasyonlar"]], simdi)
+    raporlar, isaretli = kalite.metar_denetle(raporlar)
+    if isaretli:
+        gunluk("synop: kalite denetiminde işaretlenen rapor: %s" % isaretli)
+    yeni = gozlem.gece_enkucukleri(raporlar, e["gece_penceresi"], m["en_az_gozlem"])
+    yol = _yolla(cikti, "gozlem", "synop_gece.json")
+    eski = json.load(open(yol, encoding="utf-8")) if os.path.exists(yol) else {"kaynak": m["kaynak"], "istasyonlar": {}}
+    sayi = 0
+    for i, geceler in yeni.items():
+        hedef = eski["istasyonlar"].setdefault(i, {})
+        for g, v in geceler.items():
+            sayi += g not in hedef
+            hedef[g] = v
+    yaz_json(yol, eski)
+    gunluk("synop: %d rapor, %d yeni gece" % (len(raporlar), sayi))
+    return {"rapor": len(raporlar), "yeni_gece": sayi}
+
+
 def kayit_guncelle(cikti, simdi, gunluk):
     """Her istasyon × gece × kaynak × koşu için tahmini ve (varsa) ölçümü kayda yazar; ölçütleri yeniden hesaplar."""
     from . import dogrulama
@@ -164,6 +190,10 @@ def kayit_guncelle(cikti, simdi, gunluk):
     # (kayıt adı, tahmin anahtarı): METAR istasyonları kendi adıyla; Tarsus TB istasyonları en yakın bülten noktasının
     # tahminiyle (5 km içindekiler), kayıtta "TTB:<kimlik>" adıyla.
     eslesme = [(s["icao"], s["icao"]) for s in ayar("metar.json")["istasyonlar"]]
+    yol_s = os.path.join(cikti, "gozlem", "synop_gece.json")
+    if os.path.exists(yol_s):
+        gozlemler.update(json.load(open(yol_s, encoding="utf-8"))["istasyonlar"])
+    eslesme += [("SYN:" + s["wmo"], "SYN:" + s["wmo"]) for s in ayar("synop.json")["istasyonlar"]]
     yol_t = os.path.join(cikti, "gozlem", "ttb_gece.json")
     if os.path.exists(yol_t):
         t = json.load(open(yol_t, encoding="utf-8"))
@@ -242,6 +272,7 @@ def kayit_guncelle(cikti, simdi, gunluk):
         "dislanan_pencere_ici": sum(1 for k in kayitlar.values() if k.get("olcum_c") is not None and k.get("pencere_oncesi") is False)})
     # Mikroklima raporu (erken_uyari.mikroklima): yalnız kalite standardından geçen istasyonlar, pencere öncesi ENS
     bilgi = {x["icao"]: {"ad": x["ad"], "il": x["il"]} for x in ayar("metar.json")["istasyonlar"]}
+    bilgi.update({"SYN:" + x["wmo"]: {"ad": x["ad"] + " (MGM)", "il": x["il"]} for x in ayar("synop.json")["istasyonlar"]})
     if os.path.exists(yol_t):
         for iid, ist in t.get("istasyonlar", {}).items():
             bilgi["TTB:" + iid] = {"ad": ist.get("ad"), "il": "Mersin", "ilce": "Tarsus"}
@@ -263,6 +294,7 @@ def istasyon_kalitesi(cikti, simdi, gozlemler, ttb_gece=None):
     """İstasyon sınıflarını hesaplar ve dogrulama/istasyon_kalite.json'a yazar (standart metniyle birlikte)."""
     metar = {i: v for i, v in gozlemler.items() if not i.startswith("TTB:")}
     konum = {s["icao"]: (s["enlem"], s["boylam"]) for s in ayar("metar.json")["istasyonlar"]}
+    konum.update({"SYN:" + s["wmo"]: (s["enlem"], s["boylam"]) for s in ayar("synop.json")["istasyonlar"]})
     for iid, ist in (ttb_gece or {}).get("istasyonlar", {}).items():
         if ist.get("enlem") is not None:
             konum["TTB:" + iid] = (ist["enlem"], ist["boylam"])
@@ -337,7 +369,7 @@ def topla_lst(cikti, simdi, gunluk):
     return {"yeni_kayit": yeni}
 
 
-ISLEV = {"met": topla_met, "lst": topla_lst, "ens": topla_ens, "aifs": topla_aifs, "gefs": topla_gefs, "metar": topla_metar,
+ISLEV = {"met": topla_met, "lst": topla_lst, "ens": topla_ens, "aifs": topla_aifs, "gefs": topla_gefs, "metar": topla_metar, "synop": topla_synop,
          "kayit": kayit_guncelle}
 
 

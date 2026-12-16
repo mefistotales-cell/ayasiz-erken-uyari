@@ -52,6 +52,11 @@ sapması önce düzeltilir. Topluluk verisi yoksa ya da 48 saatten eskiyse seviy
 - **Kaynak sağlığı** (`erken_uyari/saglik.py` → `dogrulama/saglik.json`, geçmiş `durum_gecmis.jsonl`): kaynak başına son
   başarılı çalışma, son hata, son 7 günün çalışma ve hata sayısı; zamanlanmış çalışma atlanırsa `gecikmis` görünür.
 
+- **MGM SYNOP istasyonları** (`config/synop.json`, `erken_uyari/synop.py` → `gozlem/synop_gece.json`): Mersin (17340),
+  Silifke (17330), Anamur (17320), Osmaniye (17355) ve İskenderun (17370) saatlik SYNOP raporları, WMO'nun herkese açık
+  dağıttığı GTS akışından OGIMET üzerinden okunur (mgm.gov.tr taranmaz). Yalnız türetilmiş gece en düşüğü saklanır, ham
+  rapor saklanmaz ve dağıtılmaz. Kimlik `SYN:<wmo>`; METAR'la aynı kalite denetiminden geçer, tahmin istasyonun kendi
+  konumunda toplanır. Üç saatlik raporlayanlar (Adana, Antakya vb.) METAR zaten kapsadığı için alınmadı.
 - **İstasyon kalite standardı** (`erken_uyari/kalite.py` → `dogrulama/istasyon_kalite.json`): METAR, TTB ve ileride
   eklenecek her istasyon aynı üç katmandan geçer. (1) Okuma: −20…+50 °C dışı, 90 dk içinde 6 °C'den büyük sıçrama ve
   6 okuma boyunca hiç değişmeyen (takılı) değer gece en düşüğüne girmez, kayıttan silinmez. (2) Gece: dört dilimin her

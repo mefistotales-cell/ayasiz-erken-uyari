@@ -71,3 +71,30 @@ def test_uzun_test_donemleri_ayirir_ve_yalniz_kullanilir_istasyonu_sayar():
     assert set(d) == {"eski", "yeni"} and d["yeni"]["yururlukte"] and not d["eski"]["yururlukte"]
     assert d["eski"]["don_le_0"]["n"] == 10 and d["eski"]["don_le_0"]["olay"] == 3 and d["eski"]["don_le_0"]["yakalanan"] == 3
     assert d["yeni"]["yeterlilik"]["karar_verilebilir"] is False and "2027-01" in d["yeni"]["aylar"]
+
+
+def test_synop_sicaklik_ve_ayikla():
+    from erken_uyari import synop
+    assert synop.sicaklik("AAXX 15181 17340 32970 72102 10125 20051 39998 333 20063=") == 12.5
+    assert synop.sicaklik("AAXX 16061 17355 32970 72102 11013 20051=") == -1.3
+    assert synop.sicaklik("AAXX 16061 17355 32970 71299 00105 10052 2////=") == 5.2
+    assert synop.sicaklik("AAXX 16061 17355 32970 72102 20051 39998=") is None
+    assert synop.sicaklik("AAXX 16061 17355 NIL=") is None
+    m = "17340,2026,12,15,18,00,AAXX 15181 17340 32970 72102 10125 20051=\n17999,2026,12,15,18,00,AAXX 15181 17999 32970 72102 10125=\n"
+    r = synop.ayikla(m, {"17340"})
+    assert r == [{"icaoId": "SYN:17340", "obsTime": 1797357600, "temp": 12.5}]
+
+
+def test_topla_synop_birikir(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    from erken_uyari import synop, toplayici
+    simdi = datetime(2026, 12, 16, 8, tzinfo=timezone.utc)
+    t0 = int(datetime(2026, 12, 15, 15, tzinfo=timezone.utc).timestamp())
+    raporlar = [{"icaoId": "SYN:17340", "obsTime": t0 + k * 3600, "temp": 8.0 - k * 0.3} for k in range(16)]
+    monkeypatch.setattr(synop, "getir", lambda w, s, saat=60: raporlar)
+    sonuc = toplayici.topla_synop(str(tmp_path), simdi, lambda *a: None)
+    assert sonuc["rapor"] == 16
+    import json
+    d = json.load(open(tmp_path / "gozlem" / "synop_gece.json"))
+    assert "SYN:17340" in d["istasyonlar"]
+    assert any(n["id"] == "SYN:17340" for n in toplayici.noktalar())

@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 from .ortak import yaz_json
 
 # Beklenen en uzun aralık (saat): günde iki çalışma (12 saat) + gecikme payı; TTB saatlik.
-ESIK_SAAT = {"met": 14, "ens": 14, "aifs": 14, "gefs": 14, "metar": 14, "lst": 14, "kayit": 14, "ttb": 3}
+ESIK_SAAT = {"met": 14, "ens": 14, "aifs": 14, "gefs": 14, "metar": 14, "synop": 14, "lst": 14, "kayit": 14, "ttb": 3}
 # Model koşusunun kendisi bu kadar eskiyse (başarılı çalışmaya rağmen yeni koşu gelmiyorsa) tazelik sorunu var.
 KOSU_ESIK_SAAT = {"ens": 30, "aifs": 30, "gefs": 24}
 GECMIS = "durum_gecmis.jsonl"
