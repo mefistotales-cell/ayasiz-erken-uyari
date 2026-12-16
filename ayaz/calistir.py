@@ -231,6 +231,20 @@ def mikroklima_ozet(yol=MIKROKLIMA):
             "istasyonlar": sorted(ist, key=lambda x: x["fark_c"])} if ist else None
 
 
+def bilgi_ozet(dizin):
+    """Ayaz'ın bilgi bankası (erken_uyari.bilgi): bulgular ve durumları; sayfada "Ayaz'ın öğrendikleri"."""
+    y = os.path.join(dizin, "dogrulama", "bilgi.json") if dizin else None
+    if not y or not os.path.exists(y):
+        return None
+    from erken_uyari import bilgi
+    with open(y, encoding="utf-8") as f:
+        d = json.load(f)
+    return {"guncellendi": d.get("guncellendi"), "sayilar": d.get("sayilar"), "gereken_gece": bilgi.EN_AZ_SINAMA,
+            "bulgular": [{"id": b["id"], "ifade": b["ifade"], "durum": b["durum"], "kesif_n": b["kesif"]["n"],
+                          "sinama_n": (b.get("sinama") or {}).get("n", 0), "sinama_etki_c": (b.get("sinama") or {}).get("etki_c")}
+                         for b in d.get("bulgular", [])]}
+
+
 def uyari_turleri(noktalar, esikler):
     """Her geceye üç ayrı uyarı yazar (g["turler"]); seviye ve tahmin sayıları değişmez.
     don: 0 °C altı, ayaz: 2 °C altı (açık-sakin işaretiyle), bitki: kaynaklı ürün eşiği ve süresi (config urun_esikleri)."""
@@ -316,6 +330,7 @@ def bulten(simdi=None, veri_dizini="cikti", topluluk_dizini=None):
         "mikroklima": mikroklima_ozet(),
         # Ayaz'ın kendi verisiyle bağımsız sınanıp doğrulanan, bu bültene uygulanan bilgiler (erken_uyari.bilgi)
         "dogrulanmis_bilgi": (tv or {}).get("kural") if tv and (tv.get("kural") or {}).get("bulgular") else None,
+        "bilgi_bankasi": bilgi_ozet(topluluk_dizini),
         "topluluk": ({"kosu": tv["kosu"], "gece": tsay, "kural": "0 °C altı olasılığı ≥ %30 yüksek; 2 °C altı olasılığı ≥ %30 orta"}
                      if tsay else None),
         "uyari_notu": UYARI_NOTU,

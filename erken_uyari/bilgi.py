@@ -52,6 +52,13 @@ def _durum(etki, d):
     return "aday", n, m, ga
 
 
+ADAY_AD = {"pencere_30": "son 30 gecenin farkıyla düzeltme", "soguk_ayri": "soğuk ve ılık geceleri ayrı düzeltme"}
+
+
+def _c(x):
+    return ("%.2f" % abs(x)).replace(".", ",")
+
+
 def kesifler(mikroklima_geriye, ogrenme_sonuc):
     """Keşif verisinden anlamlı bulgular (güven aralığı sıfırı dışlayanlar)."""
     b = []
@@ -61,14 +68,14 @@ def kesifler(mikroklima_geriye, ogrenme_sonuc):
         ga = t.get("ga95_c")
         if ga and (ga[0] > 0 or ga[1] < 0):
             b.append({"id": "istasyon_sapmasi:" + i, "tur": "istasyon_sapmasi", "istasyon": i, "kesim": son,
-                      "ifade": "%s (%s) gece en düşüğü ECMWF ENS ortancasından ortalama %+.2f °C farklı"
-                               % (v.get("ad", i), v.get("il", ""), t["ortalama_c"]),
+                      "ifade": "%s: gece en düşük sıcaklık, ECMWF modelinin tahmininden ortalama %s °C daha %s ölçülüyor."
+                               % (v.get("ad", i), _c(t["ortalama_c"]), "soğuk" if t["ortalama_c"] < 0 else "sıcak"),
                       "kesif": {"n": t["n"], "etki_c": t["ortalama_c"], "ga95": ga}})
     for a, v in (ogrenme_sonuc.get("adaylar") or {}).items():
         if v.get("soguk_karar") == "yararli_aday":
             b.append({"id": "duzeltme_adayi:" + a, "tur": "duzeltme_adayi", "aday": a, "kesim": ogrenme_sonuc.get("son_gece"),
-                      "ifade": "'%s' düzeltmesi soğuk gecelerde (ölçüm ≤ 2 °C) yayındaki kuraldan %.2f °C daha az hata yapıyor"
-                               % (a, -v["soguk_mevcuda_gore_fark_c"]),
+                      "ifade": "Yöntem: %s. Soğuk gecelerde (2 °C ve altı) şu anki yöntemden ortalama %s °C daha az yanılıyor."
+                               % (ADAY_AD.get(a, a), _c(v["soguk_mevcuda_gore_fark_c"])),
                       "kesif": {"n": v["soguk_geceler"]["n"], "etki_c": v["soguk_mevcuda_gore_fark_c"], "ga95": v["soguk_ga95"]}})
     return b
 
@@ -87,8 +94,11 @@ def sinama_verisi(bulgu, cift, hata, soguk):
 def guncelle(eski, yeni_kesifler, cift, simdi):
     hata, soguk = ogrenme.degerlendir(cift)
     bulgular = {b["id"]: b for b in (eski.get("bulgular") or [])}
-    for b in yeni_kesifler:  # yeni keşif eklenir; var olanın kesimi değişmez (sınama verisi sızmasın)
-        bulgular.setdefault(b["id"], dict(b, ilk_goruldu=simdi))
+    for b in yeni_kesifler:  # yeni keşif eklenir; var olanın kesimi ve keşif sayıları değişmez (sınama verisi sızmasın)
+        if b["id"] in bulgular:
+            bulgular[b["id"]]["ifade"] = b["ifade"]  # yalnız metin; kesim ve keşif sayıları korunur
+        else:
+            bulgular[b["id"]] = dict(b, ilk_goruldu=simdi)
     elenen = list(eski.get("elenen") or [])
     kalan = []
     for b in bulgular.values():
