@@ -56,7 +56,7 @@
   "don_olayi": 0,
   "ayaz_olayi": 0,
   "gereken_don_olayi": 30,
-  "bekleyen_gece": 5,
+  "bekleyen_gece": 6,
   "kural": "yalnız gece penceresinden önce alınmış ENS tahmini ile o gecenin ölçümü eşleşir"
  },
  "komsu_il": {
@@ -117,7 +117,7 @@
    "don_olayi": 0,
    "ayaz_olayi": 0,
    "gereken_don_olayi": 30,
-   "bekleyen_gece": 0,
+   "bekleyen_gece": 5,
    "kural": "yalnız gece penceresinden önce alınmış ENS tahmini ile o gecenin ölçümü eşleşir"
   },
   "istasyonlar": [
@@ -125,5 +125,5 @@
    "SYN:17248"
   ]
  },
- "guncellendi": "2026-12-16T15:48Z"
+ "guncellendi": "2026-12-16T21:52Z"
 }

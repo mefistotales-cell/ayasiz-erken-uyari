@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-16T15:48Z",
+ "guncellendi": "2026-12-16T21:52Z",
  "topluluk": {},
  "met": {},
  "yayin_kurali": {
@@ -42,20 +42,20 @@
    "LTAF",
    "LTAG",
    "LTDA",
-   "LTDB"
+   "LTDB",
+   "SYN:17320",
+   "SYN:17330",
+   "SYN:17340",
+   "SYN:17355",
+   "SYN:17370"
   ],
   "disarida": {
-   "SYN:17320": "yeni",
-   "SYN:17330": "yeni",
-   "SYN:17340": "yeni",
-   "SYN:17355": "yeni",
-   "SYN:17370": "yeni",
-   "TTB:00204B2B": "yeni",
-   "TTB:00204B79": "yeni",
-   "TTB:00204B86": "yeni",
-   "TTB:00204BA6": "yeni",
-   "TTB:00204D62": "yeni",
-   "TTB:00212B8D": "yeni"
+   "TTB:00204B2B": "C",
+   "TTB:00204B79": "C",
+   "TTB:00204B86": "C",
+   "TTB:00204BA6": "C",
+   "TTB:00204D62": "C",
+   "TTB:00212B8D": "C"
   },
   "komsu_il": [
    "SYN:17246",
@@ -76,5 +76,5 @@
   "aifs": "21:00, 03:00, 09:00 anlık değerler (sıcak yanlı)",
   "kural": "yalnız gece penceresi başlamadan alınmış tahmin (pencere_oncesi) ölçülür"
  },
- "dislanan_pencere_ici": 20
+ "dislanan_pencere_ici": 30
 }
