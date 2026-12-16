@@ -5,7 +5,7 @@
   "kaynak_turu": "olcum",
   "kullanim": "istasyonun ölçtüğü hava sıcaklığı, nem, yağış, rüzgâr, yaprak ıslaklığı, toprak nemi"
  },
- "guncelleme": "2026-12-16T17:21Z",
+ "guncelleme": "2026-12-16T17:34Z",
  "istasyonlar": {
   "00212B8D": {
    "ad": "Verimli İklim İstasyonu",
@@ -56,7 +56,15 @@
    "uzaklik_km": 7.5
   }
  },
- "geceler": {},
+ "geceler": {
+  "00204B2B": {
+   "2026-12-15": {
+    "en_dusuk_c": 8.68,
+    "saat": "09:00",
+    "gozlem": 15
+   }
+  }
+ },
  "son_olcum": {
   "00212B8D": {
    "id": "00212B8D",
@@ -67,7 +75,7 @@
    "zaman": "2026-12-16T20:00:01+03:00",
    "cihaz": "iMetos 3.3",
    "sicaklik_c": 11.2,
-   "saat_en_dusuk_c": 9.0,
+   "gun_en_dusuk_c": 9.0,
    "nem_yuzde": 58.5,
    "ruzgar_kmsa": 0.0,
    "yagis_1s_mm": 0.0,
@@ -87,7 +95,7 @@
    "zaman": "2026-12-16T19:00:01+03:00",
    "cihaz": "iMetos 3.3",
    "sicaklik_c": 10.7,
-   "saat_en_dusuk_c": 8.7,
+   "gun_en_dusuk_c": 8.7,
    "nem_yuzde": 79.8,
    "ruzgar_kmsa": 0.0,
    "yagis_1s_mm": 0.0,
@@ -127,7 +135,7 @@
    "zaman": "2026-12-16T20:00:01+03:00",
    "cihaz": "iMetos 3.3",
    "sicaklik_c": 12.2,
-   "saat_en_dusuk_c": 9.6,
+   "gun_en_dusuk_c": 9.6,
    "nem_yuzde": 46.9,
    "ruzgar_kmsa": 2.2,
    "yagis_1s_mm": 0.0,
@@ -147,7 +155,7 @@
    "zaman": "2026-12-16T20:00:16+03:00",
    "cihaz": "iMetos 3.3",
    "sicaklik_c": 11.0,
-   "saat_en_dusuk_c": 9.1,
+   "gun_en_dusuk_c": 9.1,
    "nem_yuzde": 76.8,
    "ruzgar_kmsa": 0.1,
    "yagis_1s_mm": 0.0,
@@ -167,7 +175,7 @@
    "zaman": "2026-12-16T20:00:09+03:00",
    "cihaz": "iMetos 3.3",
    "sicaklik_c": 12.0,
-   "saat_en_dusuk_c": 10.0,
+   "gun_en_dusuk_c": 10.0,
    "nem_yuzde": 46.3,
    "ruzgar_kmsa": 0.0,
    "yagis_1s_mm": 0.0,
@@ -186,10 +194,11 @@
    "kesintiler": [],
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-16T08:00:01+03:00",
-   "son_olcum_yas_dk": 22,
+   "seri_son_saat": null,
+   "son_olcum_yas_dk": 35,
    "son_24s_saat": 10,
    "son_24s_en_uzun_bosluk_saat": 2.0,
-   "kalite_isaretli_24s": 4,
+   "kalite_isaretli_24s": 0,
    "geceler": {
     "2026-12-15": {
      "okuma": 1,
@@ -206,17 +215,25 @@
    "son_olcum": "2026-12-16T19:00:01+03:00",
    "kesintiler": [],
    "kesinti_sayisi": 0,
-   "ilk_kayit": "2026-12-16T08:00:01+03:00",
-   "son_olcum_yas_dk": 82,
-   "son_24s_saat": 8,
-   "son_24s_en_uzun_bosluk_saat": 3.0,
-   "kalite_isaretli_24s": 4,
+   "ilk_kayit": "2026-12-15T20:00:00+03:00",
+   "seri_son_saat": "2026-12-16T19:00:00+03:00",
+   "son_olcum_yas_dk": 95,
+   "son_24s_saat": 23,
+   "son_24s_en_uzun_bosluk_saat": 1.6,
+   "kalite_isaretli_24s": 0,
    "geceler": {
     "2026-12-15": {
-     "okuma": 1,
-     "saat": 1,
+     "okuma": 15,
+     "saat": 14,
      "beklenen_saat": 16,
-     "dilim": 1,
+     "dilim": 4,
+     "sayilir": true
+    },
+    "2026-12-14": {
+     "okuma": 0,
+     "saat": 0,
+     "beklenen_saat": 16,
+     "dilim": 0,
      "sayilir": false
     }
    },
@@ -227,21 +244,34 @@
    "son_olcum": "2026-12-16T05:45:16+03:00",
    "kesintiler": [
     {
+     "baslangic": "2026-12-15T08:00:00+03:00",
+     "bitis": "2026-12-16T00:00:00+03:00",
+     "saat": 16.0
+    },
+    {
      "baslangic": "2026-12-16T05:45:16+03:00",
      "bitis": null,
-     "saat": 14.6
+     "saat": 14.8
     }
    ],
-   "kesinti_sayisi": 1,
-   "ilk_kayit": "2026-12-16T05:45:16+03:00",
-   "son_olcum_yas_dk": 877,
-   "son_24s_saat": 1,
-   "son_24s_en_uzun_bosluk_saat": 14.6,
+   "kesinti_sayisi": 2,
+   "ilk_kayit": "2026-12-15T06:00:00+03:00",
+   "seri_son_saat": "2026-12-16T05:00:00+03:00",
+   "son_olcum_yas_dk": 890,
+   "son_24s_saat": 6,
+   "son_24s_en_uzun_bosluk_saat": 14.8,
    "kalite_isaretli_24s": 0,
    "geceler": {
     "2026-12-15": {
-     "okuma": 1,
-     "saat": 1,
+     "okuma": 7,
+     "saat": 6,
+     "beklenen_saat": 16,
+     "dilim": 2,
+     "sayilir": false
+    },
+    "2026-12-14": {
+     "okuma": 3,
+     "saat": 3,
      "beklenen_saat": 16,
      "dilim": 1,
      "sayilir": false
@@ -255,10 +285,11 @@
    "kesintiler": [],
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-16T08:00:01+03:00",
-   "son_olcum_yas_dk": 22,
+   "seri_son_saat": null,
+   "son_olcum_yas_dk": 35,
    "son_24s_saat": 8,
    "son_24s_en_uzun_bosluk_saat": 3.0,
-   "kalite_isaretli_24s": 3,
+   "kalite_isaretli_24s": 0,
    "geceler": {
     "2026-12-15": {
      "okuma": 1,
@@ -276,10 +307,11 @@
    "kesintiler": [],
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-16T08:00:15+03:00",
-   "son_olcum_yas_dk": 22,
+   "seri_son_saat": null,
+   "son_olcum_yas_dk": 35,
    "son_24s_saat": 10,
    "son_24s_en_uzun_bosluk_saat": 3.0,
-   "kalite_isaretli_24s": 5,
+   "kalite_isaretli_24s": 0,
    "geceler": {
     "2026-12-15": {
      "okuma": 1,
@@ -297,10 +329,11 @@
    "kesintiler": [],
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-16T08:00:09+03:00",
-   "son_olcum_yas_dk": 22,
+   "seri_son_saat": null,
+   "son_olcum_yas_dk": 35,
    "son_24s_saat": 10,
    "son_24s_en_uzun_bosluk_saat": 3.0,
-   "kalite_isaretli_24s": 4,
+   "kalite_isaretli_24s": 0,
    "geceler": {
     "2026-12-15": {
      "okuma": 1,
@@ -355,5 +388,6 @@
    "teshis": "tamam"
   }
  },
+ "olcum_kaynagi": "anlık okumalar (genel sayfa) ve istasyon sayfasının saatlik serisindeki saatlik en düşükler; günün en düşüğü alanı (temp_min) kullanılmaz",
  "kalite_kurali": "aralik −20…50 °C, 90 dk'da 6 °C'den büyük sıçrama, 6 okuma takılı değer: gece en düşüğüne girmez"
 }
