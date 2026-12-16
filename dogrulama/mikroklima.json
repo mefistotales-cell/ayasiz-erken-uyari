@@ -1,0 +1,8 @@
+{
+ "aciklama": "fark_c = ölçülen gece en düşüğü − ECMWF ENS ortancası (negatif: istasyon modelden soğuk). Rapor amaçlıdır; tahmin sayılarını değiştirmez.",
+ "soguk_gece_kosulu": "ENS ortancası ≤ 4 °C",
+ "istasyonlar": {},
+ "cift_farki": {},
+ "guncellendi": "2026-12-16T10:33Z",
+ "geriye_donuk": "veri/dogrulama/mikroklima.json (main dalı; iki kış, havalimanları)"
+}

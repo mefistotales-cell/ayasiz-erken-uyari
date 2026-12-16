@@ -1,0 +1,121 @@
+{
+ "guncellendi": "2026-12-16T10:33Z",
+ "standart": {
+  "okuma": {
+   "aralik_c": [
+    -20.0,
+    50.0
+   ],
+   "sicrama": "90 dk içinde > 6.0 °C",
+   "takili": "6 okuma aynı"
+  },
+  "gece": "yerel 18:00 – ertesi 09:00; dört dilimin her birinde ölçüm, en az 12 okuma",
+  "sinif": {
+   "A": "son 7 gecede sayılır gece ≥ %85, son ölçüm ≤ 24 sa",
+   "B": "sayılır gece ≥ %55, son ölçüm ≤ 24 sa",
+   "C": "daha düşük oran ya da ölçüm gelmiyor (METAR: son tam gece 48 sa'ten eski)",
+   "yeni": "kayıt 3 geceden kısa"
+  },
+  "kullanilir": [
+   "A",
+   "B"
+  ],
+  "komsu_farki": "15 km içindeki ≥2 istasyonun ortancasından > 5 °C (yalnız işaret)",
+  "not": "Eşikler bu projenin seçimidir; yöntem sırası WMO gözlem kalite denetimi yaklaşımını izler."
+ },
+ "istasyonlar": {
+  "LTAG": {
+   "kaynak": "metar",
+   "sayilir_gece": 5,
+   "olasi_gece": 5,
+   "oran": 1.0,
+   "son_olcum_yas_saat": 4.6,
+   "sinif": "A"
+  },
+  "LTDB": {
+   "kaynak": "metar",
+   "sayilir_gece": 5,
+   "olasi_gece": 5,
+   "oran": 1.0,
+   "son_olcum_yas_saat": 4.6,
+   "sinif": "A"
+  },
+  "LTAF": {
+   "kaynak": "metar",
+   "sayilir_gece": 5,
+   "olasi_gece": 5,
+   "oran": 1.0,
+   "son_olcum_yas_saat": 4.6,
+   "sinif": "A"
+  },
+  "LTDA": {
+   "kaynak": "metar",
+   "sayilir_gece": 4,
+   "olasi_gece": 5,
+   "oran": 0.8,
+   "son_olcum_yas_saat": 4.6,
+   "sinif": "B"
+  },
+  "TTB:00212B8D": {
+   "kaynak": "ttb",
+   "ad": "Verimli İklim İstasyonu",
+   "sayilir_gece": 0,
+   "olasi_gece": 1,
+   "oran": 0.0,
+   "son_olcum_yas_saat": 3.5,
+   "kalite_isaretli_24s": 0,
+   "sinif": "yeni"
+  },
+  "TTB:00204B2B": {
+   "kaynak": "ttb",
+   "ad": "Ali Efendioğlu",
+   "sayilir_gece": 0,
+   "olasi_gece": 1,
+   "oran": 0.0,
+   "son_olcum_yas_saat": 3.5,
+   "kalite_isaretli_24s": 0,
+   "sinif": "yeni"
+  },
+  "TTB:00204B79": {
+   "kaynak": "ttb",
+   "ad": "Hacıbozan",
+   "sayilir_gece": 0,
+   "olasi_gece": 1,
+   "oran": 0.0,
+   "son_olcum_yas_saat": 7.8,
+   "kalite_isaretli_24s": 0,
+   "sinif": "yeni"
+  },
+  "TTB:00204B86": {
+   "kaynak": "ttb",
+   "ad": "Camilimanda",
+   "sayilir_gece": 0,
+   "olasi_gece": 1,
+   "oran": 0.0,
+   "son_olcum_yas_saat": 3.5,
+   "kalite_isaretli_24s": 0,
+   "sinif": "yeni"
+  },
+  "TTB:00204BA6": {
+   "kaynak": "ttb",
+   "ad": "Deliminnet",
+   "sayilir_gece": 0,
+   "olasi_gece": 1,
+   "oran": 0.0,
+   "son_olcum_yas_saat": 3.5,
+   "kalite_isaretli_24s": 0,
+   "sinif": "yeni"
+  },
+  "TTB:00204D62": {
+   "kaynak": "ttb",
+   "ad": "Özlüce",
+   "sayilir_gece": 0,
+   "olasi_gece": 1,
+   "oran": 0.0,
+   "son_olcum_yas_saat": 3.5,
+   "kalite_isaretli_24s": 0,
+   "sinif": "yeni"
+  }
+ },
+ "komsu_farki": []
+}

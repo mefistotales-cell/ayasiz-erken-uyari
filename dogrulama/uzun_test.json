@@ -1,0 +1,55 @@
+{
+ "aciklama": "Canlı (ileriye dönük) bağımsız test: kural ayar seçiminde kullanılmamış kışlarda sınanır. Karar için en az 30 don olayı gerekir; altında oranlar yalnız gösterge niteliğindedir.",
+ "kural_izi": "06e58db66cf6",
+ "beklenti": {
+  "kaynak": "veri/dogrulama/bagimsiz_test.json (yürürlükteki ayar, 2025-26 kışı)",
+  "oncu_gun": {
+   "0": {
+    "don_le_0": {
+     "kacirma_ga95": [
+      0.2,
+      0.53
+     ],
+     "yanlis_alarm_ga95": [
+      0.27,
+      0.59
+     ]
+    },
+    "ayaz_le_2": {
+     "kacirma_ga95": [
+      0.12,
+      0.3
+     ],
+     "yanlis_alarm_ga95": [
+      0.17,
+      0.36
+     ]
+    }
+   },
+   "2": {
+    "don_le_0": {
+     "kacirma_ga95": [
+      0.12,
+      0.42
+     ],
+     "yanlis_alarm_ga95": [
+      0.26,
+      0.57
+     ]
+    },
+    "ayaz_le_2": {
+     "kacirma_ga95": [
+      0.13,
+      0.32
+     ],
+     "yanlis_alarm_ga95": [
+      0.17,
+      0.36
+     ]
+    }
+   }
+  }
+ },
+ "donemler": {},
+ "guncellendi": "2026-12-16T10:33Z"
+}

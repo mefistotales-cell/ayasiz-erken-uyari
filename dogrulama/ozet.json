@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-16T07:09Z",
+ "guncellendi": "2026-12-16T10:33Z",
  "topluluk": {},
  "met": {},
  "yayin_kurali": {
@@ -36,6 +36,23 @@
    "yanlis_alarm_ga95": null,
    "bos_gece_alarm_orani": null
   }
+ },
+ "istasyon_kalitesi": {
+  "kullanilan": [
+   "LTAF",
+   "LTAG",
+   "LTDA",
+   "LTDB"
+  ],
+  "disarida": {
+   "TTB:00204B2B": "yeni",
+   "TTB:00204B79": "yeni",
+   "TTB:00204B86": "yeni",
+   "TTB:00204BA6": "yeni",
+   "TTB:00204D62": "yeni",
+   "TTB:00212B8D": "yeni"
+  },
+  "ayrinti": "dogrulama/istasyon_kalite.json"
  },
  "ortak_geceler": {
   "kaynaklar": [],
