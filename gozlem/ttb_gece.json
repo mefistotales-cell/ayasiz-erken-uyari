@@ -5,7 +5,7 @@
   "kaynak_turu": "olcum",
   "kullanim": "istasyonun ölçtüğü hava sıcaklığı, nem, yağış, rüzgâr, yaprak ıslaklığı, toprak nemi"
  },
- "guncelleme": "2026-12-16T15:13Z",
+ "guncelleme": "2026-12-16T15:47Z",
  "istasyonlar": {
   "00212B8D": {
    "ad": "Verimli İklim İstasyonu",
@@ -186,7 +186,7 @@
    "kesintiler": [],
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-16T08:00:01+03:00",
-   "son_olcum_yas_dk": 14,
+   "son_olcum_yas_dk": 47,
    "son_24s_saat": 8,
    "son_24s_en_uzun_bosluk_saat": 2.0,
    "kalite_isaretli_24s": 4,
@@ -207,7 +207,7 @@
    "kesintiler": [],
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-16T08:00:01+03:00",
-   "son_olcum_yas_dk": 14,
+   "son_olcum_yas_dk": 47,
    "son_24s_saat": 7,
    "son_24s_en_uzun_bosluk_saat": 3.0,
    "kalite_isaretli_24s": 4,
@@ -229,14 +229,14 @@
     {
      "baslangic": "2026-12-16T05:45:16+03:00",
      "bitis": null,
-     "saat": 12.5
+     "saat": 13.0
     }
    ],
    "kesinti_sayisi": 1,
    "ilk_kayit": "2026-12-16T05:45:16+03:00",
-   "son_olcum_yas_dk": 749,
+   "son_olcum_yas_dk": 782,
    "son_24s_saat": 1,
-   "son_24s_en_uzun_bosluk_saat": 12.5,
+   "son_24s_en_uzun_bosluk_saat": 13.0,
    "kalite_isaretli_24s": 0,
    "geceler": {
     "2026-12-15": {
@@ -255,7 +255,7 @@
    "kesintiler": [],
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-16T08:00:01+03:00",
-   "son_olcum_yas_dk": 14,
+   "son_olcum_yas_dk": 47,
    "son_24s_saat": 7,
    "son_24s_en_uzun_bosluk_saat": 3.0,
    "kalite_isaretli_24s": 3,
@@ -276,7 +276,7 @@
    "kesintiler": [],
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-16T08:00:15+03:00",
-   "son_olcum_yas_dk": 14,
+   "son_olcum_yas_dk": 47,
    "son_24s_saat": 8,
    "son_24s_en_uzun_bosluk_saat": 3.0,
    "kalite_isaretli_24s": 5,
@@ -297,7 +297,7 @@
    "kesintiler": [],
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-16T08:00:09+03:00",
-   "son_olcum_yas_dk": 14,
+   "son_olcum_yas_dk": 47,
    "son_24s_saat": 8,
    "son_24s_en_uzun_bosluk_saat": 3.0,
    "kalite_isaretli_24s": 4,
@@ -311,6 +311,48 @@
     }
    },
    "durum": "tamam"
+  }
+ },
+ "cihaz": {
+  "00212B8D": {
+   "son_veri": "2026-12-16T18:00:01+03:00",
+   "son_haberlesme": "2026-12-16T18:00:59+03:00",
+   "pil_mv": 6553,
+   "panel_mv": 0,
+   "teshis": "tamam"
+  },
+  "00204B2B": {
+   "son_veri": "2026-12-16T18:00:01+03:00",
+   "son_haberlesme": "2026-12-16T18:00:51+03:00",
+   "pil_mv": 6593,
+   "panel_mv": 0,
+   "teshis": "tamam"
+  },
+  "00204B79": {
+   "son_veri": "2026-12-16T05:45:16+03:00",
+   "son_haberlesme": "2026-12-16T05:52:46+03:00",
+   "teshis": "cihaz haberleşmiyor: enerji (pil, panel) ya da bağlantı kesintisi olası, yerinde bakım gerekir"
+  },
+  "00204B86": {
+   "son_veri": "2026-12-16T18:00:01+03:00",
+   "son_haberlesme": "2026-12-16T18:00:52+03:00",
+   "pil_mv": 6636,
+   "panel_mv": 0,
+   "teshis": "tamam"
+  },
+  "00204BA6": {
+   "son_veri": "2026-12-16T18:00:15+03:00",
+   "son_haberlesme": "2026-12-16T18:02:05+03:00",
+   "pil_mv": 6536,
+   "panel_mv": 0,
+   "teshis": "tamam"
+  },
+  "00204D62": {
+   "son_veri": "2026-12-16T18:00:09+03:00",
+   "son_haberlesme": "2026-12-16T18:02:37+03:00",
+   "pil_mv": 6496,
+   "panel_mv": 0,
+   "teshis": "tamam"
   }
  },
  "kalite_kurali": "aralik −20…50 °C, 90 dk'da 6 °C'den büyük sıçrama, 6 okuma takılı değer: gece en düşüğüne girmez"
