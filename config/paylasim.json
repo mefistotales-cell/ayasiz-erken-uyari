@@ -1,0 +1,22 @@
+{
+  "aciklama": "Programlar arası işlenmiş bilgi paylaşımı. Her program kendi dalında ilerler, birbirinin koduna yazmaz; yalnız işlenmiş çıktısını kendi veri dalına `paylasim.json` sözleşmesiyle koyar. Okuyan taraf önce bu dosyaya bakar: dosya listede mi, şema sürümü beklenen mi, ne kadar eski, içerik özeti (sha256) tutuyor mu. Ham veri paylaşılmaz.",
+  "surum": 1,
+  "uretilen": [
+    {"yol": "durum.json", "tur": "durum", "sema": 1, "aciklama": "Son toplama çalışması, kaynak başına sonuç"},
+    {"yol": "dogrulama/saglik.json", "tur": "durum", "sema": 1, "aciklama": "Kaynak başına son başarılı çalışma, gecikme"},
+    {"yol": "dogrulama/ozet.json", "tur": "dogrulama", "sema": 1, "aciklama": "Tahmin-gerçekleşme ölçütleri"},
+    {"yol": "dogrulama/istasyon_kalite.json", "tur": "olcum", "sema": 1, "aciklama": "İstasyon sınıfları (A/B/C/yeni)"},
+    {"yol": "dogrulama/mikroklima.json", "tur": "dogrulama", "sema": 1, "aciklama": "İstasyon-model yerel farkları"},
+    {"yol": "dogrulama/uzun_test.json", "tur": "dogrulama", "sema": 1, "aciklama": "Kurala göre dönemli uzun test"},
+    {"yol": "gozlem/metar_gece.json", "tur": "olcum", "sema": 1, "aciklama": "METAR gece en düşükleri (türetilmiş)"},
+    {"yol": "gozlem/synop_gece.json", "tur": "olcum", "sema": 1, "aciklama": "MGM SYNOP gece en düşükleri (türetilmiş; ham rapor yok)"},
+    {"yol": "gozlem/ttb_gece.json", "tur": "olcum", "sema": 1, "aciklama": "TTB istasyonları gece en düşükleri"},
+    {"yol": "uydu/lst_gece.jsonl", "tur": "uydu", "sema": 1, "aciklama": "Uydu yüzey sıcaklığı gece değerleri"}
+  ],
+  "kaynaklar": {
+    "ayaz": {"depo": "mefistotales-cell/ayasiz-erken-uyari", "dal": "veri", "etkin": true, "en_fazla_yas_saat": 30},
+    "site": {"depo": "mefistotales-cell/tarimdapusula-brecete", "dal": "main", "manifest": "yayin/site/paylasim.json", "etkin": true, "en_fazla_yas_saat": 48},
+    "agroengine": {"depo": "mefistotales-cell/AgroEngine-Continuous-Intelligence", "etkin": false,
+                   "not": "AgroEngine henüz paylasim.json yayımlamıyor. 24 saatlik stres testi bitip kullanıcı onay verince, ayrı dal ve ayrı PR ile eklenecek; o zamana kadar AgroEngine'e hiçbir şey yazılmaz."}
+  }
+}

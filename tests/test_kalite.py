@@ -98,3 +98,28 @@ def test_topla_synop_birikir(tmp_path, monkeypatch):
     d = json.load(open(tmp_path / "gozlem" / "synop_gece.json"))
     assert "SYN:17340" in d["istasyonlar"]
     assert any(n["id"] == "SYN:17340" for n in toplayici.noktalar())
+
+
+def test_paylasim_manifest_ve_cek(tmp_path):
+    import json
+    from datetime import datetime, timedelta, timezone
+    from erken_uyari import paylasim
+    t = datetime(2026, 12, 16, 12, tzinfo=timezone.utc)
+    (tmp_path / "gozlem").mkdir()
+    (tmp_path / "gozlem" / "synop_gece.json").write_text('{"istasyonlar": {}}')
+    m = paylasim.manifest_yaz(str(tmp_path), t)
+    assert [d["yol"] for d in m["dosyalar"]] == ["gozlem/synop_gece.json"]
+    # içerik aynıysa degisti korunur, uretim ilerler
+    m2 = paylasim.manifest_yaz(str(tmp_path), t + timedelta(hours=2))
+    assert m2["dosyalar"][0]["degisti"] == m["dosyalar"][0]["degisti"] and m2["uretim"] != m["uretim"]
+    assert paylasim.denetle(str(tmp_path), 30, t + timedelta(hours=3))["durum"] == "tamam"
+    assert paylasim.denetle(str(tmp_path), 30, t + timedelta(hours=40))["dosyalar"]["gozlem/synop_gece.json"] == "eski"
+    (tmp_path / "gozlem" / "synop_gece.json").write_text('{"istasyonlar": {"x": 1}}')
+    assert paylasim.denetle(str(tmp_path), 30, t + timedelta(hours=3))["dosyalar"]["gozlem/synop_gece.json"] == "bozuk"
+
+    dosyalar = {"paylasim.json": json.dumps(m2).encode(), "gozlem/synop_gece.json": b'{"istasyonlar": {}}'}
+    getir = lambda url: dosyalar[url.split("/veri/")[1]]
+    s = paylasim.cek("ayaz", "gozlem/synop_gece.json", simdi=t + timedelta(hours=3), getir=getir)
+    assert s["durum"] == "tamam" and s["veri"] == {"istasyonlar": {}}
+    assert paylasim.cek("ayaz", "gozlem/synop_gece.json", sema=2, simdi=t, getir=getir)["durum"] == "sema_farkli"
+    assert paylasim.cek("agroengine", "x.json")["durum"] == "yok"

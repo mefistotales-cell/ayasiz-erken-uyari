@@ -45,12 +45,18 @@ jobs:
       - name: İşle ve gönder
         if: always()
         run: |
-          cd .veri
-          git add gozlem/ttb.jsonl gozlem/ttb_gece.json gozlem/ttb_durum.jsonl
-          if git diff --cached --quiet; then echo "Değişiklik yok."; exit 0; fi
-          git commit -q -m "TTB istasyonları $(TZ=Europe/Istanbul date '+%F %H:%M') (otomatik)"
+          python3 -E -s -B -m erken_uyari.paylasim --yaz .veri
+          git -C .veri add gozlem/ttb.jsonl gozlem/ttb_gece.json gozlem/ttb_durum.jsonl paylasim.json
+          if git -C .veri diff --cached --quiet; then echo "Değişiklik yok."; exit 0; fi
+          git -C .veri commit -q -m "TTB istasyonları $(TZ=Europe/Istanbul date '+%F %H:%M') (otomatik)"
           for i in 1 2 3; do
-            git push -q origin HEAD:veri && exit 0
-            git pull -q --rebase origin veri; sleep $((i * 10))
+            git -C .veri push -q origin HEAD:veri && exit 0
+            # Öteki iş araya girdiyse: onun verisini al, paylasim.json'u birleşik hâle göre yeniden yaz
+            git -C .veri fetch -q origin veri
+            git -C .veri rebase -q -X theirs origin/veri || { git -C .veri rebase --abort; exit 1; }
+            python3 -E -s -B -m erken_uyari.paylasim --yaz .veri
+            git -C .veri add paylasim.json
+            git -C .veri commit -q --amend --no-edit
+            sleep $((i * 10))
           done
           exit 1

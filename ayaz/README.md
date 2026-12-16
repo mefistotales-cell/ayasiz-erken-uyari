@@ -52,6 +52,13 @@ sapması önce düzeltilir. Topluluk verisi yoksa ya da 48 saatten eskiyse seviy
 - **Kaynak sağlığı** (`erken_uyari/saglik.py` → `dogrulama/saglik.json`, geçmiş `durum_gecmis.jsonl`): kaynak başına son
   başarılı çalışma, son hata, son 7 günün çalışma ve hata sayısı; zamanlanmış çalışma atlanırsa `gecikmis` görünür.
 
+- **Programlar arası paylaşım** (`config/paylasim.json`, `erken_uyari/paylasim.py`): Ayaz, site ve ileride AgroEngine
+  ayrı depo ve dallarda ilerler, birleşmez, birbirinin koduna yazmaz. Her üretici işlenmiş çıktısının yanına
+  `paylasim.json` koyar (Ayaz: `veri` dalının kökü; site: `yayin/site/paylasim.json`): üretim anı, dosya başına şema
+  sürümü, tür, son değişim, sha256. Ayaz gerektiğinde başka programdan tek dosya çeker:
+  `python3 -m erken_uyari.paylasim --cek site --dosya yayin/site/haber/hal.json`. Sonuç `tamam`, `eski` (veri döner,
+  karar okuyanın), `sema_farkli`, `bozuk` ya da `yok` olur; tahmin rakamını kendiliğinden değiştirmez. AgroEngine
+  kaynağı kapalıdır: stres testi bitip kullanıcı onay verince ayrı dal ve PR ile açılır.
 - **MGM SYNOP istasyonları** (`config/synop.json`, `erken_uyari/synop.py` → `gozlem/synop_gece.json`): Mersin (17340),
   Silifke (17330), Anamur (17320), Osmaniye (17355) ve İskenderun (17370) saatlik SYNOP raporları, WMO'nun herkese açık
   dağıttığı GTS akışından OGIMET üzerinden okunur (mgm.gov.tr taranmaz). Yalnız türetilmiş gece en düşüğü saklanır, ham
