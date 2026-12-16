@@ -5,7 +5,7 @@
   "kaynak_turu": "olcum",
   "kullanim": "istasyonun ölçtüğü hava sıcaklığı, nem, yağış, rüzgâr, yaprak ıslaklığı, toprak nemi"
  },
- "guncelleme": "2026-12-16T16:22Z",
+ "guncelleme": "2026-12-16T16:52Z",
  "istasyonlar": {
   "00212B8D": {
    "ad": "Verimli İklim İstasyonu",
@@ -186,7 +186,7 @@
    "kesintiler": [],
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-16T08:00:01+03:00",
-   "son_olcum_yas_dk": 22,
+   "son_olcum_yas_dk": 52,
    "son_24s_saat": 9,
    "son_24s_en_uzun_bosluk_saat": 2.0,
    "kalite_isaretli_24s": 4,
@@ -207,7 +207,7 @@
    "kesintiler": [],
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-16T08:00:01+03:00",
-   "son_olcum_yas_dk": 82,
+   "son_olcum_yas_dk": 112,
    "son_24s_saat": 7,
    "son_24s_en_uzun_bosluk_saat": 3.0,
    "kalite_isaretli_24s": 4,
@@ -229,14 +229,14 @@
     {
      "baslangic": "2026-12-16T05:45:16+03:00",
      "bitis": null,
-     "saat": 13.6
+     "saat": 14.1
     }
    ],
    "kesinti_sayisi": 1,
    "ilk_kayit": "2026-12-16T05:45:16+03:00",
-   "son_olcum_yas_dk": 817,
+   "son_olcum_yas_dk": 847,
    "son_24s_saat": 1,
-   "son_24s_en_uzun_bosluk_saat": 13.6,
+   "son_24s_en_uzun_bosluk_saat": 14.1,
    "kalite_isaretli_24s": 0,
    "geceler": {
     "2026-12-15": {
@@ -255,7 +255,7 @@
    "kesintiler": [],
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-16T08:00:01+03:00",
-   "son_olcum_yas_dk": 82,
+   "son_olcum_yas_dk": 112,
    "son_24s_saat": 7,
    "son_24s_en_uzun_bosluk_saat": 3.0,
    "kalite_isaretli_24s": 3,
@@ -276,7 +276,7 @@
    "kesintiler": [],
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-16T08:00:15+03:00",
-   "son_olcum_yas_dk": 22,
+   "son_olcum_yas_dk": 52,
    "son_24s_saat": 9,
    "son_24s_en_uzun_bosluk_saat": 3.0,
    "kalite_isaretli_24s": 5,
@@ -297,7 +297,7 @@
    "kesintiler": [],
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-16T08:00:09+03:00",
-   "son_olcum_yas_dk": 22,
+   "son_olcum_yas_dk": 52,
    "son_24s_saat": 9,
    "son_24s_en_uzun_bosluk_saat": 3.0,
    "kalite_isaretli_24s": 4,
