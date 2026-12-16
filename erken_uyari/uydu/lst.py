@@ -115,7 +115,7 @@ def cikar_viirs(yol, konumlar, gunluk=None):
         def oku(ad):
             d = alan[ad]
             ham = d[()].astype("float64")
-            bos = d.attrs.get("_FillValue")
+            bos = next((v for k, v in d.attrs.items() if k.lower() == "_fillvalue"), None)
             olc = float(np.ravel(d.attrs.get("scale_factor", [1.0]))[0])
             kay = float(np.ravel(d.attrs.get("add_offset", [0.0]))[0])
             gecersiz = np.zeros(ham.shape, bool) if bos is None else (ham == float(np.ravel(bos)[0]))
