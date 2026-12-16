@@ -51,5 +51,13 @@
   }
  },
  "donemler": {},
- "guncellendi": "2026-12-16T11:57Z"
+ "ilerleme": {
+  "sinanan_gece": 0,
+  "don_olayi": 0,
+  "ayaz_olayi": 0,
+  "gereken_don_olayi": 30,
+  "bekleyen_gece": 5,
+  "kural": "yalnız gece penceresinden önce alınmış ENS tahmini ile o gecenin ölçümü eşleşir"
+ },
+ "guncellendi": "2026-12-16T14:31Z"
 }

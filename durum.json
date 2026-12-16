@@ -1,5 +1,5 @@
 {
- "calisma": "2026-12-16T11:57Z",
+ "calisma": "2026-12-16T14:31Z",
  "kaynaklar": {
   "met": {
    "durum": "tamam",
@@ -38,13 +38,13 @@
   },
   "lst": {
    "durum": "tamam",
-   "sure_sn": 0,
+   "sure_sn": 55,
    "yeni_kayit": 0
   },
   "kayit": {
    "durum": "tamam",
    "sure_sn": 0,
-   "kayit": 623,
+   "kayit": 683,
    "eslesen": {
     "met": 0
    }
@@ -52,7 +52,8 @@
   "bulten": {
    "durum": "tamam",
    "sure_sn": 0,
-   "yeni": false
+   "yeni": true,
+   "satir": 175
   }
  }
 }
