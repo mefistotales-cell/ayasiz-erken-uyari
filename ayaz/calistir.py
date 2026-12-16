@@ -134,11 +134,33 @@ def yerel_olcum(noktalar, topluluk_dizini, simdi):
         gece = max(geceler) if geceler else None
         n.setdefault("olcum", []).append({
             "kaynak_turu": "olcum", "istasyon": ist["ad"], "uzaklik_km": ist["uzaklik_km"], "rakim_m": ist.get("rakim_m"),
+            "son_zaman": son["zaman"], "olcum_geliyor": yas <= 3,
             "son": ({k: son.get(k) for k in ("zaman", "sicaklik_c", "nem_yuzde", "ruzgar_kmsa", "yagis_bugun_mm",
                                             "yaprak_islakligi_dk", "toprak_kpa")} if yas <= 3 else None),
             "son_gece": dict(geceler[gece], gece=gece) if gece else None})
         sayi += 1
     return sayi
+
+
+def istasyon_durumu(topluluk_dizini, simdi):
+    """Tarsus TB istasyonlarının her biri için son ölçüm zamanı, yaşı ve süreklilik (bültende ayrı liste).
+    Veri gozlem/ttb_gece.json'daki "sureklilik" bölümünden gelir; istasyon kesintisi burada görünür, gizlenmez."""
+    if not topluluk_dizini:
+        return None
+    yol = os.path.join(topluluk_dizini, "gozlem", "ttb_gece.json")
+    if not os.path.exists(yol):
+        return None
+    with open(yol, encoding="utf-8") as f:
+        d = json.load(f)
+    liste = []
+    for iid, s in sorted((d.get("sureklilik") or {}).items(), key=lambda x: x[1].get("ad") or x[0]):
+        yas = (simdi - datetime.fromisoformat(s["son_olcum"])).total_seconds() / 3600
+        k = [x for x in s.get("kesintiler", []) if x.get("bitis") is None]
+        liste.append({"id": iid, "ad": s.get("ad"), "son_olcum": s["son_olcum"], "yas_saat": round(yas, 1),
+                      "durum": "tamam" if yas <= 3 else "ölçüm gelmiyor",
+                      "son_24s_saat": s.get("son_24s_saat"), "en_uzun_bosluk_saat": s.get("son_24s_en_uzun_bosluk_saat"),
+                      "kesinti_sayisi": s.get("kesinti_sayisi", 0), "suren_kesinti_baslangic": k[0]["baslangic"] if k else None})
+    return {"kaynak": TTB_KAYNAK["url"], "guncelleme": d.get("guncelleme"), "istasyonlar": liste}
 
 
 def kuraklik_bolgeleri(noktalar):
@@ -331,6 +353,7 @@ def bulten(simdi=None, veri_dizini="cikti", topluluk_dizini=None):
         # Ayaz'ın kendi verisiyle bağımsız sınanıp doğrulanan, bu bültene uygulanan bilgiler (erken_uyari.bilgi)
         "dogrulanmis_bilgi": (tv or {}).get("kural") if tv and (tv.get("kural") or {}).get("bulgular") else None,
         "bilgi_bankasi": bilgi_ozet(topluluk_dizini),
+        "istasyon_durumu": istasyon_durumu(topluluk_dizini, simdi),
         "topluluk": ({"kosu": tv["kosu"], "gece": tsay, "kural": "0 °C altı olasılığı ≥ %30 yüksek; 2 °C altı olasılığı ≥ %30 orta"}
                      if tsay else None),
         "uyari_notu": UYARI_NOTU,

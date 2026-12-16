@@ -101,4 +101,10 @@ def hesapla(kayitlar, kullan, izi=None, bek=None):
                     if don["olay"] >= 10 else []}
     return {"aciklama": "Canlı (ileriye dönük) bağımsız test: kural ayar seçiminde kullanılmamış kışlarda sınanır. "
                         "Karar için en az %d don olayı gerekir; altında oranlar yalnız gösterge niteliğindedir." % EN_AZ_OLAY,
-            "kural_izi": izi, "beklenti": bek, "donemler": cikti}
+            "kural_izi": izi, "beklenti": bek, "donemler": cikti,
+            # Süreç görünür olsun: dönem yokken de kaç gece sınandığı ve 30 don olayına ne kadar kaldığı yazılır.
+            "ilerleme": {"sinanan_gece": len(secili), "don_olayi": sum(1 for k in secili.values() if k["olcum_c"] <= 0.0),
+                         "ayaz_olayi": sum(1 for k in secili.values() if k["olcum_c"] <= 2.0), "gereken_don_olayi": EN_AZ_OLAY,
+                         "bekleyen_gece": len({k["gece"] for k in kayitlar if k.get("kaynak") == "ens" and k.get("pencere_oncesi")
+                                               and k.get("olcum_c") is None and k["istasyon"] in kullan}),
+                         "kural": "yalnız gece penceresinden önce alınmış ENS tahmini ile o gecenin ölçümü eşleşir"}}

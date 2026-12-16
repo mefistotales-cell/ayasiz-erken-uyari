@@ -134,6 +134,9 @@ def gece_enkucukleri(yol, pencere):
     return gozlem.gece_enkucukleri(raporlar, pencere, EN_AZ_GOZLEM)
 
 
+KESINTI_SAAT = 3  # bu kadar saatten uzun ölçümsüz aralık kesinti sayılır (durum "ölçüm gelmiyor" eşiğiyle aynı)
+
+
 def sureklilik(yol, pencere, simdi, gece_sayisi=7):
     """İstasyon başına ölçüm devamlılığı: son ölçümün yaşı, son 24 saatte kaç ayrı saatten ölçüm geldiği, en uzun boşluk
     ve son gecelerde pencere kapsaması (16 saatlik pencerede kaç saat, dört dilimin kaçı, gece sayılır mı)."""
@@ -145,7 +148,7 @@ def sureklilik(yol, pencere, simdi, gece_sayisi=7):
         gun24 = [r for r in liste if r["_z"] >= simdi - timedelta(hours=24)]
         saatler24 = {r["_z"].astimezone(timezone.utc).replace(minute=0, second=0, microsecond=0) for r in gun24}
         bosluk = 0.0
-        onceki = simdi - timedelta(hours=24)
+        onceki = max(simdi - timedelta(hours=24), liste[0]["_z"])  # kayıt başlamadan önceki süre boşluk sayılmaz
         for r in gun24 + [{"_z": simdi}]:
             bosluk = max(bosluk, (r["_z"] - onceki).total_seconds() / 3600)
             onceki = r["_z"]
@@ -162,12 +165,20 @@ def sureklilik(yol, pencere, simdi, gece_sayisi=7):
             geceler[g.isoformat()] = {"okuma": len(ic), "saat": len({r["_z"].replace(minute=0, second=0) for r in ic}),
                                       "beklenen_saat": int((bit - bas).total_seconds() // 3600) + 1,
                                       "dilim": len(dilim), "sayilir": len(ic) >= EN_AZ_GOZLEM and len(dilim) == 4}
-        sonuc[iid] = {"ad": son.get("ad"), "son_olcum": son["zaman"],
+        # Kesinti: iki ölçüm arasında (ya da son ölçümden bu yana) KESINTI_SAAT'ten uzun boşluk. Kayıt başından beri.
+        kesinti = []
+        for a, b in zip(liste, liste[1:] + [None]):
+            bit = b["_z"] if b else simdi
+            saat = (bit - a["_z"]).total_seconds() / 3600
+            if saat > KESINTI_SAAT:
+                kesinti.append({"baslangic": a["zaman"], "bitis": b["zaman"] if b else None, "saat": round(saat, 1)})
+        sonuc[iid] = {"ad": son.get("ad"), "son_olcum": son["zaman"], "kesintiler": kesinti[-10:],
+                      "kesinti_sayisi": len(kesinti), "ilk_kayit": liste[0]["zaman"],
                       "son_olcum_yas_dk": round((simdi - son["_z"]).total_seconds() / 60),
                       "son_24s_saat": len(saatler24), "son_24s_en_uzun_bosluk_saat": round(bosluk, 1),
                       "kalite_isaretli_24s": sum(1 for r in gun24 if r["_kalite"]),
                       "geceler": geceler,
-                      "durum": "tamam" if (simdi - son["_z"]).total_seconds() <= 3 * 3600 else "ölçüm gelmiyor"}
+                      "durum": "tamam" if (simdi - son["_z"]).total_seconds() <= KESINTI_SAAT * 3600 else "ölçüm gelmiyor"}
     return sonuc
 
 

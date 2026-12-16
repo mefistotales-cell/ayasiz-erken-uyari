@@ -8,7 +8,7 @@ import json
 import sys
 from datetime import datetime
 
-from .calistir import TTB_KAYNAK, yerel_olcum
+from .calistir import TTB_KAYNAK, istasyon_durumu, yerel_olcum
 from .ortak import TR, yaz_json
 
 
@@ -19,6 +19,7 @@ def guncelle(b, topluluk_dizini, simdi=None):
         n.pop("olcum", None)
     sayi = yerel_olcum(noktalar, topluluk_dizini, simdi)
     b["kaynaklar"] = [k for k in b.get("kaynaklar", []) if k.get("url") != TTB_KAYNAK["url"]] + ([TTB_KAYNAK] if sayi else [])
+    b["istasyon_durumu"] = istasyon_durumu(topluluk_dizini, simdi)
     b["olcum_guncelleme"] = simdi.isoformat(timespec="minutes")
     return sayi
 
