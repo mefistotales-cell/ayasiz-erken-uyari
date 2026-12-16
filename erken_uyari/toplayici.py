@@ -156,7 +156,16 @@ def kayit_guncelle(cikti, simdi, gunluk):
     yol_g = os.path.join(cikti, "gozlem", "metar_gece.json")
     if os.path.exists(yol_g):
         gozlemler = json.load(open(yol_g, encoding="utf-8"))["istasyonlar"]
-    istasyonlar = {s["icao"] for s in ayar("metar.json")["istasyonlar"]}
+    # (kayıt adı, tahmin anahtarı): METAR istasyonları kendi adıyla; Tarsus TB istasyonları en yakın bülten noktasının
+    # tahminiyle (5 km içindekiler), kayıtta "TTB:<kimlik>" adıyla.
+    eslesme = [(s["icao"], s["icao"]) for s in ayar("metar.json")["istasyonlar"]]
+    yol_t = os.path.join(cikti, "gozlem", "ttb_gece.json")
+    if os.path.exists(yol_t):
+        t = json.load(open(yol_t, encoding="utf-8"))
+        for iid, ist in t.get("istasyonlar", {}).items():
+            if ist.get("uzaklik_km", 99) <= 5.0:
+                eslesme.append(("TTB:" + iid, ist["en_yakin_nokta"]))
+                gozlemler["TTB:" + iid] = t.get("geceler", {}).get(iid, {})
     kayitlar = {}
     yol_k = _yolla(cikti, "dogrulama", "kayit.jsonl")
     if os.path.exists(yol_k):
@@ -169,9 +178,9 @@ def kayit_guncelle(cikti, simdi, gunluk):
             d = json.load(open(os.path.join(tahmin_kok, gun, ad), encoding="utf-8"))
             kaynak = ad.rsplit("-", 1)[1][:-5]  # 2124-met.json -> met, 12Z-gefs.json -> gefs
             kosu = d.get("kosu") or d.get("alindi")
-            for icao in istasyonlar:
-                for gece, v in (d["noktalar"].get(icao) or {}).items() if kaynak != "met" else \
-                        ((x["gece"], x) for x in d["noktalar"].get(icao) or []):
+            for icao, tkey in eslesme:
+                for gece, v in (d["noktalar"].get(tkey) or {}).items() if kaynak != "met" else \
+                        ((x["gece"], x) for x in d["noktalar"].get(tkey) or []):
                     anahtar = (icao, gece, kaynak, kosu)
                     k = kayitlar.get(anahtar) or {"istasyon": icao, "gece": gece, "kaynak": kaynak, "kosu": kosu}
                     if kaynak != "met":

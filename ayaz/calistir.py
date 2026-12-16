@@ -106,6 +106,41 @@ def yerel_baglam(noktalar):
         n["yerel_baglam"] = b
 
 
+TTB_KAYNAK = {"ad": "Tarsus Ticaret Borsası akıllı tarım istasyonları (iMetos 3.3)",
+              "url": "https://www.tarsustb.org.tr/akilli_tarim.php", "lisans": "kaynak gösterilerek",
+              "kullanim": "Tarsus'taki 6 istasyonun ölçtüğü sıcaklık, nem, yağış ve rüzgâr; tahmini doğrulamak için gece en düşüğü"}
+OLCUM_UZAKLIK_KM = 5.0  # istasyon bu mesafeden yakın noktaya "yakındaki ölçüm" olarak bağlanır
+
+
+def yerel_olcum(noktalar, topluluk_dizini, simdi):
+    """Tarsus TB istasyonlarının son ölçümünü ve son gece en düşüğünü en yakın noktaya ekler (kaynak_turu: olcum).
+    Tahmin sayılarını değiştirmez; yan yana gösterilir."""
+    if not topluluk_dizini:
+        return 0
+    yol = os.path.join(topluluk_dizini, "gozlem", "ttb_gece.json")
+    if not os.path.exists(yol):
+        return 0
+    with open(yol, encoding="utf-8") as f:
+        d = json.load(f)
+    nokta = {n["id"]: n for n in noktalar}
+    sayi = 0
+    for iid, ist in d.get("istasyonlar", {}).items():
+        n = nokta.get(ist.get("en_yakin_nokta"))
+        son = d.get("son_olcum", {}).get(iid)
+        if not n or not son or ist.get("uzaklik_km", 99) > OLCUM_UZAKLIK_KM:
+            continue
+        yas = (simdi - datetime.fromisoformat(son["zaman"])).total_seconds() / 3600
+        geceler = d.get("geceler", {}).get(iid, {})
+        gece = max(geceler) if geceler else None
+        n.setdefault("olcum", []).append({
+            "kaynak_turu": "olcum", "istasyon": ist["ad"], "uzaklik_km": ist["uzaklik_km"], "rakim_m": ist.get("rakim_m"),
+            "son": ({k: son.get(k) for k in ("zaman", "sicaklik_c", "nem_yuzde", "ruzgar_kmsa", "yagis_bugun_mm",
+                                            "yaprak_islakligi_dk", "toprak_kpa")} if yas <= 3 else None),
+            "son_gece": dict(geceler[gece], gece=gece) if gece else None})
+        sayi += 1
+    return sayi
+
+
 def kuraklik_bolgeleri(noktalar):
     """Kuraklık bölgesi = NASA POWER hücresi (~50 km). Köy ve ilçeler kendi kuraklık değerini almaz, hücreye bağlanır."""
     gruplar = {}
@@ -193,6 +228,11 @@ def bulten(simdi=None, veri_dizini="cikti", topluluk_dizini=None):
     kaynaklar = KAYNAKLAR + ([ENS_KAYNAK, METAR_KAYNAK] if tsay else [])
     bolgeler = kuraklik_bolgeleri(noktalar)
     yerel_baglam(noktalar)
+    try:
+        if yerel_olcum(noktalar, topluluk_dizini, simdi):
+            kaynaklar.append(TTB_KAYNAK)
+    except Exception as e:
+        hatalar.append({"nokta": "*", "modul": "ttb", "hata": f"{type(e).__name__}: {e}"[:300]})
     iller = []
     for il in dict.fromkeys(n["il"] for n in noktalar):
         ilnokta = [n for n in noktalar if n["il"] == il]
