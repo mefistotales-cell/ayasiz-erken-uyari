@@ -53,3 +53,21 @@ def test_mikroklima_fark_ve_cift():
     assert s["istasyonlar"]["A"]["soguk_geceler"]["ortalama_c"] == -1.0
     assert s["istasyonlar"]["B"]["tum_geceler"]["n"] == 12 and s["cift_farki"]["A−B"]["ortalama_c"] == -1.5
     assert mikroklima.hesapla(k, kullan={"A"})["cift_farki"] == {}
+
+
+def test_uzun_test_donemleri_ayirir_ve_yalniz_kullanilir_istasyonu_sayar():
+    from erken_uyari import uzun_test
+    k = []
+    for g in range(1, 21):
+        gece = f"2027-01-{g:02d}"
+        soguk = g % 3 == 0
+        uyeler = [-2.0] * 50 if soguk else [6.0] * 50
+        k.append({"istasyon": "LTAF", "gece": gece, "kaynak": "ens", "kosu": gece + "T00Z", "uyeler": uyeler, "oncu_gun": 0,
+                  "olcum_c": -1.0 if soguk else 5.0, "pencere_oncesi": True, "kural_izi": "eski" if g <= 10 else "yeni"})
+        k.append({"istasyon": "TTB:X", "gece": gece, "kaynak": "ens", "kosu": gece + "T00Z", "uyeler": uyeler, "oncu_gun": 0,
+                  "olcum_c": 9.0, "pencere_oncesi": True, "kural_izi": "yeni"})
+    s = uzun_test.hesapla(k, {"LTAF"}, izi="yeni", bek={})
+    d = s["donemler"]
+    assert set(d) == {"eski", "yeni"} and d["yeni"]["yururlukte"] and not d["eski"]["yururlukte"]
+    assert d["eski"]["don_le_0"]["n"] == 10 and d["eski"]["don_le_0"]["olay"] == 3 and d["eski"]["don_le_0"]["yakalanan"] == 3
+    assert d["yeni"]["yeterlilik"]["karar_verilebilir"] is False and "2027-01" in d["yeni"]["aylar"]

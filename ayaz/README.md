@@ -69,3 +69,9 @@ sapması önce düzeltilir. Topluluk verisi yoksa ya da 48 saatten eskiyse seviy
   ürün eşiğiyle (`ayaz/config/esikler.json urun_esikleri`): narenciye meyvesi −2,2 °C (28 °F) altında ≥ 4 saat
   (UF/IFAS EDIS CH182). Süre MET Norway saatlik tahmininden, yalnız saatlik adımlı gecelerde; seviye ve tahmin sayıları
   değişmez.
+- **Uzun süreli bağımsız test** (`erken_uyari/uzun_test.py` → `dogrulama/uzun_test.json`): yayımlanan kuralın canlı,
+  ileriye dönük sınavı. Ayarlar 2024-25 ve 2025-26'da seçildi; canlı geceler bu seçimde hiç kullanılmadı. Her kayıt ilk
+  yazıldığı andaki kuralın parmak izini (`kural_izi`, config/kalibrasyon.json'un SHA-256'sı) taşır; kural değişirse yeni
+  dönem başlar, sonuçlar karışmaz. Dönem başına toplam, ay ay ve öncü süreye göre olay tablosu (%95 Wilson aralığı),
+  geriye dönük bağımsız testteki beklenti aralığıyla karşılaştırma (`beklentiden_sapma`) ve karar yeterliliği (en az
+  30 don olayı). Yalnız A/B sınıfı istasyonlar ve gece penceresinden önce alınmış tahminler sayılır.

@@ -180,6 +180,8 @@ def kayit_guncelle(cikti, simdi, gunluk):
     # İstasyon kalite standardı (erken_uyari.kalite): ölçütlere yalnız A/B sınıfı istasyonların ölçümü girer.
     # Kayıttaki olcum_c değişmez; sınıf her çalışmada yeniden hesaplanır (istasyon düzelirse kendiliğinden girer).
     siniflar = istasyon_kalitesi(cikti, simdi, gozlemler, t if os.path.exists(yol_t) else None)
+    from . import uzun_test
+    izi = uzun_test.kural_izi()  # kayıt ilk yazıldığında yürürlükteki kural; sonradan değişmez
     tahmin_kok = os.path.join(cikti, "tahmin")
     for gun in sorted(os.listdir(tahmin_kok)) if os.path.isdir(tahmin_kok) else []:
         for ad in sorted(os.listdir(os.path.join(tahmin_kok, gun))):
@@ -190,7 +192,7 @@ def kayit_guncelle(cikti, simdi, gunluk):
                 for gece, v in (d["noktalar"].get(tkey) or {}).items() if kaynak != "met" else \
                         ((x["gece"], x) for x in d["noktalar"].get(tkey) or []):
                     anahtar = (icao, gece, kaynak, kosu)
-                    k = kayitlar.get(anahtar) or {"istasyon": icao, "gece": gece, "kaynak": kaynak, "kosu": kosu}
+                    k = kayitlar.get(anahtar) or {"istasyon": icao, "gece": gece, "kaynak": kaynak, "kosu": kosu, "kural_izi": izi}
                     if kaynak != "met":
                         k.update({"uyeler": v["uyeler"], "p50_c": v["p50_c"], "olasilik_yuzde": v["olasilik_yuzde"]})
                     else:
@@ -248,6 +250,9 @@ def kayit_guncelle(cikti, simdi, gunluk):
         mikroklima.hesapla([k for k in gecerli if k["kaynak"] == "ens"], bilgi),
         guncellendi=simdi.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
         geriye_donuk="veri/dogrulama/mikroklima.json (main dalı; iki kış, havalimanları)"))
+    yaz_json(_yolla(cikti, "dogrulama", "uzun_test.json"), dict(
+        uzun_test.hesapla(list(kayitlar.values()), kullan, izi),
+        guncellendi=simdi.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")))
     eslesen = {ad: len(v) for ad, v in topluluk.items()}
     eslesen["met"] = len(met_k)
     gunluk("kayit: %d kayıt, ölçümle eşleşen: %s" % (len(kayitlar), eslesen))
