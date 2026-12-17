@@ -28,3 +28,21 @@ def test_eslesme_yokken_rakam_yazilmaz():
         "METAR": {"istasyon": 0, "son_7_gece_olcum": 0}, "SYNOP": {"istasyon": 0, "son_7_gece_olcum": 0},
         "TTB": {"istasyon": 0, "son_7_gece_olcum": 0, "istasyonlar": {}}}, "kalite": {"kullanilan": []},
         "dogruluk": d, "canli_test": None, "ogrenme": None})
+
+
+def test_ttb_sayilan_gece_sureklilikten_okunur(tmp_path):
+    # Gerçek ttb_gece.json yapısı: üst düzey `geceler` yalnız gece en düşüklerini tutar (sayilir yok);
+    # `sayilir` yalnız `sureklilik.<id>.geceler` içindedir.
+    import json
+    from datetime import datetime, timezone
+    (tmp_path / "gozlem").mkdir()
+    t = {"istasyonlar": {"A": {"ad": "a"}, "B": {"ad": "b"}},
+         "geceler": {"A": {"2026-12-15": {"en_dusuk_c": 1.0, "saat": "05:00", "gozlem": 30},
+                           "2026-12-16": {"en_dusuk_c": 2.0, "saat": "06:00", "gozlem": 29}}},
+         "sureklilik": {"A": {"ad": "a", "geceler": {"2026-12-01": {"sayilir": True},   # 7 günden eski
+                                                     "2026-12-15": {"sayilir": True},
+                                                     "2026-12-16": {"sayilir": True}}},
+                        "B": {"ad": "b", "geceler": {"2026-12-16": {"sayilir": False}}}}}
+    (tmp_path / "gozlem" / "ttb_gece.json").write_text(json.dumps(t), encoding="utf-8")
+    o = rapor.olcum_ozeti(str(tmp_path), datetime(2026, 12, 17, 10, 15, tzinfo=timezone.utc))
+    assert o["TTB"]["istasyon"] == 2 and o["TTB"]["son_7_gece_olcum"] == 2
