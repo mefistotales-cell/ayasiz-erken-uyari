@@ -34,3 +34,4 @@
 {"calisma": "2026-12-17T02:51Z", "kaynaklar": {"ttb": {"durum": "tamam", "gece": 2, "istasyon": 6, "olcum_gelmeyen": [], "sayfada_olcumlu": 6, "seri": {"hata": [], "okunan": [], "yeni_saat": 0}, "sure_sn": 3, "yeni_kayit": 1}}}
 {"calisma": "2026-12-17T03:21Z", "kaynaklar": {"ttb": {"durum": "tamam", "gece": 4, "istasyon": 6, "olcum_gelmeyen": [], "sayfada_olcumlu": 6, "seri": {"hata": [], "okunan": [], "yeni_saat": 0}, "sure_sn": 2, "yeni_kayit": 3}}}
 {"calisma": "2026-12-17T03:51Z", "kaynaklar": {"ttb": {"durum": "tamam", "gece": 4, "istasyon": 6, "olcum_gelmeyen": [], "sayfada_olcumlu": 6, "seri": {"hata": [], "okunan": [], "yeni_saat": 0}, "sure_sn": 3, "yeni_kayit": 1}}}
+{"calisma": "2026-12-17T04:22Z", "kaynaklar": {"ttb": {"durum": "tamam", "gece": 7, "istasyon": 6, "olcum_gelmeyen": [], "sayfada_olcumlu": 6, "seri": {"hata": [], "okunan": ["00204B2B", "00212B8D"], "yeni_saat": 8}, "sure_sn": 6, "yeni_kayit": 6}}}
