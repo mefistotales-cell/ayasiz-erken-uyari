@@ -68,8 +68,9 @@ def olcum_ozeti(cikti, simdi):
                       "en_yeni_gece": son}
     t = _oku(cikti, "gozlem/ttb_gece.json") or {}
     sur = t.get("sureklilik") or {}
+    # `sayilir` yalnız sureklilik.<id>.geceler içinde; üst düzey `geceler` yalnız gece en düşüklerini tutar.
     sonuc["TTB"] = {"istasyon": len(t.get("istasyonlar") or {}),
-                    "son_7_gece_olcum": sum(1 for v in (t.get("geceler") or {}).values() for g, x in v.items()
+                    "son_7_gece_olcum": sum(1 for s in sur.values() for g, x in (s.get("geceler") or {}).items()
                                             if g >= sinir and x.get("sayilir")),
                     "istasyonlar": {i: {"ad": s.get("ad"), "son_olcum": s.get("son_olcum"),
                                         "veri_yasi_saat": round(s.get("son_olcum_yas_dk", 0) / 60, 1),
