@@ -56,13 +56,13 @@
    "son_gece": "2026-12-16",
    "yururlukte": true,
    "don_le_0": {
-    "n": 6,
+    "n": 4,
     "olay": 0,
     "uyari": 0,
     "yakalanan": 0,
     "kacan": 0,
     "yanlis_alarm": 0,
-    "dogru_sessiz": 6,
+    "dogru_sessiz": 4,
     "yakalama_orani": null,
     "yakalama_ga95": null,
     "kacirma_orani": null,
@@ -72,13 +72,13 @@
     "bos_gece_alarm_orani": 0.0
    },
    "ayaz_le_2": {
-    "n": 6,
+    "n": 4,
     "olay": 0,
     "uyari": 1,
     "yakalanan": 0,
     "kacan": 0,
     "yanlis_alarm": 1,
-    "dogru_sessiz": 5,
+    "dogru_sessiz": 3,
     "yakalama_orani": null,
     "yakalama_ga95": null,
     "kacirma_orani": null,
@@ -88,18 +88,18 @@
      0.21,
      1.0
     ],
-    "bos_gece_alarm_orani": 0.17
+    "bos_gece_alarm_orani": 0.25
    },
    "oncu_gun": {
     "0": {
      "don_le_0": {
-      "n": 6,
+      "n": 4,
       "olay": 0,
       "uyari": 0,
       "yakalanan": 0,
       "kacan": 0,
       "yanlis_alarm": 0,
-      "dogru_sessiz": 6,
+      "dogru_sessiz": 4,
       "yakalama_orani": null,
       "yakalama_ga95": null,
       "kacirma_orani": null,
@@ -109,13 +109,13 @@
       "bos_gece_alarm_orani": 0.0
      },
      "ayaz_le_2": {
-      "n": 6,
+      "n": 4,
       "olay": 0,
       "uyari": 1,
       "yakalanan": 0,
       "kacan": 0,
       "yanlis_alarm": 1,
-      "dogru_sessiz": 5,
+      "dogru_sessiz": 3,
       "yakalama_orani": null,
       "yakalama_ga95": null,
       "kacirma_orani": null,
@@ -125,20 +125,20 @@
        0.21,
        1.0
       ],
-      "bos_gece_alarm_orani": 0.17
+      "bos_gece_alarm_orani": 0.25
      }
     }
    },
    "aylar": {
     "2026-12": {
      "don_le_0": {
-      "n": 6,
+      "n": 4,
       "olay": 0,
       "uyari": 0,
       "yakalanan": 0,
       "kacan": 0,
       "yanlis_alarm": 0,
-      "dogru_sessiz": 6,
+      "dogru_sessiz": 4,
       "yakalama_orani": null,
       "yakalama_ga95": null,
       "kacirma_orani": null,
@@ -148,13 +148,13 @@
       "bos_gece_alarm_orani": 0.0
      },
      "ayaz_le_2": {
-      "n": 6,
+      "n": 4,
       "olay": 0,
       "uyari": 1,
       "yakalanan": 0,
       "kacan": 0,
       "yanlis_alarm": 1,
-      "dogru_sessiz": 5,
+      "dogru_sessiz": 3,
       "yakalama_orani": null,
       "yakalama_ga95": null,
       "kacirma_orani": null,
@@ -164,7 +164,7 @@
        0.21,
        1.0
       ],
-      "bos_gece_alarm_orani": 0.17
+      "bos_gece_alarm_orani": 0.25
      }
     }
    },
@@ -177,11 +177,11 @@
   }
  },
  "ilerleme": {
-  "sinanan_gece": 6,
+  "sinanan_gece": 4,
   "don_olayi": 0,
   "ayaz_olayi": 0,
   "gereken_don_olayi": 30,
-  "bekleyen_gece": 5,
+  "bekleyen_gece": 6,
   "kural": "yalnız gece penceresinden önce alınmış ENS tahmini ile o gecenin ölçümü eşleşir"
  },
  "komsu_il": {
@@ -242,7 +242,7 @@
    "don_olayi": 0,
    "ayaz_olayi": 0,
    "gereken_don_olayi": 30,
-   "bekleyen_gece": 5,
+   "bekleyen_gece": 6,
    "kural": "yalnız gece penceresinden önce alınmış ENS tahmini ile o gecenin ölçümü eşleşir"
   },
   "istasyonlar": [
@@ -250,5 +250,5 @@
    "SYN:17248"
   ]
  },
- "guncellendi": "2026-12-17T10:53Z"
+ "guncellendi": "2026-12-17T21:52Z"
 }

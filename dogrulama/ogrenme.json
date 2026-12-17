@@ -1,16 +1,16 @@
 {
  "yontem": "ileriye dönük gölge değerlendirme; aday ancak bilgi bankasında bağımsız veriyle doğrulanınca uygulanır",
  "uygulanan": "mevcut",
- "cift_sayisi": 969,
+ "cift_sayisi": 967,
  "ilk_gece": "2024-12-01",
  "son_gece": "2026-12-16",
- "canli_cift": 6,
+ "canli_cift": 4,
  "adaylar": {
   "yok": {
    "tum": {
-    "n": 969,
-    "ort_mutlak_hata_c": 1.525,
-    "sapma_c": 0.412
+    "n": 967,
+    "ort_mutlak_hata_c": 1.524,
+    "sapma_c": 0.408
    },
    "soguk_geceler": {
     "n": 165,
@@ -19,7 +19,7 @@
    },
    "mevcuda_gore_fark_c": 0.131,
    "ga95": [
-    0.067,
+    0.068,
     0.194
    ],
    "karar": "kotu",
@@ -32,9 +32,9 @@
   },
   "mevcut": {
    "tum": {
-    "n": 969,
-    "ort_mutlak_hata_c": 1.395,
-    "sapma_c": -0.031
+    "n": 967,
+    "ort_mutlak_hata_c": 1.393,
+    "sapma_c": -0.036
    },
    "soguk_geceler": {
     "n": 165,
@@ -44,9 +44,9 @@
   },
   "pencere_30": {
    "tum": {
-    "n": 969,
-    "ort_mutlak_hata_c": 1.387,
-    "sapma_c": -0.069
+    "n": 967,
+    "ort_mutlak_hata_c": 1.385,
+    "sapma_c": -0.073
    },
    "soguk_geceler": {
     "n": 165,
@@ -68,9 +68,9 @@
   },
   "soguk_ayri": {
    "tum": {
-    "n": 969,
-    "ort_mutlak_hata_c": 1.387,
-    "sapma_c": -0.154
+    "n": 967,
+    "ort_mutlak_hata_c": 1.385,
+    "sapma_c": -0.159
    },
    "soguk_geceler": {
     "n": 165,
@@ -93,40 +93,40 @@
  },
  "kaynak_oncu": {
   "aifs/0": {
-   "n": 6,
-   "ort_mutlak_hata_c": 2.813,
-   "sapma_c": 2.813
+   "n": 4,
+   "ort_mutlak_hata_c": 1.875,
+   "sapma_c": 1.875
   },
   "aifs/1": {
-   "n": 6,
-   "ort_mutlak_hata_c": 2.73,
-   "sapma_c": 2.73
+   "n": 4,
+   "ort_mutlak_hata_c": 1.7,
+   "sapma_c": 1.7
   },
   "ens/0": {
-   "n": 6,
-   "ort_mutlak_hata_c": 1.905,
-   "sapma_c": -0.195
+   "n": 4,
+   "ort_mutlak_hata_c": 1.712,
+   "sapma_c": -1.438
   },
   "ens/1": {
-   "n": 6,
-   "ort_mutlak_hata_c": 1.955,
-   "sapma_c": -0.395
+   "n": 4,
+   "ort_mutlak_hata_c": 1.85,
+   "sapma_c": -1.675
   },
   "gefs/0": {
-   "n": 17,
-   "ort_mutlak_hata_c": 2.015,
-   "sapma_c": -1.126
+   "n": 13,
+   "ort_mutlak_hata_c": 2.138,
+   "sapma_c": -1.969
   },
   "gefs/1": {
-   "n": 6,
-   "ort_mutlak_hata_c": 1.447,
-   "sapma_c": 0.08
+   "n": 4,
+   "ort_mutlak_hata_c": 1.25,
+   "sapma_c": -0.8
   },
   "met/0": {
-   "n": 90,
-   "ort_mutlak_hata_c": 2.132,
-   "sapma_c": -0.683
+   "n": 70,
+   "ort_mutlak_hata_c": 1.933,
+   "sapma_c": -1.687
   }
  },
- "hesaplandi": "2026-12-17T10:53Z"
+ "hesaplandi": "2026-12-17T21:52Z"
 }
