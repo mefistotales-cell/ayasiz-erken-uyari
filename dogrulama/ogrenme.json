@@ -1,26 +1,26 @@
 {
  "yontem": "ileriye dönük gölge değerlendirme; aday ancak bilgi bankasında bağımsız veriyle doğrulanınca uygulanır",
  "uygulanan": "mevcut",
- "cift_sayisi": 963,
+ "cift_sayisi": 969,
  "ilk_gece": "2024-12-01",
- "son_gece": "2026-03-31",
- "canli_cift": 0,
+ "son_gece": "2026-12-16",
+ "canli_cift": 6,
  "adaylar": {
   "yok": {
    "tum": {
-    "n": 963,
-    "ort_mutlak_hata_c": 1.523,
-    "sapma_c": 0.416
+    "n": 969,
+    "ort_mutlak_hata_c": 1.525,
+    "sapma_c": 0.412
    },
    "soguk_geceler": {
     "n": 165,
     "ort_mutlak_hata_c": 2.389,
     "sapma_c": 2.145
    },
-   "mevcuda_gore_fark_c": 0.129,
+   "mevcuda_gore_fark_c": 0.131,
    "ga95": [
-    0.066,
-    0.192
+    0.067,
+    0.194
    ],
    "karar": "kotu",
    "soguk_mevcuda_gore_fark_c": 0.444,
@@ -32,9 +32,9 @@
   },
   "mevcut": {
    "tum": {
-    "n": 963,
-    "ort_mutlak_hata_c": 1.394,
-    "sapma_c": -0.034
+    "n": 969,
+    "ort_mutlak_hata_c": 1.395,
+    "sapma_c": -0.031
    },
    "soguk_geceler": {
     "n": 165,
@@ -44,8 +44,8 @@
   },
   "pencere_30": {
    "tum": {
-    "n": 963,
-    "ort_mutlak_hata_c": 1.385,
+    "n": 969,
+    "ort_mutlak_hata_c": 1.387,
     "sapma_c": -0.069
    },
    "soguk_geceler": {
@@ -53,10 +53,10 @@
     "ort_mutlak_hata_c": 1.766,
     "sapma_c": 1.199
    },
-   "mevcuda_gore_fark_c": -0.009,
+   "mevcuda_gore_fark_c": -0.008,
    "ga95": [
-    -0.041,
-    0.024
+    -0.04,
+    0.025
    ],
    "karar": "fark_yok",
    "soguk_mevcuda_gore_fark_c": -0.179,
@@ -68,19 +68,19 @@
   },
   "soguk_ayri": {
    "tum": {
-    "n": 963,
-    "ort_mutlak_hata_c": 1.384,
-    "sapma_c": -0.155
+    "n": 969,
+    "ort_mutlak_hata_c": 1.387,
+    "sapma_c": -0.154
    },
    "soguk_geceler": {
     "n": 165,
     "ort_mutlak_hata_c": 1.723,
     "sapma_c": 0.989
    },
-   "mevcuda_gore_fark_c": -0.009,
+   "mevcuda_gore_fark_c": -0.008,
    "ga95": [
-    -0.05,
-    0.032
+    -0.049,
+    0.033
    ],
    "karar": "fark_yok",
    "soguk_mevcuda_gore_fark_c": -0.222,
@@ -91,6 +91,42 @@
    "soguk_karar": "yararli_aday"
   }
  },
- "kaynak_oncu": {},
- "hesaplandi": "2026-12-16T21:52Z"
+ "kaynak_oncu": {
+  "aifs/0": {
+   "n": 6,
+   "ort_mutlak_hata_c": 2.813,
+   "sapma_c": 2.813
+  },
+  "aifs/1": {
+   "n": 6,
+   "ort_mutlak_hata_c": 2.73,
+   "sapma_c": 2.73
+  },
+  "ens/0": {
+   "n": 6,
+   "ort_mutlak_hata_c": 1.905,
+   "sapma_c": -0.195
+  },
+  "ens/1": {
+   "n": 6,
+   "ort_mutlak_hata_c": 1.955,
+   "sapma_c": -0.395
+  },
+  "gefs/0": {
+   "n": 17,
+   "ort_mutlak_hata_c": 2.015,
+   "sapma_c": -1.126
+  },
+  "gefs/1": {
+   "n": 6,
+   "ort_mutlak_hata_c": 1.447,
+   "sapma_c": 0.08
+  },
+  "met/0": {
+   "n": 90,
+   "ort_mutlak_hata_c": 2.132,
+   "sapma_c": -0.683
+  }
+ },
+ "hesaplandi": "2026-12-17T09:52Z"
 }

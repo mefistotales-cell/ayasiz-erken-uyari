@@ -1,8 +1,78 @@
 {
  "aciklama": "fark_c = ölçülen gece en düşüğü − ECMWF ENS ortancası (negatif: istasyon modelden soğuk). Rapor amaçlıdır; tahmin sayılarını değiştirmez.",
  "soguk_gece_kosulu": "ENS ortancası ≤ 4 °C",
- "istasyonlar": {},
+ "istasyonlar": {
+  "LTAF": {
+   "ad": "Adana Havalimanı",
+   "il": "Adana",
+   "tum_geceler": {
+    "n": 1,
+    "ortalama_c": -0.55
+   },
+   "soguk_geceler": {
+    "n": 0
+   }
+  },
+  "LTAG": {
+   "ad": "İncirlik",
+   "il": "Adana",
+   "tum_geceler": {
+    "n": 1,
+    "ortalama_c": 2.2
+   },
+   "soguk_geceler": {
+    "n": 0
+   }
+  },
+  "LTDA": {
+   "ad": "Hatay Havalimanı",
+   "il": "Hatay",
+   "tum_geceler": {
+    "n": 1,
+    "ortalama_c": 3.5
+   },
+   "soguk_geceler": {
+    "n": 1,
+    "ortalama_c": 3.5
+   }
+  },
+  "LTDB": {
+   "ad": "Çukurova Havalimanı (Tarsus)",
+   "il": "Mersin",
+   "tum_geceler": {
+    "n": 1,
+    "ortalama_c": 0.6
+   },
+   "soguk_geceler": {
+    "n": 0
+   }
+  },
+  "TTB:00204B2B": {
+   "ad": "Ali Efendioğlu",
+   "il": "Mersin",
+   "ilce": "Tarsus",
+   "tum_geceler": {
+    "n": 1,
+    "ortalama_c": -2.52
+   },
+   "soguk_geceler": {
+    "n": 0
+   }
+  },
+  "TTB:00204B86": {
+   "ad": "Camilimanda",
+   "il": "Mersin",
+   "ilce": "Tarsus",
+   "tum_geceler": {
+    "n": 1,
+    "ortalama_c": -2.06
+   },
+   "soguk_geceler": {
+    "n": 0
+   }
+  }
+ },
  "cift_farki": {},
- "guncellendi": "2026-12-16T21:52Z",
+ "guncellendi": "2026-12-17T09:52Z",
  "geriye_donuk": "veri/dogrulama/mikroklima.json (main dalı; iki kış, havalimanları)"
 }
