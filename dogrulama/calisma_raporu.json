@@ -1,75 +1,75 @@
 {
- "uretildi": "2026-12-18T09:24Z",
+ "uretildi": "2026-12-18T09:53Z",
  "kaynak_sagligi": {
   "aifs": {
    "durum": "tamam",
    "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 14
+   "calisma_7g": 15
   },
   "bulten": {
    "durum": "tamam",
    "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 11
+   "calisma_7g": 12
   },
   "ens": {
    "durum": "tamam",
    "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 14
+   "calisma_7g": 15
   },
   "gefs": {
    "durum": "tamam",
    "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 14
+   "calisma_7g": 15
   },
   "kayit": {
    "durum": "tamam",
    "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 14
+   "calisma_7g": 15
   },
   "lst": {
    "durum": "tamam",
    "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 14
+   "calisma_7g": 15
   },
   "met": {
    "durum": "tamam",
    "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 14
+   "calisma_7g": 15
   },
   "metar": {
    "durum": "tamam",
    "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 14
+   "calisma_7g": 15
   },
   "synop": {
    "durum": "tamam",
    "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 12
+   "calisma_7g": 13
   },
   "ttb": {
    "durum": "tamam",
    "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 95
+   "calisma_7g": 96
   }
  },
  "hata_toplam_7g": 0,
@@ -91,7 +91,7 @@
     "00204B2B": {
      "ad": "Ali Efendioğlu",
      "son_olcum": "2026-12-18T12:00:01+03:00",
-     "veri_yasi_saat": 0.4,
+     "veri_yasi_saat": 0.9,
      "son_24s_saat": 24,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
@@ -99,7 +99,7 @@
     "00204B79": {
      "ad": "Hacıbozan",
      "son_olcum": "2026-12-18T08:45:15+03:00",
-     "veri_yasi_saat": 3.6,
+     "veri_yasi_saat": 4.1,
      "son_24s_saat": 9,
      "kesinti_sayisi": 4,
      "teshis": "cihaz haberleşmiyor: enerji (pil, panel) ya da bağlantı kesintisi olası, yerinde bakım gerekir"
@@ -107,7 +107,7 @@
     "00204B86": {
      "ad": "Camilimanda",
      "son_olcum": "2026-12-18T12:00:01+03:00",
-     "veri_yasi_saat": 0.4,
+     "veri_yasi_saat": 0.9,
      "son_24s_saat": 23,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
@@ -115,7 +115,7 @@
     "00204BA6": {
      "ad": "Deliminnet",
      "son_olcum": "2026-12-18T12:00:16+03:00",
-     "veri_yasi_saat": 0.4,
+     "veri_yasi_saat": 0.9,
      "son_24s_saat": 24,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
@@ -123,7 +123,7 @@
     "00204D62": {
      "ad": "Özlüce",
      "son_olcum": "2026-12-18T12:00:08+03:00",
-     "veri_yasi_saat": 0.4,
+     "veri_yasi_saat": 0.9,
      "son_24s_saat": 24,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
@@ -131,7 +131,7 @@
     "00212B8D": {
      "ad": "Verimli İklim İstasyonu",
      "son_olcum": "2026-12-18T12:00:01+03:00",
-     "veri_yasi_saat": 0.4,
+     "veri_yasi_saat": 0.9,
      "son_24s_saat": 23,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
@@ -165,7 +165,7 @@
   ]
  },
  "kayit": {
-  "toplam": 2241,
+  "toplam": 2311,
   "olcumlu": 568,
   "pencere_oncesi_olcumlu": 421
  },
