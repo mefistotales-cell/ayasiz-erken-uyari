@@ -1,138 +1,138 @@
 {
- "uretildi": "2026-12-17T21:56Z",
+ "uretildi": "2026-12-18T09:24Z",
  "kaynak_sagligi": {
   "aifs": {
    "durum": "tamam",
-   "veri_yasi_saat": 0.1,
+   "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 13
+   "calisma_7g": 14
   },
   "bulten": {
    "durum": "tamam",
-   "veri_yasi_saat": 0.1,
-   "son_hata": null,
-   "hata_7g": 0,
-   "calisma_7g": 10
-  },
-  "ens": {
-   "durum": "tamam",
-   "veri_yasi_saat": 0.1,
-   "son_hata": null,
-   "hata_7g": 0,
-   "calisma_7g": 13
-  },
-  "gefs": {
-   "durum": "tamam",
-   "veri_yasi_saat": 0.1,
-   "son_hata": null,
-   "hata_7g": 0,
-   "calisma_7g": 13
-  },
-  "kayit": {
-   "durum": "tamam",
-   "veri_yasi_saat": 0.1,
-   "son_hata": null,
-   "hata_7g": 0,
-   "calisma_7g": 13
-  },
-  "lst": {
-   "durum": "tamam",
-   "veri_yasi_saat": 0.1,
-   "son_hata": null,
-   "hata_7g": 0,
-   "calisma_7g": 13
-  },
-  "met": {
-   "durum": "tamam",
-   "veri_yasi_saat": 0.1,
-   "son_hata": null,
-   "hata_7g": 0,
-   "calisma_7g": 13
-  },
-  "metar": {
-   "durum": "tamam",
-   "veri_yasi_saat": 0.1,
-   "son_hata": null,
-   "hata_7g": 0,
-   "calisma_7g": 13
-  },
-  "synop": {
-   "durum": "tamam",
-   "veri_yasi_saat": 0.1,
+   "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
    "calisma_7g": 11
   },
-  "ttb": {
+  "ens": {
    "durum": "tamam",
-   "veri_yasi_saat": 0.1,
+   "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 72
+   "calisma_7g": 14
+  },
+  "gefs": {
+   "durum": "tamam",
+   "veri_yasi_saat": 0.0,
+   "son_hata": null,
+   "hata_7g": 0,
+   "calisma_7g": 14
+  },
+  "kayit": {
+   "durum": "tamam",
+   "veri_yasi_saat": 0.0,
+   "son_hata": null,
+   "hata_7g": 0,
+   "calisma_7g": 14
+  },
+  "lst": {
+   "durum": "tamam",
+   "veri_yasi_saat": 0.0,
+   "son_hata": null,
+   "hata_7g": 0,
+   "calisma_7g": 14
+  },
+  "met": {
+   "durum": "tamam",
+   "veri_yasi_saat": 0.0,
+   "son_hata": null,
+   "hata_7g": 0,
+   "calisma_7g": 14
+  },
+  "metar": {
+   "durum": "tamam",
+   "veri_yasi_saat": 0.0,
+   "son_hata": null,
+   "hata_7g": 0,
+   "calisma_7g": 14
+  },
+  "synop": {
+   "durum": "tamam",
+   "veri_yasi_saat": 0.0,
+   "son_hata": null,
+   "hata_7g": 0,
+   "calisma_7g": 12
+  },
+  "ttb": {
+   "durum": "tamam",
+   "veri_yasi_saat": 0.0,
+   "son_hata": null,
+   "hata_7g": 0,
+   "calisma_7g": 95
   }
  },
  "hata_toplam_7g": 0,
  "olcum": {
   "METAR": {
    "istasyon": 4,
-   "son_7_gece_olcum": 23,
-   "en_yeni_gece": "2026-12-16"
+   "son_7_gece_olcum": 27,
+   "en_yeni_gece": "2026-12-17"
   },
   "SYNOP": {
    "istasyon": 7,
-   "son_7_gece_olcum": 21,
-   "en_yeni_gece": "2026-12-16"
+   "son_7_gece_olcum": 28,
+   "en_yeni_gece": "2026-12-17"
   },
   "TTB": {
    "istasyon": 6,
-   "son_7_gece_olcum": 7,
+   "son_7_gece_olcum": 12,
    "istasyonlar": {
     "00204B2B": {
      "ad": "Ali Efendioğlu",
-     "son_olcum": "2026-12-18T00:00:01+03:00",
-     "veri_yasi_saat": 0.9,
+     "son_olcum": "2026-12-18T12:00:01+03:00",
+     "veri_yasi_saat": 0.4,
      "son_24s_saat": 24,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
     },
     "00204B79": {
      "ad": "Hacıbozan",
-     "son_olcum": "2026-12-18T00:45:16+03:00",
-     "veri_yasi_saat": 0.1,
-     "son_24s_saat": 12,
-     "kesinti_sayisi": 3,
-     "teshis": "tamam"
+     "son_olcum": "2026-12-18T08:45:15+03:00",
+     "veri_yasi_saat": 3.6,
+     "son_24s_saat": 9,
+     "kesinti_sayisi": 4,
+     "teshis": "cihaz haberleşmiyor: enerji (pil, panel) ya da bağlantı kesintisi olası, yerinde bakım gerekir"
     },
     "00204B86": {
      "ad": "Camilimanda",
-     "son_olcum": "2026-12-18T00:00:02+03:00",
-     "veri_yasi_saat": 0.9,
-     "son_24s_saat": 24,
+     "son_olcum": "2026-12-18T12:00:01+03:00",
+     "veri_yasi_saat": 0.4,
+     "son_24s_saat": 23,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
     },
     "00204BA6": {
      "ad": "Deliminnet",
-     "son_olcum": "2026-12-18T00:00:15+03:00",
-     "veri_yasi_saat": 0.9,
+     "son_olcum": "2026-12-18T12:00:16+03:00",
+     "veri_yasi_saat": 0.4,
      "son_24s_saat": 24,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
     },
     "00204D62": {
      "ad": "Özlüce",
-     "son_olcum": "2026-12-18T00:00:08+03:00",
-     "veri_yasi_saat": 0.9,
+     "son_olcum": "2026-12-18T12:00:08+03:00",
+     "veri_yasi_saat": 0.4,
      "son_24s_saat": 24,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
     },
     "00212B8D": {
      "ad": "Verimli İklim İstasyonu",
-     "son_olcum": "2026-12-17T23:00:01+03:00",
-     "veri_yasi_saat": 1.9,
-     "son_24s_saat": 21,
+     "son_olcum": "2026-12-18T12:00:01+03:00",
+     "veri_yasi_saat": 0.4,
+     "son_24s_saat": 23,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
     }
@@ -149,12 +149,12 @@
    "SYN:17330",
    "SYN:17340",
    "SYN:17355",
-   "SYN:17370"
+   "SYN:17370",
+   "TTB:00204B2B",
+   "TTB:00204B86"
   ],
   "disarida": {
-   "TTB:00204B2B": "C",
    "TTB:00204B79": "C",
-   "TTB:00204B86": "C",
    "TTB:00204BA6": "C",
    "TTB:00204D62": "C",
    "TTB:00212B8D": "C"
@@ -165,88 +165,118 @@
   ]
  },
  "kayit": {
-  "toplam": 1961,
-  "olcumlu": 234,
-  "pencere_oncesi_olcumlu": 139
+  "toplam": 2241,
+  "olcumlu": 568,
+  "pencere_oncesi_olcumlu": 421
  },
  "dogruluk": {
   "tum_eslesmeler": {
    "ECMWF AIFS": {
-    "n": 4,
-    "sapma_c": 1.88,
-    "omh_c": 1.88
+    "n": 17,
+    "sapma_c": 1.59,
+    "omh_c": 2.42
    },
    "ECMWF ENS": {
-    "n": 4,
-    "sapma_c": -1.45,
-    "omh_c": 1.7
+    "n": 17,
+    "sapma_c": -0.38,
+    "omh_c": 1.63
    },
    "NOAA GEFS": {
-    "n": 9,
-    "sapma_c": -2.33,
-    "omh_c": 2.47
+    "n": 22,
+    "sapma_c": -0.71,
+    "omh_c": 2.14
    },
    "MET Norway": {
-    "n": 9,
-    "sapma_c": -1.68,
-    "omh_c": 2.01
+    "n": 22,
+    "sapma_c": -0.76,
+    "omh_c": 1.9
    }
   },
   "ortak_geceler": {
-   "istasyon_gece": 4,
+   "istasyon_gece": 17,
    "kaynaklar": {
     "ECMWF AIFS": {
-     "n": 4,
-     "sapma_c": 1.88,
-     "omh_c": 1.88
+     "n": 17,
+     "sapma_c": 1.59,
+     "omh_c": 2.42
     },
     "ECMWF ENS": {
-     "n": 4,
-     "sapma_c": -1.45,
-     "omh_c": 1.7
+     "n": 17,
+     "sapma_c": -0.38,
+     "omh_c": 1.63
     },
     "NOAA GEFS": {
-     "n": 4,
-     "sapma_c": -1.02,
-     "omh_c": 1.32
+     "n": 17,
+     "sapma_c": 0.07,
+     "omh_c": 1.78
     },
     "MET Norway": {
-     "n": 4,
-     "sapma_c": -0.8,
-     "omh_c": 1.25
+     "n": 17,
+     "sapma_c": -0.28,
+     "omh_c": 1.69
     }
    }
   },
-  "eslesen_kayit": 26,
-  "gece_sayisi": 1
+  "eslesen_kayit": 78,
+  "gece_sayisi": 2
  },
  "dogruluk_komsu_il": {
   "tum_eslesmeler": {
-   "MET Norway": {
+   "ECMWF AIFS": {
     "n": 2,
-    "sapma_c": -1.65,
-    "omh_c": 1.65
+    "sapma_c": 2.75,
+    "omh_c": 2.75
+   },
+   "ECMWF ENS": {
+    "n": 2,
+    "sapma_c": 0.55,
+    "omh_c": 1.25
+   },
+   "NOAA GEFS": {
+    "n": 2,
+    "sapma_c": 1.15,
+    "omh_c": 1.15
+   },
+   "MET Norway": {
+    "n": 4,
+    "sapma_c": -0.33,
+    "omh_c": 1.47
    }
   },
   "ortak_geceler": {
    "istasyon_gece": 2,
    "kaynaklar": {
+    "ECMWF AIFS": {
+     "n": 2,
+     "sapma_c": 2.75,
+     "omh_c": 2.75
+    },
+    "ECMWF ENS": {
+     "n": 2,
+     "sapma_c": 0.55,
+     "omh_c": 1.25
+    },
+    "NOAA GEFS": {
+     "n": 2,
+     "sapma_c": 1.15,
+     "omh_c": 1.15
+    },
     "MET Norway": {
      "n": 2,
-     "sapma_c": -1.65,
-     "omh_c": 1.65
+     "sapma_c": 1.0,
+     "omh_c": 1.3
     }
    }
   },
-  "eslesen_kayit": 2,
-  "gece_sayisi": 1
+  "eslesen_kayit": 10,
+  "gece_sayisi": 2
  },
  "canli_test": {
-  "sinanan_gece": 4,
+  "sinanan_gece": 17,
   "don_olayi": 0,
-  "ayaz_olayi": 0,
+  "ayaz_olayi": 6,
   "gereken_don_olayi": 30,
-  "bekleyen_gece": 6,
+  "bekleyen_gece": 5,
   "kural": "yalnız gece penceresinden önce alınmış ENS tahmini ile o gecenin ölçümü eşleşir"
  },
  "ogrenme": {
