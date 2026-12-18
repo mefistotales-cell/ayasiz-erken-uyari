@@ -1,36 +1,36 @@
 # Ayaz çalışma raporu
 
-Üretildi: 2026-12-18T09:53Z
+Üretildi: 2026-12-18T21:58Z
 
 ## Kaynak sağlığı
 
 | Kaynak | Durum | Veri yaşı (sa) | 7 günde çalışma / hata |
 |---|---|---|---|
-| aifs | tamam | 0.0 | 15 / 0 |
-| bulten | tamam | 0.0 | 12 / 0 |
-| ens | tamam | 0.0 | 15 / 0 |
-| gefs | tamam | 0.0 | 15 / 0 |
-| kayit | tamam | 0.0 | 15 / 0 |
-| lst | tamam | 0.0 | 15 / 0 |
-| met | tamam | 0.0 | 15 / 0 |
-| metar | tamam | 0.0 | 15 / 0 |
-| synop | tamam | 0.0 | 13 / 0 |
-| ttb | tamam | 0.0 | 96 / 0 |
+| aifs | tamam | 0.1 | 16 / 0 |
+| bulten | tamam | 0.1 | 13 / 0 |
+| ens | tamam | 0.1 | 16 / 0 |
+| gefs | tamam | 0.1 | 16 / 0 |
+| kayit | tamam | 0.1 | 16 / 0 |
+| lst | tamam | 0.1 | 16 / 0 |
+| met | tamam | 0.1 | 16 / 0 |
+| metar | tamam | 0.1 | 16 / 0 |
+| synop | tamam | 0.1 | 14 / 0 |
+| ttb | tamam | 0.6 | 119 / 0 |
 
 ## Ölçüm
 
-- METAR: 4 istasyon, son 7 gecede 27 sayılan gece ölçümü
+- METAR: 4 istasyon, son 7 gecede 23 sayılan gece ölçümü
 - SYNOP: 7 istasyon, son 7 gecede 28 sayılan gece ölçümü
 - TTB: 6 istasyon, son 7 gecede 12 sayılan gece ölçümü
 
 | TTB istasyonu | Son ölçüm | Veri yaşı (sa) | Son 24 saatte saat | Teşhis |
 |---|---|---|---|---|
-| Ali Efendioğlu | 2026-12-18T12:00:01+03:00 | 0.9 | 24 | tamam |
-| Hacıbozan | 2026-12-18T08:45:15+03:00 | 4.1 | 9 | cihaz haberleşmiyor: enerji (pil, panel) ya da bağlantı kesintisi olası, yerinde bakım gerekir |
-| Camilimanda | 2026-12-18T12:00:01+03:00 | 0.9 | 23 | tamam |
-| Deliminnet | 2026-12-18T12:00:16+03:00 | 0.9 | 24 | tamam |
-| Özlüce | 2026-12-18T12:00:08+03:00 | 0.9 | 24 | tamam |
-| Verimli İklim İstasyonu | 2026-12-18T12:00:01+03:00 | 0.9 | 23 | tamam |
+| Ali Efendioğlu | 2026-12-19T00:00:01+03:00 | 0.4 | 23 | tamam |
+| Hacıbozan | 2026-12-19T00:15:16+03:00 | 0.1 | 10 | tamam |
+| Camilimanda | 2026-12-18T23:00:01+03:00 | 1.4 | 23 | tamam |
+| Deliminnet | 2026-12-19T00:00:16+03:00 | 0.4 | 22 | tamam |
+| Özlüce | 2026-12-19T00:00:08+03:00 | 0.4 | 22 | tamam |
+| Verimli İklim İstasyonu | 2026-12-18T23:00:01+03:00 | 1.4 | 20 | tamam |
 
 ## Doğruluk (tahmin − ölçüm, °C)
 
