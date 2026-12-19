@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-19T09:52Z",
+ "guncellendi": "2026-12-19T21:52Z",
  "topluluk": {
   "aifs": {
    "LTAF": {
@@ -7386,13 +7386,13 @@
    "SYN:17355",
    "SYN:17370",
    "TTB:00204B2B",
-   "TTB:00204B86",
-   "TTB:00204BA6",
-   "TTB:00204D62",
-   "TTB:00212B8D"
+   "TTB:00204B86"
   ],
   "disarida": {
-   "TTB:00204B79": "C"
+   "TTB:00204B79": "C",
+   "TTB:00204BA6": "C",
+   "TTB:00204D62": "C",
+   "TTB:00212B8D": "C"
   },
   "komsu_il": [
    "SYN:17246",
