@@ -1,6 +1,6 @@
 {
  "aciklama": "Ayaz'ın kendi verisinden ürettiği ve yeni, bağımsız veriyle sınadığı bulgular. Tutmayan silinir. Yayındaki tahmine kendiliğinden uygulanmaz.",
- "guncellendi": "2026-12-18T21:52Z",
+ "guncellendi": "2026-12-19T09:52Z",
  "sayilar": {
   "dogrulandi": 0,
   "aday": 5,
@@ -24,21 +24,21 @@
    "ilk_goruldu": "2026-12-16T11:57Z",
    "durum": "aday",
    "sinama": {
-    "n": 6,
-    "etki_c": -0.242,
+    "n": 13,
+    "etki_c": -0.224,
     "ga95": [
-     -0.464,
-     -0.02
+     -0.353,
+     -0.095
     ]
    },
-   "son_sinama": "2026-12-18T21:52Z"
+   "son_sinama": "2026-12-19T09:52Z"
   },
   {
    "id": "duzeltme_adayi:soguk_ayri",
    "tur": "duzeltme_adayi",
    "aday": "soguk_ayri",
    "kesim": "2026-03-31",
-   "ifade": "Yöntem: soğuk ve ılık geceleri ayrı düzeltme. Soğuk gecelerde (2 °C ve altı) şu anki yöntemden ortalama 0,22 °C daha az yanılıyor.",
+   "ifade": "Yöntem: soğuk ve ılık geceleri ayrı düzeltme. Soğuk gecelerde (2 °C ve altı) şu anki yöntemden ortalama 0,24 °C daha az yanılıyor.",
    "kesif": {
     "n": 165,
     "etki_c": -0.222,
@@ -50,14 +50,14 @@
    "ilk_goruldu": "2026-12-16T11:57Z",
    "durum": "aday",
    "sinama": {
-    "n": 6,
-    "etki_c": -0.289,
+    "n": 13,
+    "etki_c": -0.465,
     "ga95": [
-     -0.717,
-     0.139
+     -0.775,
+     -0.154
     ]
    },
-   "son_sinama": "2026-12-18T21:52Z"
+   "son_sinama": "2026-12-19T09:52Z"
   },
   {
    "id": "istasyon_sapmasi:LTAF",
@@ -76,14 +76,14 @@
    "ilk_goruldu": "2026-12-16T11:57Z",
    "durum": "aday",
    "sinama": {
-    "n": 2,
-    "etki_c": -0.925,
+    "n": 3,
+    "etki_c": -1.25,
     "ga95": [
-     -1.66,
-     -0.19
+     -2.015,
+     -0.485
     ]
    },
-   "son_sinama": "2026-12-18T21:52Z"
+   "son_sinama": "2026-12-19T09:52Z"
   },
   {
    "id": "istasyon_sapmasi:LTDA",
@@ -102,14 +102,14 @@
    "ilk_goruldu": "2026-12-16T11:57Z",
    "durum": "aday",
    "sinama": {
-    "n": 2,
-    "etki_c": 1.85,
+    "n": 3,
+    "etki_c": -0.0,
     "ga95": [
-     -1.384,
-     5.084
+     -4.078,
+     4.078
     ]
    },
-   "son_sinama": "2026-12-18T21:52Z"
+   "son_sinama": "2026-12-19T09:52Z"
   },
   {
    "id": "istasyon_sapmasi:LTDB",
@@ -128,14 +128,14 @@
    "ilk_goruldu": "2026-12-16T11:57Z",
    "durum": "aday",
    "sinama": {
-    "n": 2,
-    "etki_c": -0.0,
+    "n": 3,
+    "etki_c": -0.5,
     "ga95": [
-     -1.176,
-     1.176
+     -1.692,
+     0.692
     ]
    },
-   "son_sinama": "2026-12-18T21:52Z"
+   "son_sinama": "2026-12-19T09:52Z"
   }
  ],
  "elenen": []
