@@ -696,3 +696,7 @@
 {"id": "00212B8D", "zaman": "2026-12-21T05:00:00+03:00", "sicaklik_ort_c": 1.13, "en_dusuk_c": 0.97, "en_yuksek_c": 1.31, "okundu": "2026-12-21T04:22Z"}
 {"id": "00212B8D", "zaman": "2026-12-21T06:00:00+03:00", "sicaklik_ort_c": 0.92, "en_dusuk_c": 0.65, "en_yuksek_c": 1.13, "okundu": "2026-12-21T04:22Z"}
 {"id": "00212B8D", "zaman": "2026-12-21T07:00:00+03:00", "sicaklik_ort_c": 0.57, "en_dusuk_c": 0.41, "en_yuksek_c": 0.74, "okundu": "2026-12-21T04:22Z"}
+{"id": "00204BA6", "zaman": "2026-12-21T04:00:00+03:00", "sicaklik_ort_c": -0.09, "en_dusuk_c": -0.48, "en_yuksek_c": 0.29, "okundu": "2026-12-21T04:52Z"}
+{"id": "00204BA6", "zaman": "2026-12-21T05:00:00+03:00", "sicaklik_ort_c": 0.48, "en_dusuk_c": 0.17, "en_yuksek_c": 0.91, "okundu": "2026-12-21T04:52Z"}
+{"id": "00204BA6", "zaman": "2026-12-21T06:00:00+03:00", "sicaklik_ort_c": -0.03, "en_dusuk_c": -0.73, "en_yuksek_c": 0.49, "okundu": "2026-12-21T04:52Z"}
+{"id": "00204BA6", "zaman": "2026-12-21T07:00:00+03:00", "sicaklik_ort_c": -0.26, "en_dusuk_c": -0.7, "en_yuksek_c": 0.59, "okundu": "2026-12-21T04:52Z"}
