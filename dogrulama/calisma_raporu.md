@@ -1,49 +1,49 @@
 # Ayaz çalışma raporu
 
-Üretildi: 2026-12-20T21:53Z
+Üretildi: 2026-12-21T09:55Z
 
 ## Kaynak sağlığı
 
 | Kaynak | Durum | Veri yaşı (sa) | 7 günde çalışma / hata |
 |---|---|---|---|
-| aifs | tamam | 0.0 | 21 / 0 |
-| bulten | tamam | 0.0 | 18 / 0 |
-| ens | tamam | 0.0 | 21 / 0 |
-| gefs | tamam | 0.0 | 21 / 0 |
-| kayit | tamam | 0.0 | 21 / 0 |
-| lst | tamam | 0.0 | 21 / 0 |
-| met | tamam | 0.0 | 21 / 0 |
-| metar | tamam | 0.0 | 21 / 0 |
-| synop | tamam | 0.0 | 19 / 0 |
-| ttb | tamam | 0.0 | 214 / 0 |
+| aifs | tamam | 0.1 | 22 / 0 |
+| bulten | tamam | 0.1 | 19 / 0 |
+| ens | tamam | 0.1 | 22 / 0 |
+| gefs | tamam | 0.1 | 22 / 0 |
+| kayit | tamam | 0.1 | 22 / 0 |
+| lst | tamam | 0.1 | 22 / 0 |
+| met | tamam | 0.1 | 22 / 0 |
+| metar | tamam | 0.1 | 22 / 0 |
+| synop | tamam | 0.1 | 20 / 0 |
+| ttb | tamam | 0.1 | 236 / 0 |
 
 ## Ölçüm
 
-- METAR: 4 istasyon, son 7 gecede 23 sayılan gece ölçümü
-- SYNOP: 7 istasyon, son 7 gecede 42 sayılan gece ölçümü
-- TTB: 6 istasyon, son 7 gecede 22 sayılan gece ölçümü
+- METAR: 4 istasyon, son 7 gecede 27 sayılan gece ölçümü
+- SYNOP: 7 istasyon, son 7 gecede 49 sayılan gece ölçümü
+- TTB: 6 istasyon, son 7 gecede 27 sayılan gece ölçümü
 
 | TTB istasyonu | Son ölçüm | Veri yaşı (sa) | Son 24 saatte saat | Teşhis |
 |---|---|---|---|---|
-| Ali Efendioğlu | 2026-12-20T23:00:01+03:00 | 1.9 | 23 | tamam |
-| Hacıbozan | 2026-12-21T00:45:16+03:00 | 0.1 | 12 | tamam |
-| Camilimanda | 2026-12-21T00:00:02+03:00 | 0.9 | 23 | tamam |
-| Deliminnet | 2026-12-21T00:00:15+03:00 | 0.9 | 24 | tamam |
-| Özlüce | 2026-12-21T00:00:09+03:00 | 0.9 | 24 | tamam |
-| Verimli İklim İstasyonu | 2026-12-20T23:00:01+03:00 | 1.9 | 20 | tamam |
+| Ali Efendioğlu | 2026-12-21T12:00:01+03:00 | 0.9 | 23 | tamam |
+| Hacıbozan | 2026-12-21T10:45:16+03:00 | 2.1 | 11 | tamam |
+| Camilimanda | 2026-12-21T12:00:01+03:00 | 0.9 | 23 | tamam |
+| Deliminnet | 2026-12-21T12:00:15+03:00 | 0.9 | 23 | tamam |
+| Özlüce | 2026-12-21T12:00:09+03:00 | 0.9 | 24 | tamam |
+| Verimli İklim İstasyonu | 2026-12-21T12:00:01+03:00 | 0.9 | 24 | tamam |
 
 ## Doğruluk (tahmin − ölçüm, °C)
 
-Kalite standardından geçen istasyonlar: LTAF, LTAG, LTDA, LTDB, SYN:17320, SYN:17330, SYN:17340, SYN:17355, SYN:17370, TTB:00204B2B, TTB:00204B86, TTB:00204BA6, TTB:00204D62, TTB:00212B8D. Eşleşen istasyon × gece × kaynak: 166.
+Kalite standardından geçen istasyonlar: LTAF, LTAG, LTDA, LTDB, SYN:17320, SYN:17330, SYN:17340, SYN:17355, SYN:17370, TTB:00204B2B, TTB:00204B86, TTB:00204BA6, TTB:00204D62, TTB:00212B8D. Eşleşen istasyon × gece × kaynak: 210.
 
 | Kaynak | Tüm eşleşmeler (n, sapma, OMH) | Ortak geceler (n, sapma, OMH) |
 |---|---|---|
-| ECMWF AIFS | 39, 0.92, 2.25 | 39, 0.92, 2.25 |
-| ECMWF ENS | 39, 0.21, 1.86 | 39, 0.21, 1.86 |
-| NOAA GEFS | 44, 0.57, 2.52 | 39, 1.08, 2.41 |
-| MET Norway | 44, -0.21, 2.03 | 39, 0.07, 1.95 |
+| ECMWF AIFS | 50, 0.92, 2.34 | 50, 0.92, 2.34 |
+| ECMWF ENS | 50, 0.28, 1.95 | 50, 0.28, 1.95 |
+| NOAA GEFS | 55, 0.87, 2.65 | 50, 1.3, 2.57 |
+| MET Norway | 55, -0.06, 2.11 | 50, 0.17, 2.06 |
 
 ## Canlı test ve öğrenme
 
-- Sınanan gece: 39; don olayı: 7 / gereken 30
+- Sınanan gece: 50; don olayı: 8 / gereken 30
 - Öğrenme bulguları: {'dogrulandi': 0, 'aday': 5, 'silinen_toplam': 0} (yalnız doğrulanan bulgu bültene uygulanır)
