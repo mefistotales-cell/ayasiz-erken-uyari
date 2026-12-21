@@ -1,36 +1,33 @@
 {
- "calisma": "2026-12-21T21:52Z",
+ "calisma": "2026-12-21T22:22Z",
  "kaynaklar": {
   "met": {
    "durum": "tamam",
-   "sure_sn": 78,
+   "sure_sn": 70,
    "nokta": 46,
    "hata": 0
   },
   "ens": {
    "durum": "tamam",
-   "sure_sn": 63,
+   "sure_sn": 0,
    "kosu": "2026-12-21T12Z",
-   "yeni": true,
-   "gece": 6
+   "yeni": false
   },
   "aifs": {
    "durum": "tamam",
-   "sure_sn": 41,
+   "sure_sn": 0,
    "kosu": "2026-12-21T12Z",
-   "yeni": true,
-   "gece": 6
+   "yeni": false
   },
   "gefs": {
    "durum": "tamam",
-   "sure_sn": 31,
+   "sure_sn": 0,
    "kosu": "2026-12-21T12Z",
-   "yeni": true,
-   "gece": 6
+   "yeni": false
   },
   "metar": {
    "durum": "hata",
-   "sure_sn": 773,
+   "sure_sn": 774,
    "hata": "URLError: <urlopen error [Errno 101] Network is unreachable>"
   },
   "synop": {
@@ -41,13 +38,13 @@
   },
   "lst": {
    "durum": "tamam",
-   "sure_sn": 2,
+   "sure_sn": 1,
    "yeni_kayit": 0
   },
   "kayit": {
    "durum": "tamam",
    "sure_sn": 0,
-   "kayit": 4509,
+   "kayit": 4579,
    "eslesen": {
     "aifs": 280,
     "ens": 280,
@@ -58,8 +55,7 @@
   "bulten": {
    "durum": "tamam",
    "sure_sn": 0,
-   "yeni": true,
-   "satir": 175
+   "yeni": false
   }
  }
 }
