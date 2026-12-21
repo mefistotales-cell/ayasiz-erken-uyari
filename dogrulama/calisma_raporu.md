@@ -1,36 +1,36 @@
 # Ayaz çalışma raporu
 
-Üretildi: 2026-12-21T09:55Z
+Üretildi: 2026-12-21T22:08Z
 
 ## Kaynak sağlığı
 
 | Kaynak | Durum | Veri yaşı (sa) | 7 günde çalışma / hata |
 |---|---|---|---|
-| aifs | tamam | 0.1 | 22 / 0 |
-| bulten | tamam | 0.1 | 19 / 0 |
-| ens | tamam | 0.1 | 22 / 0 |
-| gefs | tamam | 0.1 | 22 / 0 |
-| kayit | tamam | 0.1 | 22 / 0 |
-| lst | tamam | 0.1 | 22 / 0 |
-| met | tamam | 0.1 | 22 / 0 |
-| metar | tamam | 0.1 | 22 / 0 |
-| synop | tamam | 0.1 | 20 / 0 |
-| ttb | tamam | 0.1 | 236 / 0 |
+| aifs | tamam | 0.3 | 23 / 0 |
+| bulten | tamam | 0.3 | 20 / 0 |
+| ens | tamam | 0.3 | 23 / 0 |
+| gefs | tamam | 0.3 | 23 / 0 |
+| kayit | tamam | 0.3 | 23 / 0 |
+| lst | tamam | 0.3 | 23 / 0 |
+| met | tamam | 0.3 | 23 / 0 |
+| metar | hata_suruyor | 12.3 | 23 / 1 |
+| synop | tamam | 0.3 | 21 / 0 |
+| ttb | tamam | 0.3 | 260 / 0 |
 
 ## Ölçüm
 
-- METAR: 4 istasyon, son 7 gecede 27 sayılan gece ölçümü
-- SYNOP: 7 istasyon, son 7 gecede 49 sayılan gece ölçümü
+- METAR: 4 istasyon, son 7 gecede 24 sayılan gece ölçümü
+- SYNOP: 7 istasyon, son 7 gecede 42 sayılan gece ölçümü
 - TTB: 6 istasyon, son 7 gecede 27 sayılan gece ölçümü
 
 | TTB istasyonu | Son ölçüm | Veri yaşı (sa) | Son 24 saatte saat | Teşhis |
 |---|---|---|---|---|
-| Ali Efendioğlu | 2026-12-21T12:00:01+03:00 | 0.9 | 23 | tamam |
-| Hacıbozan | 2026-12-21T10:45:16+03:00 | 2.1 | 11 | tamam |
-| Camilimanda | 2026-12-21T12:00:01+03:00 | 0.9 | 23 | tamam |
-| Deliminnet | 2026-12-21T12:00:15+03:00 | 0.9 | 23 | tamam |
-| Özlüce | 2026-12-21T12:00:09+03:00 | 0.9 | 24 | tamam |
-| Verimli İklim İstasyonu | 2026-12-21T12:00:01+03:00 | 0.9 | 24 | tamam |
+| Ali Efendioğlu | 2026-12-22T00:00:01+03:00 | 0.9 | 23 | tamam |
+| Hacıbozan | 2026-12-22T00:45:16+03:00 | 0.1 | 11 | tamam |
+| Camilimanda | 2026-12-22T00:00:01+03:00 | 0.9 | 24 | tamam |
+| Deliminnet | 2026-12-22T00:00:15+03:00 | 0.9 | 24 | tamam |
+| Özlüce | 2026-12-22T00:00:08+03:00 | 0.9 | 24 | tamam |
+| Verimli İklim İstasyonu | 2026-12-21T23:00:01+03:00 | 1.9 | 21 | tamam |
 
 ## Doğruluk (tahmin − ölçüm, °C)
 
