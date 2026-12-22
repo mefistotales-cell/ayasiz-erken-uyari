@@ -1,9 +1,9 @@
 {
- "calisma": "2026-12-22T00:24Z",
+ "calisma": "2026-12-22T01:52Z",
  "kaynaklar": {
   "met": {
    "durum": "tamam",
-   "sure_sn": 79,
+   "sure_sn": 71,
    "nokta": 46,
    "hata": 0
   },
@@ -26,9 +26,9 @@
    "yeni": false
   },
   "metar": {
-   "durum": "hata",
-   "sure_sn": 771,
-   "hata": "URLError: <urlopen error [Errno 101] Network is unreachable>"
+   "durum": "tamam",
+   "sure_sn": 1,
+   "yeni_gece": 0
   },
   "synop": {
    "durum": "tamam",
@@ -43,8 +43,8 @@
   },
   "kayit": {
    "durum": "tamam",
-   "sure_sn": 1,
-   "kayit": 4789,
+   "sure_sn": 0,
+   "kayit": 4859,
    "eslesen": {
     "aifs": 280,
     "ens": 280,
