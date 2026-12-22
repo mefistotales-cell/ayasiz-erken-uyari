@@ -1,81 +1,81 @@
 {
- "uretildi": "2026-12-21T23:37Z",
+ "uretildi": "2026-12-22T00:38Z",
  "kaynak_sagligi": {
   "aifs": {
    "durum": "tamam",
-   "veri_yasi_saat": 0.3,
+   "veri_yasi_saat": 0.2,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 25
+   "calisma_7g": 26
   },
   "bulten": {
    "durum": "tamam",
-   "veri_yasi_saat": 0.3,
-   "son_hata": null,
-   "hata_7g": 0,
-   "calisma_7g": 22
-  },
-  "ens": {
-   "durum": "tamam",
-   "veri_yasi_saat": 0.3,
-   "son_hata": null,
-   "hata_7g": 0,
-   "calisma_7g": 25
-  },
-  "gefs": {
-   "durum": "tamam",
-   "veri_yasi_saat": 0.3,
-   "son_hata": null,
-   "hata_7g": 0,
-   "calisma_7g": 25
-  },
-  "kayit": {
-   "durum": "tamam",
-   "veri_yasi_saat": 0.3,
-   "son_hata": null,
-   "hata_7g": 0,
-   "calisma_7g": 25
-  },
-  "lst": {
-   "durum": "tamam",
-   "veri_yasi_saat": 0.3,
-   "son_hata": null,
-   "hata_7g": 0,
-   "calisma_7g": 25
-  },
-  "met": {
-   "durum": "tamam",
-   "veri_yasi_saat": 0.3,
-   "son_hata": null,
-   "hata_7g": 0,
-   "calisma_7g": 25
-  },
-  "metar": {
-   "durum": "hata_suruyor",
-   "veri_yasi_saat": 13.8,
-   "son_hata": {
-    "zaman": "2026-12-21T23:22Z",
-    "hata": "URLError: <urlopen error [Errno 101] Network is unreachable>"
-   },
-   "hata_7g": 3,
-   "calisma_7g": 25
-  },
-  "synop": {
-   "durum": "tamam",
-   "veri_yasi_saat": 0.3,
+   "veri_yasi_saat": 0.2,
    "son_hata": null,
    "hata_7g": 0,
    "calisma_7g": 23
+  },
+  "ens": {
+   "durum": "tamam",
+   "veri_yasi_saat": 0.2,
+   "son_hata": null,
+   "hata_7g": 0,
+   "calisma_7g": 26
+  },
+  "gefs": {
+   "durum": "tamam",
+   "veri_yasi_saat": 0.2,
+   "son_hata": null,
+   "hata_7g": 0,
+   "calisma_7g": 26
+  },
+  "kayit": {
+   "durum": "tamam",
+   "veri_yasi_saat": 0.2,
+   "son_hata": null,
+   "hata_7g": 0,
+   "calisma_7g": 26
+  },
+  "lst": {
+   "durum": "tamam",
+   "veri_yasi_saat": 0.2,
+   "son_hata": null,
+   "hata_7g": 0,
+   "calisma_7g": 26
+  },
+  "met": {
+   "durum": "tamam",
+   "veri_yasi_saat": 0.2,
+   "son_hata": null,
+   "hata_7g": 0,
+   "calisma_7g": 26
+  },
+  "metar": {
+   "durum": "hata_suruyor",
+   "veri_yasi_saat": 14.8,
+   "son_hata": {
+    "zaman": "2026-12-22T00:24Z",
+    "hata": "URLError: <urlopen error [Errno 101] Network is unreachable>"
+   },
+   "hata_7g": 4,
+   "calisma_7g": 26
+  },
+  "synop": {
+   "durum": "tamam",
+   "veri_yasi_saat": 0.2,
+   "son_hata": null,
+   "hata_7g": 0,
+   "calisma_7g": 24
   },
   "ttb": {
    "durum": "tamam",
    "veri_yasi_saat": 0.3,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 263
+   "calisma_7g": 265
   }
  },
- "hata_toplam_7g": 3,
+ "hata_toplam_7g": 4,
  "olcum": {
   "METAR": {
    "istasyon": 4,
@@ -93,31 +93,31 @@
    "istasyonlar": {
     "00204B2B": {
      "ad": "Ali Efendioğlu",
-     "son_olcum": "2026-12-22T01:00:01+03:00",
-     "veri_yasi_saat": 1.4,
+     "son_olcum": "2026-12-22T03:00:01+03:00",
+     "veri_yasi_saat": 0.4,
      "son_24s_saat": 23,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
     },
     "00204B79": {
      "ad": "Hacıbozan",
-     "son_olcum": "2026-12-22T01:45:16+03:00",
-     "veri_yasi_saat": 0.6,
-     "son_24s_saat": 11,
+     "son_olcum": "2026-12-22T03:15:16+03:00",
+     "veri_yasi_saat": 0.1,
+     "son_24s_saat": 12,
      "kesinti_sayisi": 7,
      "teshis": "tamam"
     },
     "00204B86": {
      "ad": "Camilimanda",
-     "son_olcum": "2026-12-22T01:00:01+03:00",
-     "veri_yasi_saat": 1.4,
+     "son_olcum": "2026-12-22T03:00:01+03:00",
+     "veri_yasi_saat": 0.4,
      "son_24s_saat": 23,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
     },
     "00204BA6": {
      "ad": "Deliminnet",
-     "son_olcum": "2026-12-22T02:00:16+03:00",
+     "son_olcum": "2026-12-22T03:00:16+03:00",
      "veri_yasi_saat": 0.4,
      "son_24s_saat": 24,
      "kesinti_sayisi": 0,
@@ -125,7 +125,7 @@
     },
     "00204D62": {
      "ad": "Özlüce",
-     "son_olcum": "2026-12-22T02:00:09+03:00",
+     "son_olcum": "2026-12-22T03:00:09+03:00",
      "veri_yasi_saat": 0.4,
      "son_24s_saat": 24,
      "kesinti_sayisi": 0,
@@ -133,9 +133,9 @@
     },
     "00212B8D": {
      "ad": "Verimli İklim İstasyonu",
-     "son_olcum": "2026-12-22T01:00:01+03:00",
-     "veri_yasi_saat": 1.4,
-     "son_24s_saat": 20,
+     "son_olcum": "2026-12-22T03:00:01+03:00",
+     "veri_yasi_saat": 0.4,
+     "son_24s_saat": 24,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
     }
@@ -168,7 +168,7 @@
   ]
  },
  "kayit": {
-  "toplam": 4719,
+  "toplam": 4789,
   "olcumlu": 2234,
   "pencere_oncesi_olcumlu": 1918
  },
