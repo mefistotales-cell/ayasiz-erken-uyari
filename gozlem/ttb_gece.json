@@ -5,7 +5,7 @@
   "kaynak_turu": "olcum",
   "kullanim": "istasyonun ölçtüğü hava sıcaklığı, nem, yağış, rüzgâr, yaprak ıslaklığı, toprak nemi"
  },
- "guncelleme": "2026-12-22T12:22Z",
+ "guncelleme": "2026-12-22T12:52Z",
  "istasyonlar": {
   "00212B8D": {
    "ad": "Verimli İklim İstasyonu",
@@ -358,9 +358,9 @@
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-15T22:00:00+03:00",
    "seri_son_saat": "2026-12-22T14:00:00+03:00",
-   "son_olcum_yas_dk": 82,
+   "son_olcum_yas_dk": 112,
    "son_24s_saat": 23,
-   "son_24s_en_uzun_bosluk_saat": 1.4,
+   "son_24s_en_uzun_bosluk_saat": 1.9,
    "kalite_isaretli_24s": 2,
    "geceler": {
     "2026-12-21": {
@@ -422,9 +422,9 @@
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-15T20:00:00+03:00",
    "seri_son_saat": "2026-12-22T13:00:00+03:00",
-   "son_olcum_yas_dk": 82,
+   "son_olcum_yas_dk": 112,
    "son_24s_saat": 23,
-   "son_24s_en_uzun_bosluk_saat": 1.4,
+   "son_24s_en_uzun_bosluk_saat": 1.9,
    "kalite_isaretli_24s": 0,
    "geceler": {
     "2026-12-21": {
@@ -521,15 +521,15 @@
     {
      "baslangic": "2026-12-22T08:00:15+03:00",
      "bitis": null,
-     "saat": 7.4
+     "saat": 7.9
     }
    ],
    "kesinti_sayisi": 8,
    "ilk_kayit": "2026-12-15T06:00:00+03:00",
    "seri_son_saat": "2026-12-22T08:00:00+03:00",
-   "son_olcum_yas_dk": 442,
+   "son_olcum_yas_dk": 472,
    "son_24s_saat": 9,
-   "son_24s_en_uzun_bosluk_saat": 8.6,
+   "son_24s_en_uzun_bosluk_saat": 8.1,
    "kalite_isaretli_24s": 0,
    "geceler": {
     "2026-12-21": {
@@ -591,9 +591,9 @@
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-15T21:00:00+03:00",
    "seri_son_saat": "2026-12-22T13:00:00+03:00",
-   "son_olcum_yas_dk": 82,
+   "son_olcum_yas_dk": 112,
    "son_24s_saat": 23,
-   "son_24s_en_uzun_bosluk_saat": 1.4,
+   "son_24s_en_uzun_bosluk_saat": 1.9,
    "kalite_isaretli_24s": 0,
    "geceler": {
     "2026-12-21": {
@@ -655,9 +655,9 @@
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-15T22:00:00+03:00",
    "seri_son_saat": "2026-12-22T13:00:00+03:00",
-   "son_olcum_yas_dk": 82,
+   "son_olcum_yas_dk": 112,
    "son_24s_saat": 23,
-   "son_24s_en_uzun_bosluk_saat": 1.4,
+   "son_24s_en_uzun_bosluk_saat": 1.9,
    "kalite_isaretli_24s": 0,
    "geceler": {
     "2026-12-21": {
@@ -719,9 +719,9 @@
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-15T22:00:00+03:00",
    "seri_son_saat": "2026-12-22T13:00:00+03:00",
-   "son_olcum_yas_dk": 82,
+   "son_olcum_yas_dk": 112,
    "son_24s_saat": 23,
-   "son_24s_en_uzun_bosluk_saat": 1.4,
+   "son_24s_en_uzun_bosluk_saat": 1.9,
    "kalite_isaretli_24s": 0,
    "geceler": {
     "2026-12-21": {
