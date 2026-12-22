@@ -1,54 +1,54 @@
 {
- "uretildi": "2026-12-22T09:55Z",
+ "uretildi": "2026-12-22T21:55Z",
  "kaynak_sagligi": {
   "aifs": {
    "durum": "tamam",
    "veri_yasi_saat": 0.1,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 28
+   "calisma_7g": 29
   },
   "bulten": {
    "durum": "tamam",
    "veri_yasi_saat": 0.1,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 25
+   "calisma_7g": 26
   },
   "ens": {
    "durum": "tamam",
    "veri_yasi_saat": 0.1,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 28
+   "calisma_7g": 29
   },
   "gefs": {
    "durum": "tamam",
    "veri_yasi_saat": 0.1,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 28
+   "calisma_7g": 29
   },
   "kayit": {
    "durum": "tamam",
    "veri_yasi_saat": 0.1,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 28
+   "calisma_7g": 29
   },
   "lst": {
    "durum": "tamam",
    "veri_yasi_saat": 0.1,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 28
+   "calisma_7g": 29
   },
   "met": {
    "durum": "tamam",
    "veri_yasi_saat": 0.1,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 28
+   "calisma_7g": 29
   },
   "metar": {
    "durum": "tamam",
@@ -58,42 +58,42 @@
     "hata": "URLError: <urlopen error [Errno 101] Network is unreachable>"
    },
    "hata_7g": 4,
-   "calisma_7g": 28
+   "calisma_7g": 29
   },
   "synop": {
    "durum": "tamam",
    "veri_yasi_saat": 0.1,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 26
+   "calisma_7g": 27
   },
   "ttb": {
    "durum": "tamam",
    "veri_yasi_saat": 0.1,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 284
+   "calisma_7g": 308
   }
  },
  "hata_toplam_7g": 4,
  "olcum": {
   "METAR": {
    "istasyon": 4,
-   "son_7_gece_olcum": 28,
+   "son_7_gece_olcum": 24,
    "en_yeni_gece": "2026-12-21"
   },
   "SYNOP": {
    "istasyon": 7,
-   "son_7_gece_olcum": 49,
+   "son_7_gece_olcum": 42,
    "en_yeni_gece": "2026-12-21"
   },
   "TTB": {
    "istasyon": 6,
-   "son_7_gece_olcum": 32,
+   "son_7_gece_olcum": 30,
    "istasyonlar": {
     "00204B2B": {
      "ad": "Ali Efendioğlu",
-     "son_olcum": "2026-12-22T12:00:01+03:00",
+     "son_olcum": "2026-12-23T00:00:01+03:00",
      "veri_yasi_saat": 0.9,
      "son_24s_saat": 24,
      "kesinti_sayisi": 0,
@@ -101,31 +101,31 @@
     },
     "00204B79": {
      "ad": "Hacıbozan",
-     "son_olcum": "2026-12-22T08:00:15+03:00",
-     "veri_yasi_saat": 4.9,
+     "son_olcum": "2026-12-23T00:45:16+03:00",
+     "veri_yasi_saat": 0.1,
      "son_24s_saat": 9,
      "kesinti_sayisi": 8,
-     "teshis": "cihaz haberleşmiyor: enerji (pil, panel) ya da bağlantı kesintisi olası, yerinde bakım gerekir"
+     "teshis": "tamam"
     },
     "00204B86": {
      "ad": "Camilimanda",
-     "son_olcum": "2026-12-22T11:00:01+03:00",
-     "veri_yasi_saat": 1.9,
-     "son_24s_saat": 22,
-     "kesinti_sayisi": 0,
-     "teshis": "tamam"
-    },
-    "00204BA6": {
-     "ad": "Deliminnet",
-     "son_olcum": "2026-12-22T12:00:16+03:00",
+     "son_olcum": "2026-12-23T00:00:01+03:00",
      "veri_yasi_saat": 0.9,
      "son_24s_saat": 23,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
     },
+    "00204BA6": {
+     "ad": "Deliminnet",
+     "son_olcum": "2026-12-23T00:00:15+03:00",
+     "veri_yasi_saat": 0.9,
+     "son_24s_saat": 24,
+     "kesinti_sayisi": 0,
+     "teshis": "tamam"
+    },
     "00204D62": {
      "ad": "Özlüce",
-     "son_olcum": "2026-12-22T12:00:09+03:00",
+     "son_olcum": "2026-12-23T00:00:08+03:00",
      "veri_yasi_saat": 0.9,
      "son_24s_saat": 24,
      "kesinti_sayisi": 0,
@@ -133,9 +133,9 @@
     },
     "00212B8D": {
      "ad": "Verimli İklim İstasyonu",
-     "son_olcum": "2026-12-22T12:00:01+03:00",
-     "veri_yasi_saat": 0.9,
-     "son_24s_saat": 24,
+     "son_olcum": "2026-12-22T23:00:01+03:00",
+     "veri_yasi_saat": 1.9,
+     "son_24s_saat": 22,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
     }
@@ -168,7 +168,7 @@
   ]
  },
  "kayit": {
-  "toplam": 5139,
+  "toplam": 5461,
   "olcumlu": 2908,
   "pencere_oncesi_olcumlu": 2488
  },
@@ -279,7 +279,7 @@
   "don_olayi": 9,
   "ayaz_olayi": 24,
   "gereken_don_olayi": 30,
-  "bekleyen_gece": 5,
+  "bekleyen_gece": 6,
   "kural": "yalnız gece penceresinden önce alınmış ENS tahmini ile o gecenin ölçümü eşleşir"
  },
  "ogrenme": {
