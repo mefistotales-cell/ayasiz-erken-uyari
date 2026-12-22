@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-22T01:52Z",
+ "guncellendi": "2026-12-22T09:52Z",
  "standart": {
   "okuma": {
    "aralik_c": [
@@ -26,110 +26,110 @@
  "istasyonlar": {
   "LTAG": {
    "kaynak": "metar",
-   "sayilir_gece": 6,
+   "sayilir_gece": 7,
    "olasi_gece": 7,
-   "oran": 0.86,
-   "son_olcum_yas_saat": 19.9,
+   "oran": 1.0,
+   "son_olcum_yas_saat": 3.9,
    "sinif": "A"
   },
   "LTDB": {
    "kaynak": "metar",
-   "sayilir_gece": 6,
+   "sayilir_gece": 7,
    "olasi_gece": 7,
-   "oran": 0.86,
-   "son_olcum_yas_saat": 19.9,
+   "oran": 1.0,
+   "son_olcum_yas_saat": 3.9,
    "sinif": "A"
   },
   "LTAF": {
    "kaynak": "metar",
-   "sayilir_gece": 6,
+   "sayilir_gece": 7,
    "olasi_gece": 7,
-   "oran": 0.86,
-   "son_olcum_yas_saat": 19.9,
+   "oran": 1.0,
+   "son_olcum_yas_saat": 3.9,
    "sinif": "A"
   },
   "LTDA": {
    "kaynak": "metar",
-   "sayilir_gece": 6,
+   "sayilir_gece": 7,
    "olasi_gece": 7,
-   "oran": 0.86,
-   "son_olcum_yas_saat": 19.9,
+   "oran": 1.0,
+   "son_olcum_yas_saat": 3.9,
    "sinif": "A"
   },
   "SYN:17320": {
    "kaynak": "metar",
-   "sayilir_gece": 6,
+   "sayilir_gece": 7,
    "olasi_gece": 7,
-   "oran": 0.86,
-   "son_olcum_yas_saat": 19.9,
+   "oran": 1.0,
+   "son_olcum_yas_saat": 3.9,
    "sinif": "A"
   },
   "SYN:17330": {
    "kaynak": "metar",
-   "sayilir_gece": 6,
+   "sayilir_gece": 7,
    "olasi_gece": 7,
-   "oran": 0.86,
-   "son_olcum_yas_saat": 19.9,
+   "oran": 1.0,
+   "son_olcum_yas_saat": 3.9,
    "sinif": "A"
   },
   "SYN:17340": {
    "kaynak": "metar",
-   "sayilir_gece": 6,
+   "sayilir_gece": 7,
    "olasi_gece": 7,
-   "oran": 0.86,
-   "son_olcum_yas_saat": 19.9,
+   "oran": 1.0,
+   "son_olcum_yas_saat": 3.9,
    "sinif": "A"
   },
   "SYN:17355": {
    "kaynak": "metar",
-   "sayilir_gece": 6,
+   "sayilir_gece": 7,
    "olasi_gece": 7,
-   "oran": 0.86,
-   "son_olcum_yas_saat": 19.9,
+   "oran": 1.0,
+   "son_olcum_yas_saat": 3.9,
    "sinif": "A"
   },
   "SYN:17370": {
    "kaynak": "metar",
-   "sayilir_gece": 6,
+   "sayilir_gece": 7,
    "olasi_gece": 7,
-   "oran": 0.86,
-   "son_olcum_yas_saat": 19.9,
+   "oran": 1.0,
+   "son_olcum_yas_saat": 3.9,
    "sinif": "A"
   },
   "SYN:17246": {
    "kaynak": "metar",
-   "sayilir_gece": 6,
+   "sayilir_gece": 7,
    "olasi_gece": 7,
-   "oran": 0.86,
-   "son_olcum_yas_saat": 19.9,
+   "oran": 1.0,
+   "son_olcum_yas_saat": 3.9,
    "sinif": "A"
   },
   "SYN:17248": {
    "kaynak": "metar",
-   "sayilir_gece": 6,
+   "sayilir_gece": 7,
    "olasi_gece": 7,
-   "oran": 0.86,
-   "son_olcum_yas_saat": 19.9,
+   "oran": 1.0,
+   "son_olcum_yas_saat": 3.9,
    "sinif": "A"
   },
   "TTB:00212B8D": {
    "kaynak": "ttb",
    "ad": "Verimli İklim İstasyonu",
-   "sayilir_gece": 5,
+   "sayilir_gece": 6,
    "olasi_gece": 7,
-   "oran": 0.71,
+   "oran": 0.86,
    "son_olcum_yas_saat": 0.9,
-   "kalite_isaretli_24s": 1,
-   "sinif": "B"
+   "kalite_isaretli_24s": 2,
+   "sinif": "A"
   },
   "TTB:00204B2B": {
    "kaynak": "ttb",
    "ad": "Ali Efendioğlu",
-   "sayilir_gece": 6,
+   "sayilir_gece": 7,
    "olasi_gece": 7,
-   "oran": 0.86,
-   "son_olcum_yas_saat": 1.9,
-   "kalite_isaretli_24s": 1,
+   "oran": 1.0,
+   "son_olcum_yas_saat": 0.9,
+   "kalite_isaretli_24s": 0,
    "sinif": "A"
   },
   "TTB:00204B79": {
@@ -138,39 +138,39 @@
    "sayilir_gece": 0,
    "olasi_gece": 7,
    "oran": 0.0,
-   "son_olcum_yas_saat": 0.1,
+   "son_olcum_yas_saat": 4.9,
    "kalite_isaretli_24s": 0,
    "sinif": "C"
   },
   "TTB:00204B86": {
    "kaynak": "ttb",
    "ad": "Camilimanda",
-   "sayilir_gece": 6,
+   "sayilir_gece": 7,
    "olasi_gece": 7,
-   "oran": 0.86,
+   "oran": 1.0,
    "son_olcum_yas_saat": 1.9,
-   "kalite_isaretli_24s": 1,
+   "kalite_isaretli_24s": 0,
    "sinif": "A"
   },
   "TTB:00204BA6": {
    "kaynak": "ttb",
    "ad": "Deliminnet",
-   "sayilir_gece": 5,
+   "sayilir_gece": 6,
    "olasi_gece": 7,
-   "oran": 0.71,
+   "oran": 0.86,
    "son_olcum_yas_saat": 0.9,
    "kalite_isaretli_24s": 0,
-   "sinif": "B"
+   "sinif": "A"
   },
   "TTB:00204D62": {
    "kaynak": "ttb",
    "ad": "Özlüce",
-   "sayilir_gece": 5,
+   "sayilir_gece": 6,
    "olasi_gece": 7,
-   "oran": 0.71,
+   "oran": 0.86,
    "son_olcum_yas_saat": 0.9,
    "kalite_isaretli_24s": 0,
-   "sinif": "B"
+   "sinif": "A"
   }
  },
  "komsu_farki": []

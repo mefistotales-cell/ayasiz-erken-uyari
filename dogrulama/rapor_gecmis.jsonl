@@ -17,3 +17,4 @@
 {"eslesen_kayit": 210, "hata_7g": 3, "omh_c": {"ECMWF AIFS": 2.34, "ECMWF ENS": 1.95, "MET Norway": 2.11, "NOAA GEFS": 2.65}, "sorunlu_kaynak": ["metar"], "ttb_olcum_gelmeyen": [], "uretildi": "2026-12-21T23:37Z"}
 {"eslesen_kayit": 210, "hata_7g": 4, "omh_c": {"ECMWF AIFS": 2.34, "ECMWF ENS": 1.95, "MET Norway": 2.11, "NOAA GEFS": 2.65}, "sorunlu_kaynak": ["metar"], "ttb_olcum_gelmeyen": [], "uretildi": "2026-12-22T00:38Z"}
 {"eslesen_kayit": 210, "hata_7g": 4, "omh_c": {"ECMWF AIFS": 2.34, "ECMWF ENS": 1.95, "MET Norway": 2.11, "NOAA GEFS": 2.65}, "sorunlu_kaynak": [], "ttb_olcum_gelmeyen": [], "uretildi": "2026-12-22T01:53Z"}
+{"eslesen_kayit": 254, "hata_7g": 4, "omh_c": {"ECMWF AIFS": 2.45, "ECMWF ENS": 2.01, "MET Norway": 2.16, "NOAA GEFS": 2.81}, "sorunlu_kaynak": [], "ttb_olcum_gelmeyen": ["00204B79"], "uretildi": "2026-12-22T09:55Z"}
