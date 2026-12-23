@@ -1,6 +1,6 @@
 {
  "aciklama": "Ayaz'ın kendi verisinden ürettiği ve yeni, bağımsız veriyle sınadığı bulgular. Tutmayan silinir. Yayındaki tahmine kendiliğinden uygulanmaz.",
- "guncellendi": "2026-12-22T21:52Z",
+ "guncellendi": "2026-12-23T09:52Z",
  "sayilar": {
   "dogrulandi": 0,
   "aday": 5,
@@ -12,7 +12,7 @@
    "tur": "duzeltme_adayi",
    "aday": "pencere_30",
    "kesim": "2026-03-31",
-   "ifade": "Yöntem: son 30 gecenin farkıyla düzeltme. Soğuk gecelerde (2 °C ve altı) şu anki yöntemden ortalama 0,15 °C daha az yanılıyor.",
+   "ifade": "Yöntem: son 30 gecenin farkıyla düzeltme. Soğuk gecelerde (2 °C ve altı) şu anki yöntemden ortalama 0,12 °C daha az yanılıyor.",
    "kesif": {
     "n": 165,
     "etki_c": -0.179,
@@ -24,21 +24,21 @@
    "ilk_goruldu": "2026-12-16T11:57Z",
    "durum": "aday",
    "sinama": {
-    "n": 24,
-    "etki_c": 0.026,
+    "n": 28,
+    "etki_c": 0.189,
     "ga95": [
-     -0.298,
-     0.35
+     -0.203,
+     0.581
     ]
    },
-   "son_sinama": "2026-12-22T21:52Z"
+   "son_sinama": "2026-12-23T09:52Z"
   },
   {
    "id": "duzeltme_adayi:soguk_ayri",
    "tur": "duzeltme_adayi",
    "aday": "soguk_ayri",
    "kesim": "2026-03-31",
-   "ifade": "Yöntem: soğuk ve ılık geceleri ayrı düzeltme. Soğuk gecelerde (2 °C ve altı) şu anki yöntemden ortalama 0,24 °C daha az yanılıyor.",
+   "ifade": "Yöntem: soğuk ve ılık geceleri ayrı düzeltme. Soğuk gecelerde (2 °C ve altı) şu anki yöntemden ortalama 0,23 °C daha az yanılıyor.",
    "kesif": {
     "n": 165,
     "etki_c": -0.222,
@@ -50,14 +50,14 @@
    "ilk_goruldu": "2026-12-16T11:57Z",
    "durum": "aday",
    "sinama": {
-    "n": 24,
-    "etki_c": -0.345,
+    "n": 28,
+    "etki_c": -0.271,
     "ga95": [
-     -0.546,
-     -0.145
+     -0.459,
+     -0.084
     ]
    },
-   "son_sinama": "2026-12-22T21:52Z"
+   "son_sinama": "2026-12-23T09:52Z"
   },
   {
    "id": "istasyon_sapmasi:LTAF",
@@ -76,14 +76,14 @@
    "ilk_goruldu": "2026-12-16T11:57Z",
    "durum": "aday",
    "sinama": {
-    "n": 6,
-    "etki_c": -1.3,
+    "n": 7,
+    "etki_c": -1.557,
     "ga95": [
-     -1.688,
-     -0.912
+     -2.158,
+     -0.956
     ]
    },
-   "son_sinama": "2026-12-22T21:52Z"
+   "son_sinama": "2026-12-23T09:52Z"
   },
   {
    "id": "istasyon_sapmasi:LTDA",
@@ -102,14 +102,14 @@
    "ilk_goruldu": "2026-12-16T11:57Z",
    "durum": "aday",
    "sinama": {
-    "n": 6,
-    "etki_c": -1.683,
+    "n": 7,
+    "etki_c": -2.0,
     "ga95": [
-     -4.03,
-     0.663
+     -4.078,
+     0.078
     ]
    },
-   "son_sinama": "2026-12-22T21:52Z"
+   "son_sinama": "2026-12-23T09:52Z"
   },
   {
    "id": "istasyon_sapmasi:LTDB",
@@ -128,14 +128,14 @@
    "ilk_goruldu": "2026-12-16T11:57Z",
    "durum": "aday",
    "sinama": {
-    "n": 6,
-    "etki_c": -1.467,
+    "n": 7,
+    "etki_c": -1.686,
     "ga95": [
-     -2.636,
-     -0.298
+     -2.763,
+     -0.608
     ]
    },
-   "son_sinama": "2026-12-22T21:52Z"
+   "son_sinama": "2026-12-23T09:52Z"
   }
  ],
  "elenen": []
