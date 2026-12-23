@@ -1,36 +1,36 @@
 # Ayaz çalışma raporu
 
-Üretildi: 2026-12-23T09:54Z
+Üretildi: 2026-12-23T21:54Z
 
 ## Kaynak sağlığı
 
 | Kaynak | Durum | Veri yaşı (sa) | 7 günde çalışma / hata |
 |---|---|---|---|
-| aifs | tamam | 0.0 | 29 / 0 |
-| bulten | tamam | 0.0 | 27 / 0 |
-| ens | tamam | 0.0 | 29 / 0 |
-| gefs | tamam | 0.0 | 29 / 0 |
-| kayit | tamam | 0.0 | 29 / 0 |
-| lst | tamam | 0.0 | 29 / 0 |
-| met | tamam | 0.0 | 29 / 0 |
-| metar | tamam | 0.0 | 29 / 4 |
-| synop | tamam | 0.0 | 28 / 0 |
-| ttb | tamam | 0.0 | 331 / 0 |
+| aifs | tamam | 0.0 | 21 / 0 |
+| bulten | tamam | 0.0 | 21 / 0 |
+| ens | tamam | 0.0 | 21 / 0 |
+| gefs | tamam | 0.0 | 21 / 0 |
+| kayit | tamam | 0.0 | 21 / 0 |
+| lst | tamam | 0.0 | 21 / 0 |
+| met | tamam | 0.0 | 21 / 0 |
+| metar | tamam | 0.0 | 21 / 4 |
+| synop | tamam | 0.0 | 21 / 0 |
+| ttb | tamam | 0.0 | 332 / 0 |
 
 ## Ölçüm
 
-- METAR: 4 istasyon, son 7 gecede 28 sayılan gece ölçümü
-- SYNOP: 7 istasyon, son 7 gecede 49 sayılan gece ölçümü
-- TTB: 6 istasyon, son 7 gecede 35 sayılan gece ölçümü
+- METAR: 4 istasyon, son 7 gecede 24 sayılan gece ölçümü
+- SYNOP: 7 istasyon, son 7 gecede 42 sayılan gece ölçümü
+- TTB: 6 istasyon, son 7 gecede 30 sayılan gece ölçümü
 
 | TTB istasyonu | Son ölçüm | Veri yaşı (sa) | Son 24 saatte saat | Teşhis |
 |---|---|---|---|---|
-| Ali Efendioğlu | 2026-12-23T12:00:01+03:00 | 0.9 | 24 | tamam |
-| Hacıbozan | 2026-12-23T12:00:15+03:00 | 0.9 | 13 | tamam |
-| Camilimanda | 2026-12-23T12:00:01+03:00 | 0.9 | 23 | tamam |
-| Deliminnet | 2026-12-23T12:00:15+03:00 | 0.9 | 24 | tamam |
-| Özlüce | 2026-12-23T12:00:09+03:00 | 0.9 | 24 | tamam |
-| Verimli İklim İstasyonu | 2026-12-23T12:00:01+03:00 | 0.9 | 24 | tamam |
+| Ali Efendioğlu | 2026-12-23T23:00:01+03:00 | 1.9 | 23 | tamam |
+| Hacıbozan | 2026-12-24T00:45:16+03:00 | 0.1 | 13 | tamam |
+| Camilimanda | 2026-12-23T23:00:01+03:00 | 1.9 | 23 | tamam |
+| Deliminnet | 2026-12-24T00:00:16+03:00 | 0.9 | 24 | tamam |
+| Özlüce | 2026-12-24T00:00:08+03:00 | 0.9 | 24 | tamam |
+| Verimli İklim İstasyonu | 2026-12-23T23:00:01+03:00 | 1.9 | 20 | tamam |
 
 ## Doğruluk (tahmin − ölçüm, °C)
 
