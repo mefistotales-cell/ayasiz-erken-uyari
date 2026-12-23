@@ -1,7 +1,7 @@
 {
  "surum": 1,
  "uretici": "ayaz",
- "uretim": "2026-12-23T04:22Z",
+ "uretim": "2026-12-23T04:52Z",
  "dosyalar": [
   {
    "yol": "durum.json",
@@ -17,8 +17,8 @@
    "tur": "durum",
    "sema": 1,
    "aciklama": "Kaynak başına son başarılı çalışma, gecikme",
-   "degisti": "2026-12-23T04:22Z",
-   "sha256": "7501097ecc890f798be2c38afa5fafe5fc5e13d45142b49bb3391c04ce376b59",
+   "degisti": "2026-12-23T04:52Z",
+   "sha256": "bbb69ca638ed91d3e8784bda8c03befb4231f99a50042692c2888901120a69c9",
    "boyut": 4319
   },
   {
@@ -89,9 +89,9 @@
    "tur": "olcum",
    "sema": 1,
    "aciklama": "TTB istasyonları gece en düşükleri",
-   "degisti": "2026-12-23T04:22Z",
-   "sha256": "95a78594843be8cf8ba2148ee16bc847bafe4ba5b1695b6d2c70b1a1043396cc",
-   "boyut": 17517
+   "degisti": "2026-12-23T04:52Z",
+   "sha256": "ea6822fc01361b486d08f6d788587de1ea1bad472012d7feb83d8d231985865f",
+   "boyut": 17519
   },
   {
    "yol": "dogrulama/ogrenme.json",
