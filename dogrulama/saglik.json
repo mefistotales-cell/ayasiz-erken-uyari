@@ -1,86 +1,89 @@
 {
- "denetim": "2026-12-24T21:30Z",
+ "denetim": "2026-12-24T21:53Z",
  "kaynaklar": {
   "aifs": {
-   "son_calisma": "2026-12-24T21:27Z",
-   "son_basarili": "2026-12-24T21:27Z",
+   "son_calisma": "2026-12-24T21:52Z",
+   "son_basarili": "2026-12-24T21:52Z",
    "son_hata": null,
    "calisma_7g": 21,
    "hata_7g": 0,
    "kosu": "2026-12-24T12Z",
-   "yas_saat": 0.1,
+   "yas_saat": 0.0,
    "durum": "tamam",
    "beklenen_en_uzun_aralik_saat": 14
   },
   "bulten": {
-   "son_calisma": "2026-12-24T21:27Z",
+   "son_calisma": "2026-12-24T21:52Z",
    "son_basarili": "2026-12-24T21:27Z",
-   "son_hata": null,
+   "son_hata": {
+    "zaman": "2026-12-24T21:52Z",
+    "hata": "RuntimeError: bülten çekilemedi: yok dosya okunamadı: HTTP Error 503: Backend.max_conn reached"
+   },
    "calisma_7g": 21,
-   "hata_7g": 0,
+   "hata_7g": 1,
    "kosu": null,
-   "yas_saat": 0.1,
-   "durum": "tamam",
+   "yas_saat": 0.4,
+   "durum": "hata_suruyor",
    "beklenen_en_uzun_aralik_saat": 14
   },
   "ens": {
-   "son_calisma": "2026-12-24T21:27Z",
-   "son_basarili": "2026-12-24T21:27Z",
+   "son_calisma": "2026-12-24T21:52Z",
+   "son_basarili": "2026-12-24T21:52Z",
    "son_hata": null,
    "calisma_7g": 21,
    "hata_7g": 0,
    "kosu": "2026-12-24T12Z",
-   "yas_saat": 0.1,
+   "yas_saat": 0.0,
    "durum": "tamam",
    "beklenen_en_uzun_aralik_saat": 14
   },
   "gefs": {
-   "son_calisma": "2026-12-24T21:27Z",
-   "son_basarili": "2026-12-24T21:27Z",
+   "son_calisma": "2026-12-24T21:52Z",
+   "son_basarili": "2026-12-24T21:52Z",
    "son_hata": null,
    "calisma_7g": 21,
    "hata_7g": 0,
    "kosu": "2026-12-24T12Z",
-   "yas_saat": 0.1,
+   "yas_saat": 0.0,
    "durum": "tamam",
    "beklenen_en_uzun_aralik_saat": 14
   },
   "kayit": {
-   "son_calisma": "2026-12-24T21:27Z",
-   "son_basarili": "2026-12-24T21:27Z",
+   "son_calisma": "2026-12-24T21:52Z",
+   "son_basarili": "2026-12-24T21:52Z",
    "son_hata": null,
    "calisma_7g": 21,
    "hata_7g": 0,
    "kosu": null,
-   "yas_saat": 0.1,
+   "yas_saat": 0.0,
    "durum": "tamam",
    "beklenen_en_uzun_aralik_saat": 14
   },
   "lst": {
-   "son_calisma": "2026-12-24T21:27Z",
-   "son_basarili": "2026-12-24T21:27Z",
+   "son_calisma": "2026-12-24T21:52Z",
+   "son_basarili": "2026-12-24T21:52Z",
    "son_hata": null,
    "calisma_7g": 21,
    "hata_7g": 0,
    "kosu": null,
-   "yas_saat": 0.1,
+   "yas_saat": 0.0,
    "durum": "tamam",
    "beklenen_en_uzun_aralik_saat": 14
   },
   "met": {
-   "son_calisma": "2026-12-24T21:27Z",
-   "son_basarili": "2026-12-24T21:27Z",
+   "son_calisma": "2026-12-24T21:52Z",
+   "son_basarili": "2026-12-24T21:52Z",
    "son_hata": null,
    "calisma_7g": 21,
    "hata_7g": 0,
    "kosu": null,
-   "yas_saat": 0.1,
+   "yas_saat": 0.0,
    "durum": "tamam",
    "beklenen_en_uzun_aralik_saat": 14
   },
   "metar": {
-   "son_calisma": "2026-12-24T21:27Z",
-   "son_basarili": "2026-12-24T21:27Z",
+   "son_calisma": "2026-12-24T21:52Z",
+   "son_basarili": "2026-12-24T21:52Z",
    "son_hata": {
     "zaman": "2026-12-22T00:24Z",
     "hata": "URLError: <urlopen error [Errno 101] Network is unreachable>"
@@ -88,34 +91,36 @@
    "calisma_7g": 21,
    "hata_7g": 4,
    "kosu": null,
-   "yas_saat": 0.1,
+   "yas_saat": 0.0,
    "durum": "tamam",
    "beklenen_en_uzun_aralik_saat": 14
   },
   "synop": {
-   "son_calisma": "2026-12-24T21:27Z",
-   "son_basarili": "2026-12-24T21:27Z",
+   "son_calisma": "2026-12-24T21:52Z",
+   "son_basarili": "2026-12-24T21:52Z",
    "son_hata": null,
    "calisma_7g": 21,
    "hata_7g": 0,
    "kosu": null,
-   "yas_saat": 0.1,
+   "yas_saat": 0.0,
    "durum": "tamam",
    "beklenen_en_uzun_aralik_saat": 14
   },
   "ttb": {
-   "son_calisma": "2026-12-24T21:22Z",
-   "son_basarili": "2026-12-24T21:22Z",
+   "son_calisma": "2026-12-24T21:52Z",
+   "son_basarili": "2026-12-24T21:52Z",
    "son_hata": null,
    "calisma_7g": 332,
    "hata_7g": 0,
    "kosu": null,
-   "yas_saat": 0.1,
+   "yas_saat": 0.0,
    "durum": "tamam",
    "beklenen_en_uzun_aralik_saat": 3
   }
  },
- "sorunlu": [],
+ "sorunlu": [
+  "bulten"
+ ],
  "hic_calismamis": [],
  "istasyonlar": {
   "TTB:00212B8D": {
@@ -132,15 +137,15 @@
    "durum": "tamam",
    "son_olcum": "2026-12-24T23:00:01+03:00",
    "son_24s_saat": 23,
-   "en_uzun_bosluk_saat": 1.4,
+   "en_uzun_bosluk_saat": 1.9,
    "sayilan_gece": 6,
    "gece": 7
   },
   "TTB:00204B79": {
    "ad": "Hacıbozan",
    "durum": "tamam",
-   "son_olcum": "2026-12-25T00:15:15+03:00",
-   "son_24s_saat": 10,
+   "son_olcum": "2026-12-25T00:45:15+03:00",
+   "son_24s_saat": 9,
    "en_uzun_bosluk_saat": 16.0,
    "sayilan_gece": 0,
    "gece": 7
@@ -149,8 +154,8 @@
    "ad": "Camilimanda",
    "durum": "tamam",
    "son_olcum": "2026-12-25T00:00:01+03:00",
-   "son_24s_saat": 22,
-   "en_uzun_bosluk_saat": 2.0,
+   "son_24s_saat": 24,
+   "en_uzun_bosluk_saat": 1.0,
    "sayilan_gece": 6,
    "gece": 7
   },
