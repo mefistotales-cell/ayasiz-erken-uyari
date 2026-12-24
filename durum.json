@@ -1,9 +1,9 @@
 {
- "calisma": "2026-12-24T21:52Z",
+ "calisma": "2026-12-24T22:22Z",
  "kaynaklar": {
   "met": {
    "durum": "tamam",
-   "sure_sn": 85,
+   "sure_sn": 90,
    "nokta": 46,
    "hata": 0
   },
@@ -27,24 +27,24 @@
   },
   "metar": {
    "durum": "tamam",
-   "sure_sn": 1,
+   "sure_sn": 12,
    "yeni_gece": 0
   },
   "synop": {
    "durum": "tamam",
    "sure_sn": 1,
-   "rapor": 426,
+   "rapor": 423,
    "yeni_gece": 0
   },
   "lst": {
    "durum": "tamam",
-   "sure_sn": 1,
+   "sure_sn": 2,
    "yeni_kayit": 0
   },
   "kayit": {
    "durum": "tamam",
    "sure_sn": 1,
-   "kayit": 6735,
+   "kayit": 6805,
    "eslesen": {
     "aifs": 610,
     "ens": 610,
@@ -55,7 +55,7 @@
   "bulten": {
    "durum": "hata",
    "sure_sn": 0,
-   "hata": "RuntimeError: bülten çekilemedi: yok dosya okunamadı: HTTP Error 503: Backend.max_conn reached"
+   "hata": "RuntimeError: bülten çekilemedi: yok manifest okunamadı: HTTP Error 503: Backend.max_conn reached"
   }
  }
 }
