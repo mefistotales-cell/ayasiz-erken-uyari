@@ -5,7 +5,7 @@
   "kaynak_turu": "olcum",
   "kullanim": "istasyonun ölçtüğü hava sıcaklığı, nem, yağış, rüzgâr, yaprak ıslaklığı, toprak nemi"
  },
- "guncelleme": "2026-12-24T06:52Z",
+ "guncelleme": "2026-12-24T07:23Z",
  "istasyonlar": {
   "00212B8D": {
    "ad": "Verimli İklim İstasyonu",
@@ -94,9 +94,9 @@
     "gozlem": 27
    },
    "2026-12-23": {
-    "en_dusuk_c": 4.44,
-    "saat": "07:00",
-    "gozlem": 26
+    "en_dusuk_c": 4.21,
+    "saat": "08:00",
+    "gozlem": 28
    }
   },
   "00204B2B": {
@@ -143,7 +143,7 @@
    "2026-12-23": {
     "en_dusuk_c": 3.92,
     "saat": "03:00",
-    "gozlem": 27
+    "gozlem": 30
    }
   },
   "00204B86": {
@@ -285,11 +285,11 @@
    "enlem": 36.885748,
    "boylam": 35.113156,
    "rakim_m": 8.6,
-   "zaman": "2026-12-24T08:00:01+03:00",
+   "zaman": "2026-12-24T09:00:01+03:00",
    "cihaz": "iMetos 3.3",
-   "sicaklik_c": 7.4,
+   "sicaklik_c": 15.1,
    "gun_en_dusuk_c": 4.4,
-   "nem_yuzde": 78.7,
+   "nem_yuzde": 44.5,
    "ruzgar_kmsa": 0.0,
    "yagis_1s_mm": 0.0,
    "yagis_bugun_mm": 0.0,
@@ -297,7 +297,7 @@
    "yagis_7g_mm": 0.0,
    "yaprak_islakligi_dk": 0.0,
    "toprak_kpa": 23.5,
-   "gunes_wm2": 103.0
+   "gunes_wm2": 310.0
   },
   "00204B2B": {
    "id": "00204B2B",
@@ -305,11 +305,11 @@
    "enlem": 36.865944,
    "boylam": 34.915024,
    "rakim_m": 23.6,
-   "zaman": "2026-12-24T08:00:01+03:00",
+   "zaman": "2026-12-24T10:00:01+03:00",
    "cihaz": "iMetos 3.3",
-   "sicaklik_c": 6.3,
+   "sicaklik_c": 12.7,
    "gun_en_dusuk_c": 3.9,
-   "nem_yuzde": 99.4,
+   "nem_yuzde": 70.9,
    "ruzgar_kmsa": 0.0,
    "yagis_1s_mm": 0.0,
    "yagis_bugun_mm": 0.0,
@@ -317,7 +317,7 @@
    "yagis_7g_mm": 0.2,
    "yaprak_islakligi_dk": 0.0,
    "toprak_kpa": 93.5,
-   "gunes_wm2": 24.0
+   "gunes_wm2": 53.0
   },
   "00204B79": {
    "id": "00204B79",
@@ -345,12 +345,12 @@
    "enlem": 37.004196,
    "boylam": 34.985256,
    "rakim_m": 70.4,
-   "zaman": "2026-12-24T08:00:01+03:00",
+   "zaman": "2026-12-24T10:00:01+03:00",
    "cihaz": "iMetos 3.3",
-   "sicaklik_c": 11.6,
+   "sicaklik_c": 15.7,
    "gun_en_dusuk_c": 8.3,
-   "nem_yuzde": 40.1,
-   "ruzgar_kmsa": 0.8,
+   "nem_yuzde": 32.3,
+   "ruzgar_kmsa": 0.9,
    "yagis_1s_mm": 0.0,
    "yagis_bugun_mm": 0.0,
    "yagis_48s_mm": 0.0,
@@ -365,11 +365,11 @@
    "enlem": 36.872009,
    "boylam": 34.84678,
    "rakim_m": 12.3,
-   "zaman": "2026-12-24T09:00:16+03:00",
+   "zaman": "2026-12-24T10:00:16+03:00",
    "cihaz": "iMetos 3.3",
-   "sicaklik_c": 5.6,
+   "sicaklik_c": 12.8,
    "gun_en_dusuk_c": 3.7,
-   "nem_yuzde": 99.0,
+   "nem_yuzde": 62.6,
    "ruzgar_kmsa": 0.0,
    "yagis_1s_mm": 0.0,
    "yagis_bugun_mm": 0.0,
@@ -377,7 +377,7 @@
    "yagis_7g_mm": 0.0,
    "yaprak_islakligi_dk": 0.0,
    "toprak_kpa": 15.0,
-   "gunes_wm2": 26.0
+   "gunes_wm2": 241.0
   },
   "00204D62": {
    "id": "00204D62",
@@ -387,9 +387,9 @@
    "rakim_m": 90.1,
    "zaman": "2026-12-24T09:00:08+03:00",
    "cihaz": "iMetos 3.3",
-   "sicaklik_c": 13.0,
+   "sicaklik_c": 17.1,
    "gun_en_dusuk_c": 10.7,
-   "nem_yuzde": 34.3,
+   "nem_yuzde": 27.7,
    "ruzgar_kmsa": 0.0,
    "yagis_1s_mm": 0.0,
    "yagis_bugun_mm": 0.0,
@@ -397,25 +397,25 @@
    "yagis_7g_mm": 0.0,
    "yaprak_islakligi_dk": 0.0,
    "toprak_kpa": 18.0,
-   "gunes_wm2": 62.0
+   "gunes_wm2": 180.0
   }
  },
  "sureklilik": {
   "00212B8D": {
    "ad": "Verimli İklim İstasyonu",
-   "son_olcum": "2026-12-24T08:00:01+03:00",
+   "son_olcum": "2026-12-24T09:00:01+03:00",
    "kesintiler": [],
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-15T22:00:00+03:00",
-   "seri_son_saat": "2026-12-24T07:00:00+03:00",
-   "son_olcum_yas_dk": 112,
-   "son_24s_saat": 22,
+   "seri_son_saat": "2026-12-24T09:00:00+03:00",
+   "son_olcum_yas_dk": 84,
+   "son_24s_saat": 23,
    "son_24s_en_uzun_bosluk_saat": 2.0,
    "kalite_isaretli_24s": 1,
    "geceler": {
     "2026-12-23": {
-     "okuma": 26,
-     "saat": 15,
+     "okuma": 28,
+     "saat": 16,
      "beklenen_saat": 16,
      "dilim": 4,
      "sayilir": true
@@ -467,19 +467,19 @@
   },
   "00204B2B": {
    "ad": "Ali Efendioğlu",
-   "son_olcum": "2026-12-24T08:00:01+03:00",
+   "son_olcum": "2026-12-24T10:00:01+03:00",
    "kesintiler": [],
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-15T20:00:00+03:00",
-   "seri_son_saat": "2026-12-24T06:00:00+03:00",
-   "son_olcum_yas_dk": 112,
-   "son_24s_saat": 23,
-   "son_24s_en_uzun_bosluk_saat": 1.9,
-   "kalite_isaretli_24s": 1,
+   "seri_son_saat": "2026-12-24T10:00:00+03:00",
+   "son_olcum_yas_dk": 24,
+   "son_24s_saat": 24,
+   "son_24s_en_uzun_bosluk_saat": 1.0,
+   "kalite_isaretli_24s": 0,
    "geceler": {
     "2026-12-23": {
-     "okuma": 27,
-     "saat": 15,
+     "okuma": 30,
+     "saat": 16,
      "beklenen_saat": 16,
      "dilim": 4,
      "sayilir": true
@@ -582,7 +582,7 @@
    "kesinti_sayisi": 9,
    "ilk_kayit": "2026-12-15T06:00:00+03:00",
    "seri_son_saat": "2026-12-24T08:00:00+03:00",
-   "son_olcum_yas_dk": 112,
+   "son_olcum_yas_dk": 144,
    "son_24s_saat": 12,
    "son_24s_en_uzun_bosluk_saat": 12.0,
    "kalite_isaretli_24s": 0,
@@ -641,14 +641,14 @@
   },
   "00204B86": {
    "ad": "Camilimanda",
-   "son_olcum": "2026-12-24T08:00:01+03:00",
+   "son_olcum": "2026-12-24T10:00:01+03:00",
    "kesintiler": [],
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-15T21:00:00+03:00",
    "seri_son_saat": "2026-12-24T08:00:00+03:00",
-   "son_olcum_yas_dk": 112,
+   "son_olcum_yas_dk": 24,
    "son_24s_saat": 23,
-   "son_24s_en_uzun_bosluk_saat": 1.9,
+   "son_24s_en_uzun_bosluk_saat": 2.0,
    "kalite_isaretli_24s": 0,
    "geceler": {
     "2026-12-23": {
@@ -705,12 +705,12 @@
   },
   "00204BA6": {
    "ad": "Deliminnet",
-   "son_olcum": "2026-12-24T09:00:16+03:00",
+   "son_olcum": "2026-12-24T10:00:16+03:00",
    "kesintiler": [],
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-15T22:00:00+03:00",
    "seri_son_saat": "2026-12-24T08:00:00+03:00",
-   "son_olcum_yas_dk": 52,
+   "son_olcum_yas_dk": 24,
    "son_24s_saat": 24,
    "son_24s_en_uzun_bosluk_saat": 1.0,
    "kalite_isaretli_24s": 1,
@@ -774,9 +774,9 @@
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-15T22:00:00+03:00",
    "seri_son_saat": "2026-12-24T09:00:00+03:00",
-   "son_olcum_yas_dk": 52,
-   "son_24s_saat": 24,
-   "son_24s_en_uzun_bosluk_saat": 1.0,
+   "son_olcum_yas_dk": 84,
+   "son_24s_saat": 23,
+   "son_24s_en_uzun_bosluk_saat": 1.4,
    "kalite_isaretli_24s": 0,
    "geceler": {
     "2026-12-23": {
@@ -834,17 +834,17 @@
  },
  "cihaz": {
   "00212B8D": {
-   "son_veri": "2026-12-24T08:00:01+03:00",
-   "son_haberlesme": "2026-12-24T08:00:59+03:00",
-   "pil_mv": 6619,
-   "panel_mv": 6897,
+   "son_veri": "2026-12-24T09:00:01+03:00",
+   "son_haberlesme": "2026-12-24T09:01:00+03:00",
+   "pil_mv": 6767,
+   "panel_mv": 9336,
    "teshis": "tamam"
   },
   "00204B2B": {
-   "son_veri": "2026-12-24T08:00:01+03:00",
-   "son_haberlesme": "2026-12-24T08:00:49+03:00",
-   "pil_mv": 6645,
-   "panel_mv": 6532,
+   "son_veri": "2026-12-24T10:00:01+03:00",
+   "son_haberlesme": "2026-12-24T10:00:50+03:00",
+   "pil_mv": 6753,
+   "panel_mv": 9130,
    "teshis": "tamam"
   },
   "00204B79": {
@@ -855,24 +855,24 @@
    "teshis": "tamam"
   },
   "00204B86": {
-   "son_veri": "2026-12-24T08:00:01+03:00",
-   "son_haberlesme": "2026-12-24T08:00:48+03:00",
-   "pil_mv": 6724,
-   "panel_mv": 8176,
+   "son_veri": "2026-12-24T10:00:01+03:00",
+   "son_haberlesme": "2026-12-24T10:00:49+03:00",
+   "pil_mv": 6747,
+   "panel_mv": 10166,
    "teshis": "tamam"
   },
   "00204BA6": {
-   "son_veri": "2026-12-24T09:00:16+03:00",
-   "son_haberlesme": "2026-12-24T09:02:06+03:00",
-   "pil_mv": 6582,
-   "panel_mv": 6868,
+   "son_veri": "2026-12-24T10:00:16+03:00",
+   "son_haberlesme": "2026-12-24T10:02:08+03:00",
+   "pil_mv": 6690,
+   "panel_mv": 7012,
    "teshis": "tamam"
   },
   "00204D62": {
    "son_veri": "2026-12-24T09:00:08+03:00",
    "son_haberlesme": "2026-12-24T09:04:30+03:00",
-   "pil_mv": 6847,
-   "panel_mv": 9725,
+   "pil_mv": 6841,
+   "panel_mv": 9964,
    "teshis": "tamam"
   }
  },
