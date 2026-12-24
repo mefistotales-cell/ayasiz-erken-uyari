@@ -1,5 +1,5 @@
 {
- "uretildi": "2026-12-24T09:56Z",
+ "uretildi": "2026-12-24T21:30Z",
  "kaynak_sagligi": {
   "aifs": {
    "durum": "tamam",
@@ -79,63 +79,63 @@
  "olcum": {
   "METAR": {
    "istasyon": 4,
-   "son_7_gece_olcum": 28,
+   "son_7_gece_olcum": 24,
    "en_yeni_gece": "2026-12-23"
   },
   "SYNOP": {
    "istasyon": 7,
-   "son_7_gece_olcum": 49,
+   "son_7_gece_olcum": 42,
    "en_yeni_gece": "2026-12-23"
   },
   "TTB": {
    "istasyon": 6,
-   "son_7_gece_olcum": 35,
+   "son_7_gece_olcum": 30,
    "istasyonlar": {
     "00204B2B": {
      "ad": "Ali Efendioğlu",
-     "son_olcum": "2026-12-24T11:00:01+03:00",
-     "veri_yasi_saat": 1.9,
+     "son_olcum": "2026-12-24T23:00:01+03:00",
+     "veri_yasi_saat": 1.4,
      "son_24s_saat": 23,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
     },
     "00204B79": {
      "ad": "Hacıbozan",
-     "son_olcum": "2026-12-24T08:00:15+03:00",
-     "veri_yasi_saat": 4.9,
-     "son_24s_saat": 9,
+     "son_olcum": "2026-12-25T00:15:15+03:00",
+     "veri_yasi_saat": 0.1,
+     "son_24s_saat": 10,
      "kesinti_sayisi": 10,
-     "teshis": "cihaz haberleşmiyor: enerji (pil, panel) ya da bağlantı kesintisi olası, yerinde bakım gerekir"
+     "teshis": "tamam"
     },
     "00204B86": {
      "ad": "Camilimanda",
-     "son_olcum": "2026-12-24T12:00:01+03:00",
-     "veri_yasi_saat": 0.9,
-     "son_24s_saat": 24,
+     "son_olcum": "2026-12-25T00:00:01+03:00",
+     "veri_yasi_saat": 0.4,
+     "son_24s_saat": 22,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
     },
     "00204BA6": {
      "ad": "Deliminnet",
-     "son_olcum": "2026-12-24T12:00:16+03:00",
-     "veri_yasi_saat": 0.9,
+     "son_olcum": "2026-12-25T00:00:16+03:00",
+     "veri_yasi_saat": 0.4,
      "son_24s_saat": 24,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
     },
     "00204D62": {
      "ad": "Özlüce",
-     "son_olcum": "2026-12-24T12:00:08+03:00",
-     "veri_yasi_saat": 0.9,
-     "son_24s_saat": 23,
+     "son_olcum": "2026-12-25T00:00:09+03:00",
+     "veri_yasi_saat": 0.4,
+     "son_24s_saat": 24,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
     },
     "00212B8D": {
      "ad": "Verimli İklim İstasyonu",
-     "son_olcum": "2026-12-24T11:00:01+03:00",
-     "veri_yasi_saat": 1.9,
-     "son_24s_saat": 21,
+     "son_olcum": "2026-12-24T23:00:01+03:00",
+     "veri_yasi_saat": 1.4,
+     "son_24s_saat": 20,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
     }
@@ -168,7 +168,7 @@
   ]
  },
  "kayit": {
-  "toplam": 6343,
+  "toplam": 6665,
   "olcumlu": 4208,
   "pencere_oncesi_olcumlu": 3684
  },
@@ -279,7 +279,7 @@
   "don_olayi": 10,
   "ayaz_olayi": 28,
   "gereken_don_olayi": 30,
-  "bekleyen_gece": 5,
+  "bekleyen_gece": 6,
   "kural": "yalnız gece penceresinden önce alınmış ENS tahmini ile o gecenin ölçümü eşleşir"
  },
  "ogrenme": {
