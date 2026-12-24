@@ -1,6 +1,6 @@
 {
  "aciklama": "Ayaz'ın kendi verisinden ürettiği ve yeni, bağımsız veriyle sınadığı bulgular. Tutmayan silinir. Yayındaki tahmine kendiliğinden uygulanmaz.",
- "guncellendi": "2026-12-23T21:52Z",
+ "guncellendi": "2026-12-24T09:52Z",
  "sayilar": {
   "dogrulandi": 0,
   "aday": 5,
@@ -31,7 +31,7 @@
      0.581
     ]
    },
-   "son_sinama": "2026-12-23T21:52Z"
+   "son_sinama": "2026-12-24T09:52Z"
   },
   {
    "id": "duzeltme_adayi:soguk_ayri",
@@ -57,7 +57,7 @@
      -0.084
     ]
    },
-   "son_sinama": "2026-12-23T21:52Z"
+   "son_sinama": "2026-12-24T09:52Z"
   },
   {
    "id": "istasyon_sapmasi:LTAF",
@@ -76,14 +76,14 @@
    "ilk_goruldu": "2026-12-16T11:57Z",
    "durum": "aday",
    "sinama": {
-    "n": 7,
-    "etki_c": -1.557,
+    "n": 8,
+    "etki_c": -1.6,
     "ga95": [
-     -2.158,
-     -0.956
+     -2.127,
+     -1.073
     ]
    },
-   "son_sinama": "2026-12-23T21:52Z"
+   "son_sinama": "2026-12-24T09:52Z"
   },
   {
    "id": "istasyon_sapmasi:LTDA",
@@ -102,14 +102,14 @@
    "ilk_goruldu": "2026-12-16T11:57Z",
    "durum": "aday",
    "sinama": {
-    "n": 7,
-    "etki_c": -2.0,
+    "n": 8,
+    "etki_c": -1.962,
     "ga95": [
-     -4.078,
-     0.078
+     -3.764,
+     -0.161
     ]
    },
-   "son_sinama": "2026-12-23T21:52Z"
+   "son_sinama": "2026-12-24T09:52Z"
   },
   {
    "id": "istasyon_sapmasi:LTDB",
@@ -128,14 +128,14 @@
    "ilk_goruldu": "2026-12-16T11:57Z",
    "durum": "aday",
    "sinama": {
-    "n": 7,
-    "etki_c": -1.686,
+    "n": 8,
+    "etki_c": -1.712,
     "ga95": [
-     -2.763,
-     -0.608
+     -2.647,
+     -0.778
     ]
    },
-   "son_sinama": "2026-12-23T21:52Z"
+   "son_sinama": "2026-12-24T09:52Z"
   }
  ],
  "elenen": []
