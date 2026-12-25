@@ -1,36 +1,36 @@
 # Ayaz çalışma raporu
 
-Üretildi: 2026-12-25T09:53Z
+Üretildi: 2026-12-25T21:35Z
 
 ## Kaynak sağlığı
 
 | Kaynak | Durum | Veri yaşı (sa) | 7 günde çalışma / hata |
 |---|---|---|---|
-| aifs | tamam | 0.0 | 22 / 0 |
-| bulten | tamam | 0.0 | 22 / 2 |
-| ens | tamam | 0.0 | 22 / 0 |
-| gefs | tamam | 0.0 | 22 / 0 |
-| kayit | tamam | 0.0 | 22 / 0 |
-| lst | tamam | 0.0 | 22 / 0 |
-| met | tamam | 0.0 | 22 / 0 |
-| metar | tamam | 0.0 | 22 / 4 |
-| synop | tamam | 0.0 | 22 / 0 |
-| ttb | tamam | 0.0 | 332 / 0 |
+| aifs | tamam | 0.1 | 23 / 0 |
+| bulten | tamam | 0.1 | 23 / 2 |
+| ens | tamam | 0.1 | 23 / 0 |
+| gefs | tamam | 0.1 | 23 / 0 |
+| kayit | tamam | 0.1 | 23 / 0 |
+| lst | tamam | 0.1 | 23 / 0 |
+| met | tamam | 0.1 | 23 / 0 |
+| metar | tamam | 0.1 | 23 / 4 |
+| synop | tamam | 0.1 | 23 / 0 |
+| ttb | tamam | 0.2 | 332 / 0 |
 
 ## Ölçüm
 
-- METAR: 4 istasyon, son 7 gecede 28 sayılan gece ölçümü
-- SYNOP: 7 istasyon, son 7 gecede 49 sayılan gece ölçümü
-- TTB: 6 istasyon, son 7 gecede 35 sayılan gece ölçümü
+- METAR: 4 istasyon, son 7 gecede 24 sayılan gece ölçümü
+- SYNOP: 7 istasyon, son 7 gecede 42 sayılan gece ölçümü
+- TTB: 6 istasyon, son 7 gecede 30 sayılan gece ölçümü
 
 | TTB istasyonu | Son ölçüm | Veri yaşı (sa) | Son 24 saatte saat | Teşhis |
 |---|---|---|---|---|
-| Ali Efendioğlu | 2026-12-25T12:00:01+03:00 | 0.9 | 24 | tamam |
-| Hacıbozan | 2026-12-25T08:30:16+03:00 | 4.4 | 9 | cihaz haberleşmiyor: enerji (pil, panel) ya da bağlantı kesintisi olası, yerinde bakım gerekir |
-| Camilimanda | 2026-12-25T11:00:02+03:00 | 1.9 | 23 | tamam |
-| Deliminnet | 2026-12-25T12:00:15+03:00 | 0.9 | 24 | tamam |
-| Özlüce | 2026-12-25T12:00:09+03:00 | 0.9 | 24 | tamam |
-| Verimli İklim İstasyonu | 2026-12-25T11:00:01+03:00 | 1.9 | 23 | tamam |
+| Ali Efendioğlu | 2026-12-26T00:00:01+03:00 | 0.4 | 24 | tamam |
+| Hacıbozan | 2026-12-26T00:15:15+03:00 | 0.1 | 10 | tamam |
+| Camilimanda | 2026-12-26T00:00:01+03:00 | 0.4 | 24 | tamam |
+| Deliminnet | 2026-12-26T00:00:16+03:00 | 0.4 | 24 | tamam |
+| Özlüce | 2026-12-26T00:00:09+03:00 | 0.4 | 24 | tamam |
+| Verimli İklim İstasyonu | 2026-12-25T23:00:01+03:00 | 1.4 | 21 | tamam |
 
 ## Doğruluk (tahmin − ölçüm, °C)
 
