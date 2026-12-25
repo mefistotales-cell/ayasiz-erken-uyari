@@ -1,6 +1,6 @@
 # Ayaz çalışma raporu
 
-Üretildi: 2026-12-25T09:24Z
+Üretildi: 2026-12-25T09:53Z
 
 ## Kaynak sağlığı
 
@@ -25,12 +25,12 @@
 
 | TTB istasyonu | Son ölçüm | Veri yaşı (sa) | Son 24 saatte saat | Teşhis |
 |---|---|---|---|---|
-| Ali Efendioğlu | 2026-12-25T12:00:01+03:00 | 0.4 | 24 | tamam |
-| Hacıbozan | 2026-12-25T08:30:16+03:00 | 3.9 | 9 | cihaz haberleşmiyor: enerji (pil, panel) ya da bağlantı kesintisi olası, yerinde bakım gerekir |
-| Camilimanda | 2026-12-25T11:00:02+03:00 | 1.4 | 23 | tamam |
-| Deliminnet | 2026-12-25T12:00:15+03:00 | 0.4 | 24 | tamam |
-| Özlüce | 2026-12-25T12:00:09+03:00 | 0.4 | 24 | tamam |
-| Verimli İklim İstasyonu | 2026-12-25T11:00:01+03:00 | 1.4 | 23 | tamam |
+| Ali Efendioğlu | 2026-12-25T12:00:01+03:00 | 0.9 | 24 | tamam |
+| Hacıbozan | 2026-12-25T08:30:16+03:00 | 4.4 | 9 | cihaz haberleşmiyor: enerji (pil, panel) ya da bağlantı kesintisi olası, yerinde bakım gerekir |
+| Camilimanda | 2026-12-25T11:00:02+03:00 | 1.9 | 23 | tamam |
+| Deliminnet | 2026-12-25T12:00:15+03:00 | 0.9 | 24 | tamam |
+| Özlüce | 2026-12-25T12:00:09+03:00 | 0.9 | 24 | tamam |
+| Verimli İklim İstasyonu | 2026-12-25T11:00:01+03:00 | 1.9 | 23 | tamam |
 
 ## Doğruluk (tahmin − ölçüm, °C)
 
