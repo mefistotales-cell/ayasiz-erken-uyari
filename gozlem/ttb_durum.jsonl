@@ -418,3 +418,4 @@
 {"calisma": "2026-12-25T04:52Z", "kaynaklar": {"ttb": {"durum": "tamam", "gece": 47, "istasyon": 6, "olcum_gelmeyen": [], "sayfada_olcumlu": 6, "seri": {"hata": [], "okunan": [], "yeni_saat": 0}, "sure_sn": 3, "yeni_kayit": 1}}}
 {"calisma": "2026-12-25T05:22Z", "kaynaklar": {"ttb": {"durum": "tamam", "gece": 47, "istasyon": 6, "olcum_gelmeyen": [], "sayfada_olcumlu": 6, "seri": {"hata": [], "okunan": ["00204B86", "00204B79"], "yeni_saat": 8}, "sure_sn": 7, "yeni_kayit": 6}}}
 {"calisma": "2026-12-25T05:52Z", "kaynaklar": {"ttb": {"durum": "tamam", "gece": 47, "istasyon": 6, "olcum_gelmeyen": [], "sayfada_olcumlu": 6, "seri": {"hata": [], "okunan": [], "yeni_saat": 0}, "sure_sn": 2, "yeni_kayit": 1}}}
+{"calisma": "2026-12-25T06:22Z", "kaynaklar": {"ttb": {"durum": "tamam", "gece": 47, "istasyon": 6, "olcum_gelmeyen": [], "sayfada_olcumlu": 6, "seri": {"hata": [], "okunan": ["00204B86"], "yeni_saat": 2}, "sure_sn": 5, "yeni_kayit": 1}}}
