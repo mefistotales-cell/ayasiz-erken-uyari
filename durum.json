@@ -1,40 +1,43 @@
 {
- "calisma": "2026-12-24T22:22Z",
+ "calisma": "2026-12-25T09:22Z",
  "kaynaklar": {
   "met": {
    "durum": "tamam",
-   "sure_sn": 90,
+   "sure_sn": 74,
    "nokta": 46,
    "hata": 0
   },
   "ens": {
    "durum": "tamam",
-   "sure_sn": 0,
-   "kosu": "2026-12-24T12Z",
-   "yeni": false
+   "sure_sn": 29,
+   "kosu": "2026-12-25T00Z",
+   "yeni": true,
+   "gece": 5
   },
   "aifs": {
    "durum": "tamam",
-   "sure_sn": 0,
-   "kosu": "2026-12-24T12Z",
-   "yeni": false
+   "sure_sn": 18,
+   "kosu": "2026-12-25T00Z",
+   "yeni": true,
+   "gece": 5
   },
   "gefs": {
    "durum": "tamam",
-   "sure_sn": 0,
-   "kosu": "2026-12-24T12Z",
-   "yeni": false
+   "sure_sn": 14,
+   "kosu": "2026-12-25T00Z",
+   "yeni": true,
+   "gece": 5
   },
   "metar": {
    "durum": "tamam",
-   "sure_sn": 12,
-   "yeni_gece": 0
+   "sure_sn": 2,
+   "yeni_gece": 4
   },
   "synop": {
    "durum": "tamam",
    "sure_sn": 1,
-   "rapor": 423,
-   "yeni_gece": 0
+   "rapor": 425,
+   "yeni_gece": 7
   },
   "lst": {
    "durum": "tamam",
@@ -44,18 +47,19 @@
   "kayit": {
    "durum": "tamam",
    "sure_sn": 1,
-   "kayit": 6805,
+   "kayit": 7085,
    "eslesen": {
-    "aifs": 610,
-    "ens": 610,
-    "gefs": 764,
-    "met": 1230
+    "aifs": 720,
+    "ens": 720,
+    "gefs": 885,
+    "met": 1384
    }
   },
   "bulten": {
-   "durum": "hata",
+   "durum": "tamam",
    "sure_sn": 0,
-   "hata": "RuntimeError: bülten çekilemedi: yok manifest okunamadı: HTTP Error 503: Backend.max_conn reached"
+   "yeni": true,
+   "satir": 175
   }
  }
 }

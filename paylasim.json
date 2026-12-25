@@ -1,51 +1,51 @@
 {
  "surum": 1,
  "uretici": "ayaz",
- "uretim": "2026-12-25T09:22Z",
+ "uretim": "2026-12-25T09:24Z",
  "dosyalar": [
   {
    "yol": "durum.json",
    "tur": "durum",
    "sema": 1,
    "aciklama": "Son toplama çalışması, kaynak başına sonuç",
-   "degisti": "2026-12-24T22:24Z",
-   "sha256": "fd450805fa9ac92da48758865601d0220161bb59d5bd01645a7db51f62c5f5ec",
-   "boyut": 1010
+   "degisti": "2026-12-25T09:24Z",
+   "sha256": "08adf69efc03e7f802adb28787d54bb8c81b0a29c2bbf56d65936b80cc01029e",
+   "boyut": 971
   },
   {
    "yol": "dogrulama/saglik.json",
    "tur": "durum",
    "sema": 1,
    "aciklama": "Kaynak başına son başarılı çalışma, gecikme",
-   "degisti": "2026-12-25T09:22Z",
-   "sha256": "b9809e4777cc88d9109b44da93828e0c71e4af87cd679f1310be70690351fd17",
-   "boyut": 4530
+   "degisti": "2026-12-25T09:24Z",
+   "sha256": "3b05e0562fe71e4c8647ec38075f0066502a06ea54ffd0f225ca705e11479a5d",
+   "boyut": 4501
   },
   {
    "yol": "dogrulama/ozet.json",
    "tur": "dogrulama",
    "sema": 1,
    "aciklama": "Tahmin-gerçekleşme ölçütleri",
-   "degisti": "2026-12-24T22:24Z",
-   "sha256": "c3cfb26fa05b3e53b590a75809f8ee7f9daf05c644b6481c43ebc2e3d1324f87",
-   "boyut": 253988
+   "degisti": "2026-12-25T09:24Z",
+   "sha256": "fc8887e70ab9946552ab43ebddc608d0e827b88571e77157e910a6443a4fc07a",
+   "boyut": 254105
   },
   {
    "yol": "dogrulama/istasyon_kalite.json",
    "tur": "olcum",
    "sema": 1,
    "aciklama": "İstasyon sınıfları (A/B/C/yeni)",
-   "degisti": "2026-12-24T22:24Z",
-   "sha256": "3c25ffe19aa2b947309185b110332a63daba81ab5ae9b78b172f2588b1899f19",
-   "boyut": 3701
+   "degisti": "2026-12-25T09:24Z",
+   "sha256": "6e12ab150b4f373f2cd3595236ec7e3e7ce6144762c64c13781f993c0e9e4cc6",
+   "boyut": 3674
   },
   {
    "yol": "dogrulama/mikroklima.json",
    "tur": "dogrulama",
    "sema": 1,
    "aciklama": "İstasyon-model yerel farkları",
-   "degisti": "2026-12-24T22:24Z",
-   "sha256": "3ad2744dbb0e4bc12f7257c131b54fee057e7abfb86f33f84d23fc846aacf6e8",
+   "degisti": "2026-12-25T09:24Z",
+   "sha256": "fe8bfbb915b40aa6acc0a30ede1e2a3fee137bc79591747c5d8ab8f1dfe4ce8a",
    "boyut": 2520
   },
   {
@@ -53,8 +53,8 @@
    "tur": "dogrulama",
    "sema": 1,
    "aciklama": "Kurala göre dönemli uzun test",
-   "degisti": "2026-12-24T22:24Z",
-   "sha256": "305c41bb5080babb8968c5395f3229339660730857ee117781bb1b5020ca9e82",
+   "degisti": "2026-12-25T09:24Z",
+   "sha256": "6a600dbc7075a4a5754f450cfb2abf867a8dcbc59e0eb2ae8623255eb1ba8d2f",
    "boyut": 8870
   },
   {
@@ -62,27 +62,27 @@
    "tur": "dogrulama",
    "sema": 1,
    "aciklama": "Her çalışmanın raporu: kaynak sağlığı, veri yaşı, ölçüm sayısı, hata, kaynak başına doğruluk",
-   "degisti": "2026-12-24T22:24Z",
-   "sha256": "27440ca0d5ec86fa9ac8c4a3755df3a9b1286be8f52ee92f0ece108a26b04278",
-   "boyut": 5411
+   "degisti": "2026-12-25T09:24Z",
+   "sha256": "75b84afd66fab2de40282dd00caf49c3b17249c18bf4febdda8f35a5a3a5d80e",
+   "boyut": 5500
   },
   {
    "yol": "gozlem/metar_gece.json",
    "tur": "olcum",
    "sema": 1,
    "aciklama": "METAR gece en düşükleri (türetilmiş)",
-   "degisti": "2026-12-24T09:56Z",
-   "sha256": "5085e6cc3117eb6514f598aab6dd49265b3d1a1b3ad0dcdaa59bdb0cfff60748",
-   "boyut": 4587
+   "degisti": "2026-12-25T09:24Z",
+   "sha256": "542ae40b2e9053c5eec7c1ef864b2571f76aec5714a68d6dda577b4a4456f0b5",
+   "boyut": 4932
   },
   {
    "yol": "gozlem/synop_gece.json",
    "tur": "olcum",
    "sema": 1,
    "aciklama": "MGM SYNOP gece en düşükleri (türetilmiş; ham rapor yok)",
-   "degisti": "2026-12-24T09:56Z",
-   "sha256": "5fb86b7de2ba0aa888e5787d15062858ecb7cdcb37d924a9d9a9c041bfabbe59",
-   "boyut": 6313
+   "degisti": "2026-12-25T09:24Z",
+   "sha256": "54d552edd08a08d734be461a4f8c0985dc5ce1962729fc82891c148ecc53e87c",
+   "boyut": 6921
   },
   {
    "yol": "gozlem/ttb_gece.json",
@@ -98,18 +98,18 @@
    "tur": "dogrulama",
    "sema": 1,
    "aciklama": "Sürekli öğrenme: gölge adaylar ve kararları",
-   "degisti": "2026-12-24T22:24Z",
-   "sha256": "92f3887ade73ca05874d7d9ac7e192a51ec1ba60a4560eb69efb8544f72f9f21",
-   "boyut": 3653
+   "degisti": "2026-12-25T09:24Z",
+   "sha256": "7fd08acda1e1f9d343605a0f778f5807650a28b99da9cffb520e9eb0a4502476",
+   "boyut": 3654
   },
   {
    "yol": "dogrulama/bilgi.json",
    "tur": "dogrulama",
    "sema": 1,
    "aciklama": "Bilgi bankası: yeni veriyle sınanan bulgular",
-   "degisti": "2026-12-24T22:24Z",
-   "sha256": "48aaeca4e0910189be3471093de7c0668c8f72a81f690a34d88500f65238a78c",
-   "boyut": 3138
+   "degisti": "2026-12-25T09:24Z",
+   "sha256": "318346065674fde46e2e2eddc50bf658dbf67525184dad34e957afac85667776",
+   "boyut": 3139
   },
   {
    "yol": "uydu/lst_gece.jsonl",
@@ -123,7 +123,7 @@
  ],
  "saglik": {
   "aifs": "tamam",
-  "bulten": "hata_suruyor",
+  "bulten": "tamam",
   "ens": "tamam",
   "gefs": "tamam",
   "kayit": "tamam",

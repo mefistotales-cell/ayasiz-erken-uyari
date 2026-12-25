@@ -6,8 +6,8 @@
    "ad": "Adana Havalimanı",
    "il": "Adana",
    "tum_geceler": {
-    "n": 8,
-    "ortalama_c": -1.6
+    "n": 9,
+    "ortalama_c": -1.72
    },
    "soguk_geceler": {
     "n": 3,
@@ -18,8 +18,8 @@
    "ad": "İncirlik",
    "il": "Adana",
    "tum_geceler": {
-    "n": 8,
-    "ortalama_c": -0.52
+    "n": 9,
+    "ortalama_c": 0.01
    },
    "soguk_geceler": {
     "n": 3,
@@ -30,8 +30,8 @@
    "ad": "Hatay Havalimanı",
    "il": "Hatay",
    "tum_geceler": {
-    "n": 8,
-    "ortalama_c": -1.96
+    "n": 9,
+    "ortalama_c": -1.63
    },
    "soguk_geceler": {
     "n": 7,
@@ -42,8 +42,8 @@
    "ad": "Çukurova Havalimanı (Tarsus)",
    "il": "Mersin",
    "tum_geceler": {
-    "n": 8,
-    "ortalama_c": -1.71
+    "n": 9,
+    "ortalama_c": -1.83
    },
    "soguk_geceler": {
     "n": 3,
@@ -54,8 +54,8 @@
    "ad": "Anamur (MGM)",
    "il": "Mersin",
    "tum_geceler": {
-    "n": 7,
-    "ortalama_c": 0.16
+    "n": 8,
+    "ortalama_c": 0.43
    },
    "soguk_geceler": {
     "n": 0
@@ -65,8 +65,8 @@
    "ad": "Silifke (MGM)",
    "il": "Mersin",
    "tum_geceler": {
-    "n": 7,
-    "ortalama_c": 1.74
+    "n": 8,
+    "ortalama_c": 1.38
    },
    "soguk_geceler": {
     "n": 2,
@@ -77,8 +77,8 @@
    "ad": "Mersin (MGM)",
    "il": "Mersin",
    "tum_geceler": {
-    "n": 7,
-    "ortalama_c": 0.46
+    "n": 8,
+    "ortalama_c": 0.86
    },
    "soguk_geceler": {
     "n": 1,
@@ -89,8 +89,8 @@
    "ad": "Osmaniye (MGM)",
    "il": "Osmaniye",
    "tum_geceler": {
-    "n": 7,
-    "ortalama_c": -2.24
+    "n": 8,
+    "ortalama_c": -1.79
    },
    "soguk_geceler": {
     "n": 5,
@@ -101,8 +101,8 @@
    "ad": "İskenderun (MGM)",
    "il": "Hatay",
    "tum_geceler": {
-    "n": 7,
-    "ortalama_c": 3.75
+    "n": 8,
+    "ortalama_c": 4.21
    },
    "soguk_geceler": {
     "n": 1,
@@ -114,8 +114,8 @@
    "il": "Mersin",
    "ilce": "Tarsus",
    "tum_geceler": {
-    "n": 8,
-    "ortalama_c": -4.34
+    "n": 9,
+    "ortalama_c": -4.23
    },
    "soguk_geceler": {
     "n": 2,
@@ -127,8 +127,8 @@
    "il": "Mersin",
    "ilce": "Tarsus",
    "tum_geceler": {
-    "n": 8,
-    "ortalama_c": -0.45
+    "n": 9,
+    "ortalama_c": -0.19
    },
    "soguk_geceler": {
     "n": 2,
@@ -137,6 +137,6 @@
   }
  },
  "cift_farki": {},
- "guncellendi": "2026-12-24T22:22Z",
+ "guncellendi": "2026-12-25T09:22Z",
  "geriye_donuk": "veri/dogrulama/mikroklima.json (main dalı; iki kış, havalimanları)"
 }

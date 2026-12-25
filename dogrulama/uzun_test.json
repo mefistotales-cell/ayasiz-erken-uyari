@@ -53,16 +53,16 @@
  "donemler": {
   "06e58db66cf6": {
    "ilk_gece": "2026-12-16",
-   "son_gece": "2026-12-23",
+   "son_gece": "2026-12-24",
    "yururlukte": true,
    "don_le_0": {
-    "n": 83,
+    "n": 94,
     "olay": 10,
     "uyari": 4,
     "yakalanan": 1,
     "kacan": 9,
     "yanlis_alarm": 3,
-    "dogru_sessiz": 70,
+    "dogru_sessiz": 81,
     "yakalama_orani": 0.1,
     "yakalama_ga95": [
      0.02,
@@ -81,13 +81,13 @@
     "bos_gece_alarm_orani": 0.04
    },
    "ayaz_le_2": {
-    "n": 83,
+    "n": 94,
     "olay": 28,
     "uyari": 23,
     "yakalanan": 20,
     "kacan": 8,
     "yanlis_alarm": 3,
-    "dogru_sessiz": 52,
+    "dogru_sessiz": 63,
     "yakalama_orani": 0.71,
     "yakalama_ga95": [
      0.53,
@@ -108,13 +108,13 @@
    "oncu_gun": {
     "0": {
      "don_le_0": {
-      "n": 83,
+      "n": 94,
       "olay": 10,
       "uyari": 4,
       "yakalanan": 1,
       "kacan": 9,
       "yanlis_alarm": 3,
-      "dogru_sessiz": 70,
+      "dogru_sessiz": 81,
       "yakalama_orani": 0.1,
       "yakalama_ga95": [
        0.02,
@@ -133,13 +133,13 @@
       "bos_gece_alarm_orani": 0.04
      },
      "ayaz_le_2": {
-      "n": 83,
+      "n": 94,
       "olay": 28,
       "uyari": 23,
       "yakalanan": 20,
       "kacan": 8,
       "yanlis_alarm": 3,
-      "dogru_sessiz": 52,
+      "dogru_sessiz": 63,
       "yakalama_orani": 0.71,
       "yakalama_ga95": [
        0.53,
@@ -162,13 +162,13 @@
    "aylar": {
     "2026-12": {
      "don_le_0": {
-      "n": 83,
+      "n": 94,
       "olay": 10,
       "uyari": 4,
       "yakalanan": 1,
       "kacan": 9,
       "yanlis_alarm": 3,
-      "dogru_sessiz": 70,
+      "dogru_sessiz": 81,
       "yakalama_orani": 0.1,
       "yakalama_ga95": [
        0.02,
@@ -187,13 +187,13 @@
       "bos_gece_alarm_orani": 0.04
      },
      "ayaz_le_2": {
-      "n": 83,
+      "n": 94,
       "olay": 28,
       "uyari": 23,
       "yakalanan": 20,
       "kacan": 8,
       "yanlis_alarm": 3,
-      "dogru_sessiz": 52,
+      "dogru_sessiz": 63,
       "yakalama_orani": 0.71,
       "yakalama_ga95": [
        0.53,
@@ -224,11 +224,11 @@
   }
  },
  "ilerleme": {
-  "sinanan_gece": 83,
+  "sinanan_gece": 94,
   "don_olayi": 10,
   "ayaz_olayi": 28,
   "gereken_don_olayi": 30,
-  "bekleyen_gece": 6,
+  "bekleyen_gece": 5,
   "kural": "yalnız gece penceresinden önce alınmış ENS tahmini ile o gecenin ölçümü eşleşir"
  },
  "komsu_il": {
@@ -286,16 +286,16 @@
   "donemler": {
    "06e58db66cf6": {
     "ilk_gece": "2026-12-17",
-    "son_gece": "2026-12-23",
+    "son_gece": "2026-12-24",
     "yururlukte": true,
     "don_le_0": {
-     "n": 14,
+     "n": 16,
      "olay": 13,
      "uyari": 13,
      "yakalanan": 13,
      "kacan": 0,
      "yanlis_alarm": 0,
-     "dogru_sessiz": 1,
+     "dogru_sessiz": 3,
      "yakalama_orani": 1.0,
      "yakalama_ga95": [
       0.77,
@@ -314,13 +314,13 @@
      "bos_gece_alarm_orani": 0.0
     },
     "ayaz_le_2": {
-     "n": 14,
+     "n": 16,
      "olay": 14,
-     "uyari": 14,
+     "uyari": 15,
      "yakalanan": 14,
      "kacan": 0,
-     "yanlis_alarm": 0,
-     "dogru_sessiz": 0,
+     "yanlis_alarm": 1,
+     "dogru_sessiz": 1,
      "yakalama_orani": 1.0,
      "yakalama_ga95": [
       0.78,
@@ -331,23 +331,23 @@
       0.0,
       0.22
      ],
-     "yanlis_alarm_orani": 0.0,
+     "yanlis_alarm_orani": 0.07,
      "yanlis_alarm_ga95": [
-      0.0,
-      0.22
+      0.01,
+      0.3
      ],
-     "bos_gece_alarm_orani": null
+     "bos_gece_alarm_orani": 0.5
     },
     "oncu_gun": {
      "0": {
       "don_le_0": {
-       "n": 14,
+       "n": 16,
        "olay": 13,
        "uyari": 13,
        "yakalanan": 13,
        "kacan": 0,
        "yanlis_alarm": 0,
-       "dogru_sessiz": 1,
+       "dogru_sessiz": 3,
        "yakalama_orani": 1.0,
        "yakalama_ga95": [
         0.77,
@@ -366,13 +366,13 @@
        "bos_gece_alarm_orani": 0.0
       },
       "ayaz_le_2": {
-       "n": 14,
+       "n": 16,
        "olay": 14,
-       "uyari": 14,
+       "uyari": 15,
        "yakalanan": 14,
        "kacan": 0,
-       "yanlis_alarm": 0,
-       "dogru_sessiz": 0,
+       "yanlis_alarm": 1,
+       "dogru_sessiz": 1,
        "yakalama_orani": 1.0,
        "yakalama_ga95": [
         0.78,
@@ -383,25 +383,25 @@
         0.0,
         0.22
        ],
-       "yanlis_alarm_orani": 0.0,
+       "yanlis_alarm_orani": 0.07,
        "yanlis_alarm_ga95": [
-        0.0,
-        0.22
+        0.01,
+        0.3
        ],
-       "bos_gece_alarm_orani": null
+       "bos_gece_alarm_orani": 0.5
       }
      }
     },
     "aylar": {
      "2026-12": {
       "don_le_0": {
-       "n": 14,
+       "n": 16,
        "olay": 13,
        "uyari": 13,
        "yakalanan": 13,
        "kacan": 0,
        "yanlis_alarm": 0,
-       "dogru_sessiz": 1,
+       "dogru_sessiz": 3,
        "yakalama_orani": 1.0,
        "yakalama_ga95": [
         0.77,
@@ -420,13 +420,13 @@
        "bos_gece_alarm_orani": 0.0
       },
       "ayaz_le_2": {
-       "n": 14,
+       "n": 16,
        "olay": 14,
-       "uyari": 14,
+       "uyari": 15,
        "yakalanan": 14,
        "kacan": 0,
-       "yanlis_alarm": 0,
-       "dogru_sessiz": 0,
+       "yanlis_alarm": 1,
+       "dogru_sessiz": 1,
        "yakalama_orani": 1.0,
        "yakalama_ga95": [
         0.78,
@@ -437,12 +437,12 @@
         0.0,
         0.22
        ],
-       "yanlis_alarm_orani": 0.0,
+       "yanlis_alarm_orani": 0.07,
        "yanlis_alarm_ga95": [
-        0.0,
-        0.22
+        0.01,
+        0.3
        ],
-       "bos_gece_alarm_orani": null
+       "bos_gece_alarm_orani": 0.5
       }
      }
     },
@@ -457,11 +457,11 @@
    }
   },
   "ilerleme": {
-   "sinanan_gece": 14,
+   "sinanan_gece": 16,
    "don_olayi": 13,
    "ayaz_olayi": 14,
    "gereken_don_olayi": 30,
-   "bekleyen_gece": 6,
+   "bekleyen_gece": 5,
    "kural": "yalnız gece penceresinden önce alınmış ENS tahmini ile o gecenin ölçümü eşleşir"
   },
   "istasyonlar": [
@@ -469,5 +469,5 @@
    "SYN:17248"
   ]
  },
- "guncellendi": "2026-12-24T22:22Z"
+ "guncellendi": "2026-12-25T09:22Z"
 }
