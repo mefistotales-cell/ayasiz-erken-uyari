@@ -1,21 +1,21 @@
 # Ayaz çalışma raporu
 
-Üretildi: 2026-12-25T21:35Z
+Üretildi: 2026-12-25T21:53Z
 
 ## Kaynak sağlığı
 
 | Kaynak | Durum | Veri yaşı (sa) | 7 günde çalışma / hata |
 |---|---|---|---|
-| aifs | tamam | 0.1 | 23 / 0 |
-| bulten | tamam | 0.1 | 23 / 2 |
-| ens | tamam | 0.1 | 23 / 0 |
-| gefs | tamam | 0.1 | 23 / 0 |
-| kayit | tamam | 0.1 | 23 / 0 |
-| lst | tamam | 0.1 | 23 / 0 |
-| met | tamam | 0.1 | 23 / 0 |
-| metar | tamam | 0.1 | 23 / 4 |
-| synop | tamam | 0.1 | 23 / 0 |
-| ttb | tamam | 0.2 | 332 / 0 |
+| aifs | tamam | 0.0 | 23 / 0 |
+| bulten | tamam | 0.0 | 23 / 2 |
+| ens | tamam | 0.0 | 23 / 0 |
+| gefs | tamam | 0.0 | 23 / 0 |
+| kayit | tamam | 0.0 | 23 / 0 |
+| lst | tamam | 0.0 | 23 / 0 |
+| met | tamam | 0.0 | 23 / 0 |
+| metar | tamam | 0.0 | 23 / 4 |
+| synop | tamam | 0.0 | 23 / 0 |
+| ttb | tamam | 0.0 | 332 / 0 |
 
 ## Ölçüm
 
@@ -25,12 +25,12 @@
 
 | TTB istasyonu | Son ölçüm | Veri yaşı (sa) | Son 24 saatte saat | Teşhis |
 |---|---|---|---|---|
-| Ali Efendioğlu | 2026-12-26T00:00:01+03:00 | 0.4 | 24 | tamam |
-| Hacıbozan | 2026-12-26T00:15:15+03:00 | 0.1 | 10 | tamam |
-| Camilimanda | 2026-12-26T00:00:01+03:00 | 0.4 | 24 | tamam |
-| Deliminnet | 2026-12-26T00:00:16+03:00 | 0.4 | 24 | tamam |
-| Özlüce | 2026-12-26T00:00:09+03:00 | 0.4 | 24 | tamam |
-| Verimli İklim İstasyonu | 2026-12-25T23:00:01+03:00 | 1.4 | 21 | tamam |
+| Ali Efendioğlu | 2026-12-26T00:00:01+03:00 | 0.9 | 24 | tamam |
+| Hacıbozan | 2026-12-26T00:45:16+03:00 | 0.1 | 9 | tamam |
+| Camilimanda | 2026-12-26T00:00:01+03:00 | 0.9 | 24 | tamam |
+| Deliminnet | 2026-12-26T00:00:16+03:00 | 0.9 | 24 | tamam |
+| Özlüce | 2026-12-26T00:00:09+03:00 | 0.9 | 24 | tamam |
+| Verimli İklim İstasyonu | 2026-12-25T23:00:01+03:00 | 1.9 | 21 | tamam |
 
 ## Doğruluk (tahmin − ölçüm, °C)
 

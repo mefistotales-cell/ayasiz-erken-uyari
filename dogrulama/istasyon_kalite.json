@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-25T21:31Z",
+ "guncellendi": "2026-12-25T21:52Z",
  "standart": {
   "okuma": {
    "aralik_c": [
@@ -29,7 +29,7 @@
    "sayilir_gece": 6,
    "olasi_gece": 7,
    "oran": 0.86,
-   "son_olcum_yas_saat": 15.5,
+   "son_olcum_yas_saat": 15.9,
    "sinif": "A"
   },
   "LTDB": {
@@ -37,7 +37,7 @@
    "sayilir_gece": 6,
    "olasi_gece": 7,
    "oran": 0.86,
-   "son_olcum_yas_saat": 15.5,
+   "son_olcum_yas_saat": 15.9,
    "sinif": "A"
   },
   "LTAF": {
@@ -45,7 +45,7 @@
    "sayilir_gece": 6,
    "olasi_gece": 7,
    "oran": 0.86,
-   "son_olcum_yas_saat": 15.5,
+   "son_olcum_yas_saat": 15.9,
    "sinif": "A"
   },
   "LTDA": {
@@ -53,7 +53,7 @@
    "sayilir_gece": 6,
    "olasi_gece": 7,
    "oran": 0.86,
-   "son_olcum_yas_saat": 15.5,
+   "son_olcum_yas_saat": 15.9,
    "sinif": "A"
   },
   "SYN:17320": {
@@ -61,7 +61,7 @@
    "sayilir_gece": 6,
    "olasi_gece": 7,
    "oran": 0.86,
-   "son_olcum_yas_saat": 15.5,
+   "son_olcum_yas_saat": 15.9,
    "sinif": "A"
   },
   "SYN:17330": {
@@ -69,7 +69,7 @@
    "sayilir_gece": 6,
    "olasi_gece": 7,
    "oran": 0.86,
-   "son_olcum_yas_saat": 15.5,
+   "son_olcum_yas_saat": 15.9,
    "sinif": "A"
   },
   "SYN:17340": {
@@ -77,7 +77,7 @@
    "sayilir_gece": 6,
    "olasi_gece": 7,
    "oran": 0.86,
-   "son_olcum_yas_saat": 15.5,
+   "son_olcum_yas_saat": 15.9,
    "sinif": "A"
   },
   "SYN:17355": {
@@ -85,7 +85,7 @@
    "sayilir_gece": 6,
    "olasi_gece": 7,
    "oran": 0.86,
-   "son_olcum_yas_saat": 15.5,
+   "son_olcum_yas_saat": 15.9,
    "sinif": "A"
   },
   "SYN:17370": {
@@ -93,7 +93,7 @@
    "sayilir_gece": 6,
    "olasi_gece": 7,
    "oran": 0.86,
-   "son_olcum_yas_saat": 15.5,
+   "son_olcum_yas_saat": 15.9,
    "sinif": "A"
   },
   "SYN:17246": {
@@ -101,7 +101,7 @@
    "sayilir_gece": 6,
    "olasi_gece": 7,
    "oran": 0.86,
-   "son_olcum_yas_saat": 15.5,
+   "son_olcum_yas_saat": 15.9,
    "sinif": "A"
   },
   "SYN:17248": {
@@ -109,7 +109,7 @@
    "sayilir_gece": 6,
    "olasi_gece": 7,
    "oran": 0.86,
-   "son_olcum_yas_saat": 15.5,
+   "son_olcum_yas_saat": 15.9,
    "sinif": "A"
   },
   "TTB:00212B8D": {
@@ -118,7 +118,7 @@
    "sayilir_gece": 6,
    "olasi_gece": 7,
    "oran": 0.86,
-   "son_olcum_yas_saat": 1.5,
+   "son_olcum_yas_saat": 1.9,
    "kalite_isaretli_24s": 0,
    "sinif": "A"
   },
@@ -128,7 +128,7 @@
    "sayilir_gece": 6,
    "olasi_gece": 7,
    "oran": 0.86,
-   "son_olcum_yas_saat": 0.5,
+   "son_olcum_yas_saat": 0.9,
    "kalite_isaretli_24s": 0,
    "sinif": "A"
   },
@@ -138,7 +138,7 @@
    "sayilir_gece": 0,
    "olasi_gece": 7,
    "oran": 0.0,
-   "son_olcum_yas_saat": 0.3,
+   "son_olcum_yas_saat": 0.1,
    "kalite_isaretli_24s": 0,
    "sinif": "C"
   },
@@ -148,7 +148,7 @@
    "sayilir_gece": 6,
    "olasi_gece": 7,
    "oran": 0.86,
-   "son_olcum_yas_saat": 0.5,
+   "son_olcum_yas_saat": 0.9,
    "kalite_isaretli_24s": 0,
    "sinif": "A"
   },
@@ -158,7 +158,7 @@
    "sayilir_gece": 6,
    "olasi_gece": 7,
    "oran": 0.86,
-   "son_olcum_yas_saat": 0.5,
+   "son_olcum_yas_saat": 0.9,
    "kalite_isaretli_24s": 0,
    "sinif": "A"
   },
@@ -168,7 +168,7 @@
    "sayilir_gece": 6,
    "olasi_gece": 7,
    "oran": 0.86,
-   "son_olcum_yas_saat": 0.5,
+   "son_olcum_yas_saat": 0.9,
    "kalite_isaretli_24s": 0,
    "sinif": "A"
   }
