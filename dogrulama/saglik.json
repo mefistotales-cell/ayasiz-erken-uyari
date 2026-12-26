@@ -1,20 +1,20 @@
 {
- "denetim": "2026-12-25T21:53Z",
+ "denetim": "2026-12-26T09:55Z",
  "kaynaklar": {
   "aifs": {
-   "son_calisma": "2026-12-25T21:52Z",
-   "son_basarili": "2026-12-25T21:52Z",
+   "son_calisma": "2026-12-26T09:52Z",
+   "son_basarili": "2026-12-26T09:52Z",
    "son_hata": null,
    "calisma_7g": 23,
    "hata_7g": 0,
-   "kosu": "2026-12-25T12Z",
-   "yas_saat": 0.0,
+   "kosu": "2026-12-26T00Z",
+   "yas_saat": 0.1,
    "durum": "tamam",
    "beklenen_en_uzun_aralik_saat": 14
   },
   "bulten": {
-   "son_calisma": "2026-12-25T21:52Z",
-   "son_basarili": "2026-12-25T21:52Z",
+   "son_calisma": "2026-12-26T09:52Z",
+   "son_basarili": "2026-12-26T09:52Z",
    "son_hata": {
     "zaman": "2026-12-24T22:22Z",
     "hata": "RuntimeError: bülten çekilemedi: yok manifest okunamadı: HTTP Error 503: Backend.max_conn reached"
@@ -22,68 +22,68 @@
    "calisma_7g": 23,
    "hata_7g": 2,
    "kosu": null,
-   "yas_saat": 0.0,
+   "yas_saat": 0.1,
    "durum": "tamam",
    "beklenen_en_uzun_aralik_saat": 14
   },
   "ens": {
-   "son_calisma": "2026-12-25T21:52Z",
-   "son_basarili": "2026-12-25T21:52Z",
+   "son_calisma": "2026-12-26T09:52Z",
+   "son_basarili": "2026-12-26T09:52Z",
    "son_hata": null,
    "calisma_7g": 23,
    "hata_7g": 0,
-   "kosu": "2026-12-25T12Z",
-   "yas_saat": 0.0,
+   "kosu": "2026-12-26T00Z",
+   "yas_saat": 0.1,
    "durum": "tamam",
    "beklenen_en_uzun_aralik_saat": 14
   },
   "gefs": {
-   "son_calisma": "2026-12-25T21:52Z",
-   "son_basarili": "2026-12-25T21:52Z",
+   "son_calisma": "2026-12-26T09:52Z",
+   "son_basarili": "2026-12-26T09:52Z",
    "son_hata": null,
    "calisma_7g": 23,
    "hata_7g": 0,
-   "kosu": "2026-12-25T12Z",
-   "yas_saat": 0.0,
+   "kosu": "2026-12-26T00Z",
+   "yas_saat": 0.1,
    "durum": "tamam",
    "beklenen_en_uzun_aralik_saat": 14
   },
   "kayit": {
-   "son_calisma": "2026-12-25T21:52Z",
-   "son_basarili": "2026-12-25T21:52Z",
+   "son_calisma": "2026-12-26T09:52Z",
+   "son_basarili": "2026-12-26T09:52Z",
    "son_hata": null,
    "calisma_7g": 23,
    "hata_7g": 0,
    "kosu": null,
-   "yas_saat": 0.0,
+   "yas_saat": 0.1,
    "durum": "tamam",
    "beklenen_en_uzun_aralik_saat": 14
   },
   "lst": {
-   "son_calisma": "2026-12-25T21:52Z",
-   "son_basarili": "2026-12-25T21:52Z",
+   "son_calisma": "2026-12-26T09:52Z",
+   "son_basarili": "2026-12-26T09:52Z",
    "son_hata": null,
    "calisma_7g": 23,
    "hata_7g": 0,
    "kosu": null,
-   "yas_saat": 0.0,
+   "yas_saat": 0.1,
    "durum": "tamam",
    "beklenen_en_uzun_aralik_saat": 14
   },
   "met": {
-   "son_calisma": "2026-12-25T21:52Z",
-   "son_basarili": "2026-12-25T21:52Z",
+   "son_calisma": "2026-12-26T09:52Z",
+   "son_basarili": "2026-12-26T09:52Z",
    "son_hata": null,
    "calisma_7g": 23,
    "hata_7g": 0,
    "kosu": null,
-   "yas_saat": 0.0,
+   "yas_saat": 0.1,
    "durum": "tamam",
    "beklenen_en_uzun_aralik_saat": 14
   },
   "metar": {
-   "son_calisma": "2026-12-25T21:52Z",
-   "son_basarili": "2026-12-25T21:52Z",
+   "son_calisma": "2026-12-26T09:52Z",
+   "son_basarili": "2026-12-26T09:52Z",
    "son_hata": {
     "zaman": "2026-12-22T00:24Z",
     "hata": "URLError: <urlopen error [Errno 101] Network is unreachable>"
@@ -91,29 +91,29 @@
    "calisma_7g": 23,
    "hata_7g": 4,
    "kosu": null,
-   "yas_saat": 0.0,
+   "yas_saat": 0.1,
    "durum": "tamam",
    "beklenen_en_uzun_aralik_saat": 14
   },
   "synop": {
-   "son_calisma": "2026-12-25T21:52Z",
-   "son_basarili": "2026-12-25T21:52Z",
+   "son_calisma": "2026-12-26T09:52Z",
+   "son_basarili": "2026-12-26T09:52Z",
    "son_hata": null,
    "calisma_7g": 23,
    "hata_7g": 0,
    "kosu": null,
-   "yas_saat": 0.0,
+   "yas_saat": 0.1,
    "durum": "tamam",
    "beklenen_en_uzun_aralik_saat": 14
   },
   "ttb": {
-   "son_calisma": "2026-12-25T21:52Z",
-   "son_basarili": "2026-12-25T21:52Z",
+   "son_calisma": "2026-12-26T09:52Z",
+   "son_basarili": "2026-12-26T09:52Z",
    "son_hata": null,
    "calisma_7g": 332,
    "hata_7g": 0,
    "kosu": null,
-   "yas_saat": 0.0,
+   "yas_saat": 0.1,
    "durum": "tamam",
    "beklenen_en_uzun_aralik_saat": 3
   }
@@ -124,58 +124,60 @@
   "TTB:00212B8D": {
    "ad": "Verimli İklim İstasyonu",
    "durum": "tamam",
-   "son_olcum": "2026-12-25T23:00:01+03:00",
-   "son_24s_saat": 21,
-   "en_uzun_bosluk_saat": 2.0,
-   "sayilan_gece": 6,
+   "son_olcum": "2026-12-26T12:00:01+03:00",
+   "son_24s_saat": 24,
+   "en_uzun_bosluk_saat": 1.0,
+   "sayilan_gece": 7,
    "gece": 7
   },
   "TTB:00204B2B": {
    "ad": "Ali Efendioğlu",
    "durum": "tamam",
-   "son_olcum": "2026-12-26T00:00:01+03:00",
+   "son_olcum": "2026-12-26T12:00:01+03:00",
    "son_24s_saat": 24,
    "en_uzun_bosluk_saat": 1.0,
-   "sayilan_gece": 6,
+   "sayilan_gece": 7,
    "gece": 7
   },
   "TTB:00204B79": {
    "ad": "Hacıbozan",
-   "durum": "tamam",
-   "son_olcum": "2026-12-26T00:45:16+03:00",
-   "son_24s_saat": 9,
-   "en_uzun_bosluk_saat": 15.5,
+   "durum": "ölçüm gelmiyor",
+   "son_olcum": "2026-12-26T09:15:15+03:00",
+   "son_24s_saat": 10,
+   "en_uzun_bosluk_saat": 11.1,
    "sayilan_gece": 0,
    "gece": 7
   },
   "TTB:00204B86": {
    "ad": "Camilimanda",
    "durum": "tamam",
-   "son_olcum": "2026-12-26T00:00:01+03:00",
-   "son_24s_saat": 24,
-   "en_uzun_bosluk_saat": 1.0,
-   "sayilan_gece": 6,
+   "son_olcum": "2026-12-26T12:00:01+03:00",
+   "son_24s_saat": 23,
+   "en_uzun_bosluk_saat": 2.0,
+   "sayilan_gece": 7,
    "gece": 7
   },
   "TTB:00204BA6": {
    "ad": "Deliminnet",
    "durum": "tamam",
-   "son_olcum": "2026-12-26T00:00:16+03:00",
+   "son_olcum": "2026-12-26T12:00:16+03:00",
    "son_24s_saat": 24,
    "en_uzun_bosluk_saat": 1.0,
-   "sayilan_gece": 6,
+   "sayilan_gece": 7,
    "gece": 7
   },
   "TTB:00204D62": {
    "ad": "Özlüce",
    "durum": "tamam",
-   "son_olcum": "2026-12-26T00:00:09+03:00",
+   "son_olcum": "2026-12-26T12:00:09+03:00",
    "son_24s_saat": 24,
    "en_uzun_bosluk_saat": 1.0,
-   "sayilan_gece": 6,
+   "sayilan_gece": 7,
    "gece": 7
   }
  },
- "olcum_gelmeyen_istasyon": [],
+ "olcum_gelmeyen_istasyon": [
+  "TTB:00204B79"
+ ],
  "aciklama": "son_basarili: kaynağın hatasız bittiği son çalışma (UTC). gecikmis: beklenen aralıkta başarılı çalışma yok (zamanlanmış çalışma atlanmış olabilir). hata_suruyor: son çalışma hatalı. eski_kosu: toplama başarılı ama model koşusu eski."
 }
