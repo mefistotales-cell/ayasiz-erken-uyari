@@ -1,5 +1,5 @@
 {
- "uretildi": "2026-12-26T21:56Z",
+ "uretildi": "2026-12-27T09:55Z",
  "kaynak_sagligi": {
   "aifs": {
    "durum": "tamam",
@@ -82,37 +82,37 @@
  "olcum": {
   "METAR": {
    "istasyon": 4,
-   "son_7_gece_olcum": 24,
-   "en_yeni_gece": "2026-12-25"
+   "son_7_gece_olcum": 28,
+   "en_yeni_gece": "2026-12-26"
   },
   "SYNOP": {
    "istasyon": 7,
-   "son_7_gece_olcum": 42,
-   "en_yeni_gece": "2026-12-25"
+   "son_7_gece_olcum": 43,
+   "en_yeni_gece": "2026-12-26"
   },
   "TTB": {
    "istasyon": 6,
-   "son_7_gece_olcum": 30,
+   "son_7_gece_olcum": 35,
    "istasyonlar": {
     "00204B2B": {
      "ad": "Ali Efendioğlu",
-     "son_olcum": "2026-12-26T23:00:01+03:00",
-     "veri_yasi_saat": 1.9,
+     "son_olcum": "2026-12-27T12:00:01+03:00",
+     "veri_yasi_saat": 0.9,
      "son_24s_saat": 23,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
     },
     "00204B79": {
      "ad": "Hacıbozan",
-     "son_olcum": "2026-12-27T00:45:15+03:00",
-     "veri_yasi_saat": 0.1,
-     "son_24s_saat": 10,
-     "kesinti_sayisi": 12,
-     "teshis": "tamam"
+     "son_olcum": "2026-12-27T08:30:16+03:00",
+     "veri_yasi_saat": 4.4,
+     "son_24s_saat": 9,
+     "kesinti_sayisi": 13,
+     "teshis": "cihaz haberleşmiyor: enerji (pil, panel) ya da bağlantı kesintisi olası, yerinde bakım gerekir"
     },
     "00204B86": {
      "ad": "Camilimanda",
-     "son_olcum": "2026-12-27T00:00:01+03:00",
+     "son_olcum": "2026-12-27T12:00:01+03:00",
      "veri_yasi_saat": 0.9,
      "son_24s_saat": 24,
      "kesinti_sayisi": 0,
@@ -120,7 +120,7 @@
     },
     "00204BA6": {
      "ad": "Deliminnet",
-     "son_olcum": "2026-12-27T00:00:16+03:00",
+     "son_olcum": "2026-12-27T12:00:16+03:00",
      "veri_yasi_saat": 0.9,
      "son_24s_saat": 24,
      "kesinti_sayisi": 0,
@@ -128,17 +128,17 @@
     },
     "00204D62": {
      "ad": "Özlüce",
-     "son_olcum": "2026-12-26T23:00:09+03:00",
-     "veri_yasi_saat": 1.9,
-     "son_24s_saat": 23,
+     "son_olcum": "2026-12-27T12:00:09+03:00",
+     "veri_yasi_saat": 0.9,
+     "son_24s_saat": 24,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
     },
     "00212B8D": {
      "ad": "Verimli İklim İstasyonu",
-     "son_olcum": "2026-12-26T23:00:01+03:00",
-     "veri_yasi_saat": 1.9,
-     "son_24s_saat": 21,
+     "son_olcum": "2026-12-27T12:32:02+03:00",
+     "veri_yasi_saat": 0.3,
+     "son_24s_saat": 23,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
     }
@@ -171,116 +171,116 @@
   ]
  },
  "kayit": {
-  "toplam": 8122,
-  "olcumlu": 5547,
-  "pencere_oncesi_olcumlu": 4880
+  "toplam": 8402,
+  "olcumlu": 5883,
+  "pencere_oncesi_olcumlu": 5188
  },
  "dogruluk": {
   "tum_eslesmeler": {
    "ECMWF AIFS": {
-    "n": 105,
-    "sapma_c": 0.73,
-    "omh_c": 2.46
+    "n": 111,
+    "sapma_c": 0.79,
+    "omh_c": 2.44
    },
    "ECMWF ENS": {
-    "n": 105,
-    "sapma_c": 0.17,
-    "omh_c": 2.22
+    "n": 111,
+    "sapma_c": 0.19,
+    "omh_c": 2.19
    },
    "NOAA GEFS": {
-    "n": 110,
-    "sapma_c": 0.99,
-    "omh_c": 2.87
+    "n": 116,
+    "sapma_c": 0.93,
+    "omh_c": 2.84
    },
    "MET Norway": {
-    "n": 110,
-    "sapma_c": -0.01,
-    "omh_c": 2.21
+    "n": 116,
+    "sapma_c": 0.02,
+    "omh_c": 2.18
    }
   },
   "ortak_geceler": {
-   "istasyon_gece": 105,
+   "istasyon_gece": 111,
    "kaynaklar": {
     "ECMWF AIFS": {
-     "n": 105,
-     "sapma_c": 0.73,
-     "omh_c": 2.46
+     "n": 111,
+     "sapma_c": 0.79,
+     "omh_c": 2.44
     },
     "ECMWF ENS": {
-     "n": 105,
-     "sapma_c": 0.17,
-     "omh_c": 2.22
+     "n": 111,
+     "sapma_c": 0.19,
+     "omh_c": 2.19
     },
     "NOAA GEFS": {
-     "n": 105,
-     "sapma_c": 1.2,
-     "omh_c": 2.85
+     "n": 111,
+     "sapma_c": 1.12,
+     "omh_c": 2.81
     },
     "MET Norway": {
-     "n": 105,
-     "sapma_c": 0.1,
-     "omh_c": 2.19
+     "n": 111,
+     "sapma_c": 0.12,
+     "omh_c": 2.16
     }
    }
   },
-  "eslesen_kayit": 430,
-  "gece_sayisi": 10
+  "eslesen_kayit": 454,
+  "gece_sayisi": 11
  },
  "dogruluk_komsu_il": {
   "tum_eslesmeler": {
    "ECMWF AIFS": {
-    "n": 18,
-    "sapma_c": 1.91,
-    "omh_c": 2.18
+    "n": 19,
+    "sapma_c": 1.8,
+    "omh_c": 2.07
    },
    "ECMWF ENS": {
-    "n": 18,
-    "sapma_c": 1.37,
+    "n": 19,
+    "sapma_c": 1.16,
     "omh_c": 2.58
    },
    "NOAA GEFS": {
-    "n": 18,
-    "sapma_c": 2.73,
-    "omh_c": 3.42
+    "n": 19,
+    "sapma_c": 2.46,
+    "omh_c": 3.36
    },
    "MET Norway": {
-    "n": 20,
-    "sapma_c": 1.21,
-    "omh_c": 2.45
+    "n": 21,
+    "sapma_c": 1.01,
+    "omh_c": 2.47
    }
   },
   "ortak_geceler": {
-   "istasyon_gece": 18,
+   "istasyon_gece": 19,
    "kaynaklar": {
     "ECMWF AIFS": {
-     "n": 18,
-     "sapma_c": 1.91,
-     "omh_c": 2.18
+     "n": 19,
+     "sapma_c": 1.8,
+     "omh_c": 2.07
     },
     "ECMWF ENS": {
-     "n": 18,
-     "sapma_c": 1.37,
+     "n": 19,
+     "sapma_c": 1.16,
      "omh_c": 2.58
     },
     "NOAA GEFS": {
-     "n": 18,
-     "sapma_c": 2.73,
-     "omh_c": 3.42
+     "n": 19,
+     "sapma_c": 2.46,
+     "omh_c": 3.36
     },
     "MET Norway": {
-     "n": 18,
-     "sapma_c": 1.53,
-     "omh_c": 2.54
+     "n": 19,
+     "sapma_c": 1.29,
+     "omh_c": 2.56
     }
    }
   },
-  "eslesen_kayit": 74,
-  "gece_sayisi": 10
+  "eslesen_kayit": 78,
+  "gece_sayisi": 11
  },
  "canli_test": {
-  "sinanan_gece": 105,
+  "sinanan_gece": 111,
   "don_olayi": 10,
-  "ayaz_olayi": 28,
+  "ayaz_olayi": 29,
   "gereken_don_olayi": 30,
   "bekleyen_gece": 6,
   "kural": "yalnız gece penceresinden önce alınmış ENS tahmini ile o gecenin ölçümü eşleşir"
