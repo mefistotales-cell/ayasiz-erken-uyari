@@ -1,16 +1,16 @@
 {
- "uretildi": "2026-12-27T21:26Z",
+ "uretildi": "2026-12-27T21:53Z",
  "kaynak_sagligi": {
   "aifs": {
    "durum": "tamam",
-   "veri_yasi_saat": 0.1,
+   "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
    "calisma_7g": 23
   },
   "bulten": {
    "durum": "tamam",
-   "veri_yasi_saat": 0.1,
+   "veri_yasi_saat": 0.0,
    "son_hata": {
     "zaman": "2026-12-24T22:22Z",
     "hata": "RuntimeError: bülten çekilemedi: yok manifest okunamadı: HTTP Error 503: Backend.max_conn reached"
@@ -20,42 +20,42 @@
   },
   "ens": {
    "durum": "tamam",
-   "veri_yasi_saat": 0.1,
+   "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
    "calisma_7g": 23
   },
   "gefs": {
    "durum": "tamam",
-   "veri_yasi_saat": 0.1,
+   "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
    "calisma_7g": 23
   },
   "kayit": {
    "durum": "tamam",
-   "veri_yasi_saat": 0.1,
+   "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
    "calisma_7g": 23
   },
   "lst": {
    "durum": "tamam",
-   "veri_yasi_saat": 0.1,
+   "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
    "calisma_7g": 23
   },
   "met": {
    "durum": "tamam",
-   "veri_yasi_saat": 0.1,
+   "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
    "calisma_7g": 23
   },
   "metar": {
    "durum": "tamam",
-   "veri_yasi_saat": 0.1,
+   "veri_yasi_saat": 0.0,
    "son_hata": {
     "zaman": "2026-12-22T00:24Z",
     "hata": "URLError: <urlopen error [Errno 101] Network is unreachable>"
@@ -65,17 +65,17 @@
   },
   "synop": {
    "durum": "tamam",
-   "veri_yasi_saat": 0.1,
+   "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
    "calisma_7g": 23
   },
   "ttb": {
    "durum": "tamam",
-   "veri_yasi_saat": 0.1,
+   "veri_yasi_saat": 0.5,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 334
+   "calisma_7g": 333
   }
  },
  "hata_toplam_7g": 6,
@@ -171,7 +171,7 @@
   ]
  },
  "kayit": {
-  "toplam": 8692,
+  "toplam": 8762,
   "olcumlu": 5883,
   "pencere_oncesi_olcumlu": 5188
  },
