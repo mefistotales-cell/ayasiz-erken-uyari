@@ -1,6 +1,6 @@
 # Ayaz çalışma raporu
 
-Üretildi: 2026-12-27T09:55Z
+Üretildi: 2026-12-27T21:26Z
 
 ## Kaynak sağlığı
 
@@ -15,22 +15,22 @@
 | met | tamam | 0.1 | 23 / 0 |
 | metar | tamam | 0.1 | 23 / 4 |
 | synop | tamam | 0.1 | 23 / 0 |
-| ttb | tamam | 0.1 | 332 / 0 |
+| ttb | tamam | 0.1 | 334 / 0 |
 
 ## Ölçüm
 
-- METAR: 4 istasyon, son 7 gecede 28 sayılan gece ölçümü
-- SYNOP: 7 istasyon, son 7 gecede 43 sayılan gece ölçümü
-- TTB: 6 istasyon, son 7 gecede 35 sayılan gece ölçümü
+- METAR: 4 istasyon, son 7 gecede 24 sayılan gece ölçümü
+- SYNOP: 7 istasyon, son 7 gecede 36 sayılan gece ölçümü
+- TTB: 6 istasyon, son 7 gecede 30 sayılan gece ölçümü
 
 | TTB istasyonu | Son ölçüm | Veri yaşı (sa) | Son 24 saatte saat | Teşhis |
 |---|---|---|---|---|
-| Ali Efendioğlu | 2026-12-27T12:00:01+03:00 | 0.9 | 23 | tamam |
-| Hacıbozan | 2026-12-27T08:30:16+03:00 | 4.4 | 9 | cihaz haberleşmiyor: enerji (pil, panel) ya da bağlantı kesintisi olası, yerinde bakım gerekir |
-| Camilimanda | 2026-12-27T12:00:01+03:00 | 0.9 | 24 | tamam |
-| Deliminnet | 2026-12-27T12:00:16+03:00 | 0.9 | 24 | tamam |
-| Özlüce | 2026-12-27T12:00:09+03:00 | 0.9 | 24 | tamam |
-| Verimli İklim İstasyonu | 2026-12-27T12:32:02+03:00 | 0.3 | 23 | tamam |
+| Ali Efendioğlu | 2026-12-27T23:00:01+03:00 | 1.4 | 23 | tamam |
+| Hacıbozan | 2026-12-28T00:15:15+03:00 | 0.1 | 10 | tamam |
+| Camilimanda | 2026-12-28T00:00:01+03:00 | 0.4 | 23 | tamam |
+| Deliminnet | 2026-12-28T00:00:15+03:00 | 0.4 | 24 | tamam |
+| Özlüce | 2026-12-28T00:00:09+03:00 | 0.4 | 24 | tamam |
+| Verimli İklim İstasyonu | 2026-12-27T23:00:01+03:00 | 1.4 | 21 | tamam |
 
 ## Doğruluk (tahmin − ölçüm, °C)
 
