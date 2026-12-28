@@ -1,5 +1,5 @@
 {
- "uretildi": "2026-12-28T21:24Z",
+ "uretildi": "2026-12-28T21:53Z",
  "kaynak_sagligi": {
   "aifs": {
    "durum": "tamam",
@@ -60,7 +60,7 @@
     "zaman": "2026-12-22T00:24Z",
     "hata": "URLError: <urlopen error [Errno 101] Network is unreachable>"
    },
-   "hata_7g": 4,
+   "hata_7g": 3,
    "calisma_7g": 25
   },
   "synop": {
@@ -78,7 +78,7 @@
    "calisma_7g": 336
   }
  },
- "hata_toplam_7g": 7,
+ "hata_toplam_7g": 6,
  "olcum": {
   "METAR": {
    "istasyon": 4,
@@ -97,23 +97,23 @@
     "00204B2B": {
      "ad": "Ali Efendioğlu",
      "son_olcum": "2026-12-28T17:00:01+03:00",
-     "veri_yasi_saat": 7.4,
+     "veri_yasi_saat": 7.9,
      "son_24s_saat": 17,
      "kesinti_sayisi": 1,
      "teshis": "cihaz haberleşiyor, ölçüm gelmiyor: algılayıcı ya da kayıt sorunu olası"
     },
     "00204B79": {
      "ad": "Hacıbozan",
-     "son_olcum": "2026-12-29T00:15:16+03:00",
+     "son_olcum": "2026-12-29T00:45:16+03:00",
      "veri_yasi_saat": 0.1,
-     "son_24s_saat": 11,
+     "son_24s_saat": 10,
      "kesinti_sayisi": 14,
      "teshis": "tamam"
     },
     "00204B86": {
      "ad": "Camilimanda",
      "son_olcum": "2026-12-29T00:00:01+03:00",
-     "veri_yasi_saat": 0.4,
+     "veri_yasi_saat": 0.9,
      "son_24s_saat": 24,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
@@ -121,7 +121,7 @@
     "00204BA6": {
      "ad": "Deliminnet",
      "son_olcum": "2026-12-29T00:00:16+03:00",
-     "veri_yasi_saat": 0.4,
+     "veri_yasi_saat": 0.9,
      "son_24s_saat": 24,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
@@ -129,15 +129,15 @@
     "00204D62": {
      "ad": "Özlüce",
      "son_olcum": "2026-12-29T00:00:09+03:00",
-     "veri_yasi_saat": 0.4,
-     "son_24s_saat": 23,
+     "veri_yasi_saat": 0.9,
+     "son_24s_saat": 24,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
     },
     "00212B8D": {
      "ad": "Verimli İklim İstasyonu",
      "son_olcum": "2026-12-28T23:00:01+03:00",
-     "veri_yasi_saat": 1.4,
+     "veri_yasi_saat": 1.9,
      "son_24s_saat": 22,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
@@ -172,7 +172,7 @@
   ]
  },
  "kayit": {
-  "toplam": 9393,
+  "toplam": 9463,
   "olcumlu": 6219,
   "pencere_oncesi_olcumlu": 5489
  },

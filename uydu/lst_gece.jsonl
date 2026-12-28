@@ -64,3 +64,4 @@
 {"gece": "2026-12-24", "uydu": "aqua", "urun": "MYD11A1.061", "noktalar": {"mut": {"lst_c": 0.53, "yerel_fark_c": -0.34, "saat": 4.6}, "gulnar": {"lst_c": 1.77, "yerel_fark_c": 0.06, "saat": 4.6}}}
 {"gece": "2026-12-27", "uydu": "noaa20", "urun": "VJ121A1N.002", "noktalar": {"antakya": {"lst_c": 6.89, "yerel_fark_c": 1.82, "saat": 2.8}, "iskenderun": {"lst_c": 10.19, "yerel_fark_c": 0.72, "saat": 2.8}, "samandag": {"lst_c": 8.03, "yerel_fark_c": -0.39, "saat": 2.8}, "LTDA": {"lst_c": 3.11, "yerel_fark_c": 0.33, "saat": 2.8}, "SYN:17370": {"lst_c": 11.15, "yerel_fark_c": 1.68, "saat": 2.8}, "SYN:17248": {"lst_c": -1.13, "yerel_fark_c": 1.68, "saat": 2.7}}}
 {"gece": "2026-12-27", "uydu": "noaa21", "urun": "VJ221A1N.002", "noktalar": {}}
+{"gece": "2026-12-25", "uydu": "aqua", "urun": "MYD11A1.061", "noktalar": {"SYN:17246": {"lst_c": 4.73, "yerel_fark_c": 1.48, "saat": 2.0}}}
