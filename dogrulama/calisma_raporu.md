@@ -1,21 +1,21 @@
 # Ayaz çalışma raporu
 
-Üretildi: 2026-12-28T09:25Z
+Üretildi: 2026-12-28T09:41Z
 
 ## Kaynak sağlığı
 
 | Kaynak | Durum | Veri yaşı (sa) | 7 günde çalışma / hata |
 |---|---|---|---|
-| aifs | tamam | 0.1 | 24 / 0 |
-| bulten | hata_suruyor | 11.6 | 24 / 3 |
-| ens | tamam | 0.1 | 24 / 0 |
-| gefs | tamam | 0.1 | 24 / 0 |
-| kayit | tamam | 0.1 | 24 / 0 |
-| lst | tamam | 0.1 | 24 / 0 |
-| met | tamam | 0.1 | 24 / 0 |
-| metar | tamam | 0.1 | 24 / 4 |
-| synop | tamam | 0.1 | 24 / 0 |
-| ttb | tamam | 0.1 | 336 / 0 |
+| aifs | tamam | 0.0 | 25 / 0 |
+| bulten | tamam | 0.0 | 25 / 3 |
+| ens | tamam | 0.0 | 25 / 0 |
+| gefs | tamam | 0.0 | 25 / 0 |
+| kayit | tamam | 0.0 | 25 / 0 |
+| lst | tamam | 0.0 | 25 / 0 |
+| met | tamam | 0.0 | 25 / 0 |
+| metar | tamam | 0.0 | 25 / 4 |
+| synop | tamam | 0.0 | 25 / 0 |
+| ttb | tamam | 0.3 | 336 / 0 |
 
 ## Ölçüm
 

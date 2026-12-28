@@ -1,78 +1,78 @@
 {
- "uretildi": "2026-12-28T09:25Z",
+ "uretildi": "2026-12-28T09:41Z",
  "kaynak_sagligi": {
   "aifs": {
    "durum": "tamam",
-   "veri_yasi_saat": 0.1,
+   "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 24
+   "calisma_7g": 25
   },
   "bulten": {
-   "durum": "hata_suruyor",
-   "veri_yasi_saat": 11.6,
+   "durum": "tamam",
+   "veri_yasi_saat": 0.0,
    "son_hata": {
     "zaman": "2026-12-28T09:22Z",
     "hata": "RuntimeError: bülten çekilemedi: yok manifest okunamadı: HTTP Error 503: Backend.max_conn reached"
    },
    "hata_7g": 3,
-   "calisma_7g": 24
+   "calisma_7g": 25
   },
   "ens": {
    "durum": "tamam",
-   "veri_yasi_saat": 0.1,
+   "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 24
+   "calisma_7g": 25
   },
   "gefs": {
    "durum": "tamam",
-   "veri_yasi_saat": 0.1,
+   "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 24
+   "calisma_7g": 25
   },
   "kayit": {
    "durum": "tamam",
-   "veri_yasi_saat": 0.1,
+   "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 24
+   "calisma_7g": 25
   },
   "lst": {
    "durum": "tamam",
-   "veri_yasi_saat": 0.1,
+   "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 24
+   "calisma_7g": 25
   },
   "met": {
    "durum": "tamam",
-   "veri_yasi_saat": 0.1,
+   "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 24
+   "calisma_7g": 25
   },
   "metar": {
    "durum": "tamam",
-   "veri_yasi_saat": 0.1,
+   "veri_yasi_saat": 0.0,
    "son_hata": {
     "zaman": "2026-12-22T00:24Z",
     "hata": "URLError: <urlopen error [Errno 101] Network is unreachable>"
    },
    "hata_7g": 4,
-   "calisma_7g": 24
+   "calisma_7g": 25
   },
   "synop": {
    "durum": "tamam",
-   "veri_yasi_saat": 0.1,
+   "veri_yasi_saat": 0.0,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 24
+   "calisma_7g": 25
   },
   "ttb": {
    "durum": "tamam",
-   "veri_yasi_saat": 0.1,
+   "veri_yasi_saat": 0.3,
    "son_hata": null,
    "hata_7g": 0,
    "calisma_7g": 336
@@ -172,7 +172,7 @@
   ]
  },
  "kayit": {
-  "toplam": 9042,
+  "toplam": 9112,
   "olcumlu": 6219,
   "pencere_oncesi_olcumlu": 5489
  },
