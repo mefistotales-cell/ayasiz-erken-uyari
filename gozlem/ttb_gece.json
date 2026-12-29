@@ -5,7 +5,7 @@
   "kaynak_turu": "olcum",
   "kullanim": "istasyonun ölçtüğü hava sıcaklığı, nem, yağış, rüzgâr, yaprak ıslaklığı, toprak nemi"
  },
- "guncelleme": "2026-12-29T08:22Z",
+ "guncelleme": "2026-12-29T08:52Z",
  "istasyonlar": {
   "00212B8D": {
    "ad": "Verimli İklim İstasyonu",
@@ -533,9 +533,9 @@
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-15T22:00:00+03:00",
    "seri_son_saat": "2026-12-29T09:00:00+03:00",
-   "son_olcum_yas_dk": 82,
+   "son_olcum_yas_dk": 112,
    "son_24s_saat": 23,
-   "son_24s_en_uzun_bosluk_saat": 1.4,
+   "son_24s_en_uzun_bosluk_saat": 1.9,
    "kalite_isaretli_24s": 0,
    "geceler": {
     "2026-12-28": {
@@ -597,7 +597,7 @@
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-15T20:00:00+03:00",
    "seri_son_saat": "2026-12-29T09:00:00+03:00",
-   "son_olcum_yas_dk": 22,
+   "son_olcum_yas_dk": 52,
    "son_24s_saat": 24,
    "son_24s_en_uzun_bosluk_saat": 1.0,
    "kalite_isaretli_24s": 0,
@@ -659,11 +659,6 @@
    "son_olcum": "2026-12-29T08:45:16+03:00",
    "kesintiler": [
     {
-     "baslangic": "2026-12-19T07:30:16+03:00",
-     "bitis": "2026-12-20T00:00:00+03:00",
-     "saat": 16.5
-    },
-    {
      "baslangic": "2026-12-20T11:00:15+03:00",
      "bitis": "2026-12-21T00:00:00+03:00",
      "saat": 13.0
@@ -707,14 +702,19 @@
      "baslangic": "2026-12-28T09:00:16+03:00",
      "bitis": "2026-12-29T00:00:00+03:00",
      "saat": 15.0
+    },
+    {
+     "baslangic": "2026-12-29T08:45:16+03:00",
+     "bitis": null,
+     "saat": 3.1
     }
    ],
-   "kesinti_sayisi": 14,
+   "kesinti_sayisi": 15,
    "ilk_kayit": "2026-12-15T06:00:00+03:00",
    "seri_son_saat": "2026-12-29T08:00:00+03:00",
-   "son_olcum_yas_dk": 157,
+   "son_olcum_yas_dk": 187,
    "son_24s_saat": 9,
-   "son_24s_en_uzun_bosluk_saat": 12.6,
+   "son_24s_en_uzun_bosluk_saat": 12.1,
    "kalite_isaretli_24s": 0,
    "geceler": {
     "2026-12-28": {
@@ -767,7 +767,7 @@
      "sayilir": false
     }
    },
-   "durum": "tamam"
+   "durum": "ölçüm gelmiyor"
   },
   "00204B86": {
    "ad": "Camilimanda",
@@ -776,9 +776,9 @@
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-15T21:00:00+03:00",
    "seri_son_saat": "2026-12-29T10:00:00+03:00",
-   "son_olcum_yas_dk": 82,
+   "son_olcum_yas_dk": 112,
    "son_24s_saat": 23,
-   "son_24s_en_uzun_bosluk_saat": 1.4,
+   "son_24s_en_uzun_bosluk_saat": 1.9,
    "kalite_isaretli_24s": 0,
    "geceler": {
     "2026-12-28": {
@@ -840,7 +840,7 @@
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-15T22:00:00+03:00",
    "seri_son_saat": "2026-12-29T09:00:00+03:00",
-   "son_olcum_yas_dk": 22,
+   "son_olcum_yas_dk": 52,
    "son_24s_saat": 24,
    "son_24s_en_uzun_bosluk_saat": 1.0,
    "kalite_isaretli_24s": 0,
@@ -904,7 +904,7 @@
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-15T22:00:00+03:00",
    "seri_son_saat": "2026-12-29T09:00:00+03:00",
-   "son_olcum_yas_dk": 22,
+   "son_olcum_yas_dk": 52,
    "son_24s_saat": 24,
    "son_24s_en_uzun_bosluk_saat": 1.0,
    "kalite_isaretli_24s": 0,
@@ -982,7 +982,7 @@
    "son_haberlesme": "2026-12-29T08:47:01+03:00",
    "pil_mv": 6365,
    "panel_mv": 4821,
-   "teshis": "tamam"
+   "teshis": "cihaz haberleşmiyor: enerji (pil, panel) ya da bağlantı kesintisi olası, yerinde bakım gerekir"
   },
   "00204B86": {
    "son_veri": "2026-12-29T10:00:01+03:00",
