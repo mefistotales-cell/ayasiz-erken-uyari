@@ -6,12 +6,12 @@
    "ad": "Adana Havalimanı",
    "il": "Adana",
    "tum_geceler": {
-    "n": 12,
-    "ortalama_c": -0.91,
-    "ss_c": 1.64,
+    "n": 13,
+    "ortalama_c": -0.95,
+    "ss_c": 1.58,
     "ga95_c": [
-     -1.84,
-     0.02
+     -1.81,
+     -0.1
     ]
    },
    "soguk_geceler": {
@@ -23,12 +23,12 @@
    "ad": "İncirlik",
    "il": "Adana",
    "tum_geceler": {
-    "n": 12,
-    "ortalama_c": 0.28,
-    "ss_c": 1.92,
+    "n": 13,
+    "ortalama_c": 0.2,
+    "ss_c": 1.86,
     "ga95_c": [
-     -0.8,
-     1.37
+     -0.81,
+     1.22
     ]
    },
    "soguk_geceler": {
@@ -40,12 +40,12 @@
    "ad": "Hatay Havalimanı",
    "il": "Hatay",
    "tum_geceler": {
-    "n": 12,
-    "ortalama_c": -1.35,
-    "ss_c": 2.55,
+    "n": 13,
+    "ortalama_c": -1.13,
+    "ss_c": 2.57,
     "ga95_c": [
-     -2.79,
-     0.09
+     -2.53,
+     0.27
     ]
    },
    "soguk_geceler": {
@@ -57,12 +57,12 @@
    "ad": "Çukurova Havalimanı (Tarsus)",
    "il": "Mersin",
    "tum_geceler": {
-    "n": 12,
-    "ortalama_c": -1.34,
-    "ss_c": 1.45,
+    "n": 13,
+    "ortalama_c": -1.32,
+    "ss_c": 1.39,
     "ga95_c": [
-     -2.16,
-     -0.52
+     -2.07,
+     -0.56
     ]
    },
    "soguk_geceler": {
@@ -75,11 +75,11 @@
    "il": "Mersin",
    "ilce": "Tarsus",
    "tum_geceler": {
-    "n": 12,
-    "ortalama_c": -3.42,
-    "ss_c": 1.92,
+    "n": 13,
+    "ortalama_c": -3.34,
+    "ss_c": 1.86,
     "ga95_c": [
-     -4.51,
+     -4.36,
      -2.33
     ]
    },
@@ -93,12 +93,12 @@
    "il": "Mersin",
    "ilce": "Tarsus",
    "tum_geceler": {
-    "n": 12,
-    "ortalama_c": 0.14,
-    "ss_c": 1.39,
+    "n": 13,
+    "ortalama_c": 0.21,
+    "ss_c": 1.35,
     "ga95_c": [
-     -0.64,
-     0.93
+     -0.52,
+     0.95
     ]
    },
    "soguk_geceler": {
@@ -109,141 +109,141 @@
  },
  "cift_farki": {
   "LTAF−LTAG": {
-   "n": 12,
+   "n": 13,
    "ortalama_c": -1.08,
-   "ss_c": 2.19,
+   "ss_c": 2.1,
    "ga95_c": [
-    -2.32,
-    0.16
+    -2.22,
+    0.06
    ]
   },
   "LTAF−LTDA": {
-   "n": 12,
-   "ortalama_c": 2.83,
-   "ss_c": 2.76,
+   "n": 13,
+   "ortalama_c": 2.31,
+   "ss_c": 3.25,
    "ga95_c": [
-    1.27,
-    4.39
+    0.54,
+    4.07
    ]
   },
   "LTAF−LTDB": {
-   "n": 12,
-   "ortalama_c": 0.42,
-   "ss_c": 1.0,
+   "n": 13,
+   "ortalama_c": 0.38,
+   "ss_c": 0.96,
    "ga95_c": [
-    -0.15,
-    0.98
+    -0.14,
+    0.91
    ]
   },
   "LTAF−TTB:00204B2B": {
-   "n": 12,
-   "ortalama_c": 1.63,
-   "ss_c": 0.87,
+   "n": 13,
+   "ortalama_c": 1.58,
+   "ss_c": 0.85,
    "ga95_c": [
-    1.14,
-    2.13
+    1.12,
+    2.05
    ]
   },
   "LTAF−TTB:00204B86": {
-   "n": 12,
-   "ortalama_c": -1.37,
-   "ss_c": 1.97,
+   "n": 13,
+   "ortalama_c": -1.4,
+   "ss_c": 1.89,
    "ga95_c": [
-    -2.49,
-    -0.25
+    -2.43,
+    -0.38
    ]
   },
   "LTAG−LTDA": {
-   "n": 12,
-   "ortalama_c": 3.92,
-   "ss_c": 2.47,
+   "n": 13,
+   "ortalama_c": 3.38,
+   "ss_c": 3.04,
    "ga95_c": [
-    2.52,
-    5.31
+    1.73,
+    5.04
    ]
   },
   "LTAG−LTDB": {
-   "n": 12,
-   "ortalama_c": 1.5,
-   "ss_c": 1.93,
+   "n": 13,
+   "ortalama_c": 1.46,
+   "ss_c": 1.85,
    "ga95_c": [
-    0.41,
-    2.59
+    0.45,
+    2.47
    ]
   },
   "LTAG−TTB:00204B2B": {
-   "n": 12,
-   "ortalama_c": 2.72,
-   "ss_c": 1.87,
+   "n": 13,
+   "ortalama_c": 2.66,
+   "ss_c": 1.8,
    "ga95_c": [
-    1.66,
-    3.78
+    1.68,
+    3.64
    ]
   },
   "LTAG−TTB:00204B86": {
-   "n": 12,
-   "ortalama_c": -0.29,
-   "ss_c": 2.39,
+   "n": 13,
+   "ortalama_c": -0.33,
+   "ss_c": 2.29,
    "ga95_c": [
-    -1.64,
-    1.07
+    -1.57,
+    0.92
    ]
   },
   "LTDA−LTDB": {
-   "n": 12,
-   "ortalama_c": -2.42,
-   "ss_c": 2.19,
+   "n": 13,
+   "ortalama_c": -1.92,
+   "ss_c": 2.75,
    "ga95_c": [
-    -3.66,
-    -1.18
+    -3.42,
+    -0.43
    ]
   },
   "LTDA−TTB:00204B2B": {
-   "n": 12,
-   "ortalama_c": -1.2,
-   "ss_c": 2.36,
+   "n": 13,
+   "ortalama_c": -0.72,
+   "ss_c": 2.83,
    "ga95_c": [
-    -2.53,
-    0.13
+    -2.27,
+    0.82
    ]
   },
   "LTDA−TTB:00204B86": {
-   "n": 12,
-   "ortalama_c": -4.2,
-   "ss_c": 3.77,
+   "n": 13,
+   "ortalama_c": -3.71,
+   "ss_c": 4.02,
    "ga95_c": [
-    -6.33,
-    -2.07
+    -5.9,
+    -1.53
    ]
   },
   "LTDB−TTB:00204B2B": {
-   "n": 12,
-   "ortalama_c": 1.22,
-   "ss_c": 0.88,
+   "n": 13,
+   "ortalama_c": 1.2,
+   "ss_c": 0.84,
    "ga95_c": [
-    0.72,
-    1.71
+    0.74,
+    1.66
    ]
   },
   "LTDB−TTB:00204B86": {
-   "n": 12,
+   "n": 13,
    "ortalama_c": -1.79,
-   "ss_c": 2.35,
+   "ss_c": 2.25,
    "ga95_c": [
-    -3.12,
-    -0.45
+    -3.01,
+    -0.56
    ]
   },
   "TTB:00204B2B−TTB:00204B86": {
-   "n": 12,
-   "ortalama_c": -3.0,
-   "ss_c": 2.19,
+   "n": 13,
+   "ortalama_c": -2.99,
+   "ss_c": 2.1,
    "ga95_c": [
-    -4.24,
-    -1.76
+    -4.13,
+    -1.85
    ]
   }
  },
- "guncellendi": "2026-12-28T21:52Z",
+ "guncellendi": "2026-12-29T09:22Z",
  "geriye_donuk": "veri/dogrulama/mikroklima.json (main dalı; iki kış, havalimanları)"
 }

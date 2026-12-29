@@ -1,26 +1,26 @@
 {
  "yontem": "ileriye dönük gölge değerlendirme; aday ancak bilgi bankasında bağımsız veriyle doğrulanınca uygulanır",
  "uygulanan": "mevcut",
- "cift_sayisi": 1035,
+ "cift_sayisi": 1041,
  "ilk_gece": "2024-12-01",
- "son_gece": "2026-12-27",
- "canli_cift": 72,
+ "son_gece": "2026-12-28",
+ "canli_cift": 78,
  "adaylar": {
   "yok": {
    "tum": {
-    "n": 1035,
-    "ort_mutlak_hata_c": 1.553,
-    "sapma_c": 0.463
+    "n": 1041,
+    "ort_mutlak_hata_c": 1.552,
+    "sapma_c": 0.464
    },
    "soguk_geceler": {
     "n": 189,
     "ort_mutlak_hata_c": 2.445,
     "sapma_c": 2.23
    },
-   "mevcuda_gore_fark_c": 0.118,
+   "mevcuda_gore_fark_c": 0.119,
    "ga95": [
-    0.056,
-    0.18
+    0.057,
+    0.181
    ],
    "karar": "kotu",
    "soguk_mevcuda_gore_fark_c": 0.392,
@@ -32,9 +32,9 @@
   },
   "mevcut": {
    "tum": {
-    "n": 1035,
-    "ort_mutlak_hata_c": 1.436,
-    "sapma_c": 0.022
+    "n": 1041,
+    "ort_mutlak_hata_c": 1.433,
+    "sapma_c": 0.02
    },
    "soguk_geceler": {
     "n": 189,
@@ -44,9 +44,9 @@
   },
   "pencere_30": {
    "tum": {
-    "n": 1035,
-    "ort_mutlak_hata_c": 1.43,
-    "sapma_c": 0.016
+    "n": 1041,
+    "ort_mutlak_hata_c": 1.428,
+    "sapma_c": 0.017
    },
    "soguk_geceler": {
     "n": 189,
@@ -55,7 +55,7 @@
    },
    "mevcuda_gore_fark_c": -0.006,
    "ga95": [
-    -0.04,
+    -0.041,
     0.029
    ],
    "karar": "fark_yok",
@@ -68,19 +68,19 @@
   },
   "soguk_ayri": {
    "tum": {
-    "n": 1035,
-    "ort_mutlak_hata_c": 1.418,
-    "sapma_c": -0.091
+    "n": 1041,
+    "ort_mutlak_hata_c": 1.415,
+    "sapma_c": -0.089
    },
    "soguk_geceler": {
     "n": 189,
     "ort_mutlak_hata_c": 1.83,
     "sapma_c": 1.182
    },
-   "mevcuda_gore_fark_c": -0.017,
+   "mevcuda_gore_fark_c": -0.018,
    "ga95": [
-    -0.056,
-    0.022
+    -0.057,
+    0.021
    ],
    "karar": "fark_yok",
    "soguk_mevcuda_gore_fark_c": -0.223,
@@ -93,120 +93,120 @@
  },
  "kaynak_oncu": {
   "aifs/0": {
-   "n": 72,
-   "ort_mutlak_hata_c": 2.603,
-   "sapma_c": 2.155
+   "n": 78,
+   "ort_mutlak_hata_c": 2.68,
+   "sapma_c": 2.267
   },
   "aifs/1": {
-   "n": 138,
-   "ort_mutlak_hata_c": 2.765,
-   "sapma_c": 2.335
+   "n": 150,
+   "ort_mutlak_hata_c": 2.797,
+   "sapma_c": 2.402
   },
   "aifs/2": {
-   "n": 126,
-   "ort_mutlak_hata_c": 2.809,
-   "sapma_c": 2.315
+   "n": 138,
+   "ort_mutlak_hata_c": 2.85,
+   "sapma_c": 2.399
   },
   "aifs/3": {
-   "n": 114,
-   "ort_mutlak_hata_c": 2.741,
-   "sapma_c": 2.096
+   "n": 126,
+   "ort_mutlak_hata_c": 2.802,
+   "sapma_c": 2.203
   },
   "aifs/4": {
-   "n": 102,
-   "ort_mutlak_hata_c": 2.744,
-   "sapma_c": 1.972
+   "n": 114,
+   "ort_mutlak_hata_c": 2.777,
+   "sapma_c": 2.069
   },
   "aifs/5": {
-   "n": 48,
-   "ort_mutlak_hata_c": 2.966,
-   "sapma_c": 2.122
+   "n": 54,
+   "ort_mutlak_hata_c": 2.947,
+   "sapma_c": 2.156
   },
   "ens/0": {
-   "n": 72,
-   "ort_mutlak_hata_c": 1.964,
-   "sapma_c": 1.099
+   "n": 78,
+   "ort_mutlak_hata_c": 1.918,
+   "sapma_c": 1.055
   },
   "ens/1": {
-   "n": 138,
-   "ort_mutlak_hata_c": 2.077,
-   "sapma_c": 1.137
+   "n": 150,
+   "ort_mutlak_hata_c": 2.023,
+   "sapma_c": 1.076
   },
   "ens/2": {
-   "n": 126,
-   "ort_mutlak_hata_c": 2.179,
-   "sapma_c": 1.26
+   "n": 138,
+   "ort_mutlak_hata_c": 2.131,
+   "sapma_c": 1.217
   },
   "ens/3": {
-   "n": 114,
-   "ort_mutlak_hata_c": 2.303,
-   "sapma_c": 1.203
+   "n": 126,
+   "ort_mutlak_hata_c": 2.242,
+   "sapma_c": 1.116
   },
   "ens/4": {
-   "n": 102,
-   "ort_mutlak_hata_c": 2.373,
-   "sapma_c": 0.973
+   "n": 114,
+   "ort_mutlak_hata_c": 2.283,
+   "sapma_c": 0.888
   },
   "ens/5": {
-   "n": 48,
-   "ort_mutlak_hata_c": 2.607,
-   "sapma_c": 0.898
+   "n": 54,
+   "ort_mutlak_hata_c": 2.492,
+   "sapma_c": 0.763
   },
   "gefs/0": {
-   "n": 84,
-   "ort_mutlak_hata_c": 2.855,
-   "sapma_c": 1.897
+   "n": 90,
+   "ort_mutlak_hata_c": 2.862,
+   "sapma_c": 1.941
   },
   "gefs/1": {
-   "n": 156,
-   "ort_mutlak_hata_c": 3.194,
-   "sapma_c": 2.31
+   "n": 168,
+   "ort_mutlak_hata_c": 3.146,
+   "sapma_c": 2.283
   },
   "gefs/2": {
-   "n": 144,
-   "ort_mutlak_hata_c": 3.22,
-   "sapma_c": 2.462
+   "n": 156,
+   "ort_mutlak_hata_c": 3.183,
+   "sapma_c": 2.444
   },
   "gefs/3": {
-   "n": 132,
-   "ort_mutlak_hata_c": 3.225,
-   "sapma_c": 2.12
+   "n": 144,
+   "ort_mutlak_hata_c": 3.194,
+   "sapma_c": 2.127
   },
   "gefs/4": {
-   "n": 120,
-   "ort_mutlak_hata_c": 3.296,
-   "sapma_c": 1.791
+   "n": 132,
+   "ort_mutlak_hata_c": 3.247,
+   "sapma_c": 1.819
   },
   "gefs/5": {
-   "n": 66,
-   "ort_mutlak_hata_c": 3.495,
-   "sapma_c": 2.137
+   "n": 72,
+   "ort_mutlak_hata_c": 3.451,
+   "sapma_c": 2.153
   },
   "met/0": {
-   "n": 258,
-   "ort_mutlak_hata_c": 1.934,
-   "sapma_c": 1.059
+   "n": 282,
+   "ort_mutlak_hata_c": 1.888,
+   "sapma_c": 1.019
   },
   "met/1": {
-   "n": 252,
-   "ort_mutlak_hata_c": 1.642,
-   "sapma_c": 1.193
+   "n": 264,
+   "ort_mutlak_hata_c": 1.617,
+   "sapma_c": 1.161
   },
   "met/2": {
-   "n": 234,
-   "ort_mutlak_hata_c": 2.271,
-   "sapma_c": 1.845
+   "n": 252,
+   "ort_mutlak_hata_c": 2.229,
+   "sapma_c": 1.775
   },
   "met/3": {
-   "n": 204,
-   "ort_mutlak_hata_c": 2.111,
-   "sapma_c": 1.54
+   "n": 234,
+   "ort_mutlak_hata_c": 2.075,
+   "sapma_c": 1.545
   },
   "met/4": {
-   "n": 108,
-   "ort_mutlak_hata_c": 2.799,
-   "sapma_c": 2.18
+   "n": 114,
+   "ort_mutlak_hata_c": 2.745,
+   "sapma_c": 2.121
   }
  },
- "hesaplandi": "2026-12-28T21:52Z"
+ "hesaplandi": "2026-12-29T09:22Z"
 }
