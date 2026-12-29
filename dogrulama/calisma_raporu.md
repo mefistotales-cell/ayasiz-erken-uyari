@@ -1,21 +1,21 @@
 # Ayaz çalışma raporu
 
-Üretildi: 2026-12-29T09:25Z
+Üretildi: 2026-12-29T09:54Z
 
 ## Kaynak sağlığı
 
 | Kaynak | Durum | Veri yaşı (sa) | 7 günde çalışma / hata |
 |---|---|---|---|
-| aifs | tamam | 0.1 | 22 / 0 |
-| bulten | tamam | 0.1 | 22 / 3 |
-| ens | tamam | 0.1 | 22 / 0 |
-| gefs | tamam | 0.1 | 22 / 0 |
-| kayit | tamam | 0.1 | 22 / 0 |
-| lst | tamam | 0.1 | 22 / 0 |
-| met | tamam | 0.1 | 22 / 0 |
-| metar | tamam | 0.1 | 22 / 0 |
-| synop | tamam | 0.1 | 22 / 0 |
-| ttb | tamam | 0.6 | 333 / 0 |
+| aifs | tamam | 0.0 | 22 / 0 |
+| bulten | tamam | 0.0 | 22 / 3 |
+| ens | tamam | 0.0 | 22 / 0 |
+| gefs | tamam | 0.0 | 22 / 0 |
+| kayit | tamam | 0.0 | 22 / 0 |
+| lst | tamam | 0.0 | 22 / 0 |
+| met | tamam | 0.0 | 22 / 0 |
+| metar | tamam | 0.0 | 22 / 0 |
+| synop | tamam | 0.0 | 22 / 0 |
+| ttb | tamam | 0.0 | 334 / 0 |
 
 ## Ölçüm
 
@@ -25,12 +25,12 @@
 
 | TTB istasyonu | Son ölçüm | Veri yaşı (sa) | Son 24 saatte saat | Teşhis |
 |---|---|---|---|---|
-| Ali Efendioğlu | 2026-12-29T11:00:01+03:00 | 0.9 | 24 | tamam |
-| Hacıbozan | 2026-12-29T08:45:16+03:00 | 3.1 | 9 | cihaz haberleşmiyor: enerji (pil, panel) ya da bağlantı kesintisi olası, yerinde bakım gerekir |
-| Camilimanda | 2026-12-29T10:00:01+03:00 | 1.9 | 23 | tamam |
-| Deliminnet | 2026-12-29T11:00:15+03:00 | 0.9 | 24 | tamam |
-| Özlüce | 2026-12-29T11:00:09+03:00 | 0.9 | 24 | tamam |
-| Verimli İklim İstasyonu | 2026-12-29T10:00:01+03:00 | 1.9 | 23 | tamam |
+| Ali Efendioğlu | 2026-12-29T11:00:01+03:00 | 1.9 | 23 | tamam |
+| Hacıbozan | 2026-12-29T08:45:16+03:00 | 4.1 | 9 | cihaz haberleşmiyor: enerji (pil, panel) ya da bağlantı kesintisi olası, yerinde bakım gerekir |
+| Camilimanda | 2026-12-29T11:00:01+03:00 | 1.9 | 23 | tamam |
+| Deliminnet | 2026-12-29T12:00:16+03:00 | 0.9 | 24 | tamam |
+| Özlüce | 2026-12-29T12:00:08+03:00 | 0.9 | 24 | tamam |
+| Verimli İklim İstasyonu | 2026-12-29T12:00:01+03:00 | 0.9 | 23 | tamam |
 
 ## Doğruluk (tahmin − ölçüm, °C)
 
