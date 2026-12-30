@@ -1,6 +1,6 @@
 {
  "aciklama": "Ayaz'ın kendi verisinden ürettiği ve yeni, bağımsız veriyle sınadığı bulgular. Tutmayan silinir. Yayındaki tahmine kendiliğinden uygulanmaz.",
- "guncellendi": "2026-12-29T21:52Z",
+ "guncellendi": "2026-12-30T09:52Z",
  "sayilar": {
   "dogrulandi": 0,
   "aday": 5,
@@ -24,14 +24,14 @@
    "ilk_goruldu": "2026-12-16T11:57Z",
    "durum": "aday",
    "sinama": {
-    "n": 24,
-    "etki_c": 0.276,
+    "n": 29,
+    "etki_c": 0.229,
     "ga95": [
-     -0.19,
-     0.743
+     -0.158,
+     0.615
     ]
    },
-   "son_sinama": "2026-12-29T21:52Z"
+   "son_sinama": "2026-12-30T09:52Z"
   },
   {
    "id": "duzeltme_adayi:soguk_ayri",
@@ -50,14 +50,14 @@
    "ilk_goruldu": "2026-12-16T11:57Z",
    "durum": "aday",
    "sinama": {
-    "n": 24,
-    "etki_c": -0.234,
+    "n": 29,
+    "etki_c": -0.194,
     "ga95": [
-     -0.518,
-     0.049
+     -0.43,
+     0.042
     ]
    },
-   "son_sinama": "2026-12-29T21:52Z"
+   "son_sinama": "2026-12-30T09:52Z"
   },
   {
    "id": "istasyon_sapmasi:LTAF",
@@ -76,14 +76,14 @@
    "ilk_goruldu": "2026-12-16T11:57Z",
    "durum": "aday",
    "sinama": {
-    "n": 13,
-    "etki_c": -0.954,
+    "n": 14,
+    "etki_c": -0.95,
     "ga95": [
-     -1.812,
-     -0.096
+     -1.745,
+     -0.155
     ]
    },
-   "son_sinama": "2026-12-29T21:52Z"
+   "son_sinama": "2026-12-30T09:52Z"
   },
   {
    "id": "istasyon_sapmasi:LTDA",
@@ -102,14 +102,14 @@
    "ilk_goruldu": "2026-12-16T11:57Z",
    "durum": "aday",
    "sinama": {
-    "n": 13,
-    "etki_c": -1.131,
+    "n": 14,
+    "etki_c": -0.886,
     "ga95": [
-     -2.528,
-     0.266
+     -2.265,
+     0.494
     ]
    },
-   "son_sinama": "2026-12-29T21:52Z"
+   "son_sinama": "2026-12-30T09:52Z"
   },
   {
    "id": "istasyon_sapmasi:LTDB",
@@ -128,14 +128,14 @@
    "ilk_goruldu": "2026-12-16T11:57Z",
    "durum": "aday",
    "sinama": {
-    "n": 13,
-    "etki_c": -1.315,
+    "n": 14,
+    "etki_c": -1.336,
     "ga95": [
-     -2.07,
-     -0.561
+     -2.035,
+     -0.636
     ]
    },
-   "son_sinama": "2026-12-29T21:52Z"
+   "son_sinama": "2026-12-30T09:52Z"
   }
  ],
  "elenen": []

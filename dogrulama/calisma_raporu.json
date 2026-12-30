@@ -1,5 +1,5 @@
 {
- "uretildi": "2026-12-29T21:56Z",
+ "uretildi": "2026-12-30T09:55Z",
  "kaynak_sagligi": {
   "aifs": {
    "durum": "tamam",
@@ -72,73 +72,73 @@
   },
   "ttb": {
    "durum": "tamam",
-   "veri_yasi_saat": 0.6,
+   "veri_yasi_saat": 0.1,
    "son_hata": null,
    "hata_7g": 0,
-   "calisma_7g": 333
+   "calisma_7g": 334
   }
  },
  "hata_toplam_7g": 3,
  "olcum": {
   "METAR": {
    "istasyon": 4,
-   "son_7_gece_olcum": 24,
-   "en_yeni_gece": "2026-12-28"
+   "son_7_gece_olcum": 28,
+   "en_yeni_gece": "2026-12-29"
   },
   "SYNOP": {
    "istasyon": 7,
-   "son_7_gece_olcum": 24,
-   "en_yeni_gece": "2026-12-28"
+   "son_7_gece_olcum": 30,
+   "en_yeni_gece": "2026-12-29"
   },
   "TTB": {
    "istasyon": 6,
-   "son_7_gece_olcum": 30,
+   "son_7_gece_olcum": 35,
    "istasyonlar": {
     "00204B2B": {
      "ad": "Ali Efendioğlu",
-     "son_olcum": "2026-12-29T23:00:01+03:00",
-     "veri_yasi_saat": 1.4,
+     "son_olcum": "2026-12-30T12:00:01+03:00",
+     "veri_yasi_saat": 0.9,
      "son_24s_saat": 23,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
     },
     "00204B79": {
      "ad": "Hacıbozan",
-     "son_olcum": "2026-12-30T00:15:15+03:00",
-     "veri_yasi_saat": 0.1,
-     "son_24s_saat": 10,
+     "son_olcum": "2026-12-30T11:45:16+03:00",
+     "veri_yasi_saat": 1.1,
+     "son_24s_saat": 12,
      "kesinti_sayisi": 15,
      "teshis": "tamam"
     },
     "00204B86": {
      "ad": "Camilimanda",
-     "son_olcum": "2026-12-30T00:00:01+03:00",
-     "veri_yasi_saat": 0.4,
+     "son_olcum": "2026-12-30T12:00:01+03:00",
+     "veri_yasi_saat": 0.9,
      "son_24s_saat": 24,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
     },
     "00204BA6": {
      "ad": "Deliminnet",
-     "son_olcum": "2026-12-30T00:00:16+03:00",
-     "veri_yasi_saat": 0.4,
+     "son_olcum": "2026-12-30T12:00:15+03:00",
+     "veri_yasi_saat": 0.9,
      "son_24s_saat": 24,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
     },
     "00204D62": {
      "ad": "Özlüce",
-     "son_olcum": "2026-12-30T00:00:09+03:00",
-     "veri_yasi_saat": 0.4,
+     "son_olcum": "2026-12-30T12:00:09+03:00",
+     "veri_yasi_saat": 0.9,
      "son_24s_saat": 24,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
     },
     "00212B8D": {
      "ad": "Verimli İklim İstasyonu",
-     "son_olcum": "2026-12-29T23:00:01+03:00",
-     "veri_yasi_saat": 1.4,
-     "son_24s_saat": 20,
+     "son_olcum": "2026-12-30T12:00:01+03:00",
+     "veri_yasi_saat": 0.9,
+     "son_24s_saat": 24,
      "kesinti_sayisi": 0,
      "teshis": "tamam"
     }
@@ -151,6 +151,10 @@
    "LTAG",
    "LTDA",
    "LTDB",
+   "SYN:17320",
+   "SYN:17340",
+   "SYN:17355",
+   "SYN:17370",
    "TTB:00204B2B",
    "TTB:00204B86",
    "TTB:00204BA6",
@@ -158,12 +162,7 @@
    "TTB:00212B8D"
   ],
   "disarida": {
-   "SYN:17248": "C",
-   "SYN:17320": "C",
    "SYN:17330": "C",
-   "SYN:17340": "C",
-   "SYN:17355": "C",
-   "SYN:17370": "C",
    "TTB:00204B79": "C"
   },
   "komsu_il": [
@@ -172,118 +171,118 @@
   ]
  },
  "kayit": {
-  "toplam": 10086,
-  "olcumlu": 6569,
-  "pencere_oncesi_olcumlu": 5804
+  "toplam": 10366,
+  "olcumlu": 7157,
+  "pencere_oncesi_olcumlu": 6344
  },
  "dogruluk": {
   "tum_eslesmeler": {
    "ECMWF AIFS": {
-    "n": 78,
-    "sapma_c": 2.27,
-    "omh_c": 2.68
+    "n": 124,
+    "sapma_c": 1.14,
+    "omh_c": 2.4
    },
    "ECMWF ENS": {
-    "n": 78,
-    "sapma_c": 1.05,
-    "omh_c": 1.92
+    "n": 124,
+    "sapma_c": 0.26,
+    "omh_c": 2.05
    },
    "NOAA GEFS": {
-    "n": 78,
-    "sapma_c": 2.14,
-    "omh_c": 3.03
+    "n": 128,
+    "sapma_c": 1.08,
+    "omh_c": 2.72
    },
    "MET Norway": {
-    "n": 78,
-    "sapma_c": 1.21,
-    "omh_c": 1.83
+    "n": 128,
+    "sapma_c": 0.27,
+    "omh_c": 2.01
    }
   },
   "ortak_geceler": {
-   "istasyon_gece": 78,
+   "istasyon_gece": 124,
    "kaynaklar": {
     "ECMWF AIFS": {
-     "n": 78,
-     "sapma_c": 2.27,
-     "omh_c": 2.68
+     "n": 124,
+     "sapma_c": 1.14,
+     "omh_c": 2.4
     },
     "ECMWF ENS": {
-     "n": 78,
-     "sapma_c": 1.05,
-     "omh_c": 1.92
+     "n": 124,
+     "sapma_c": 0.26,
+     "omh_c": 2.05
     },
     "NOAA GEFS": {
-     "n": 78,
-     "sapma_c": 2.14,
-     "omh_c": 3.03
+     "n": 124,
+     "sapma_c": 1.21,
+     "omh_c": 2.71
     },
     "MET Norway": {
-     "n": 78,
-     "sapma_c": 1.21,
-     "omh_c": 1.83
+     "n": 124,
+     "sapma_c": 0.35,
+     "omh_c": 1.98
     }
    }
   },
-  "eslesen_kayit": 312,
-  "gece_sayisi": 13
+  "eslesen_kayit": 504,
+  "gece_sayisi": 14
  },
  "dogruluk_komsu_il": {
   "tum_eslesmeler": {
    "ECMWF AIFS": {
-    "n": 12,
-    "sapma_c": 1.74,
-    "omh_c": 2.21
+    "n": 23,
+    "sapma_c": 1.53,
+    "omh_c": 1.81
    },
    "ECMWF ENS": {
-    "n": 12,
-    "sapma_c": 0.42,
-    "omh_c": 2.29
+    "n": 23,
+    "sapma_c": 0.73,
+    "omh_c": 2.35
    },
    "NOAA GEFS": {
-    "n": 12,
-    "sapma_c": 1.93,
-    "omh_c": 3.45
+    "n": 23,
+    "sapma_c": 1.87,
+    "omh_c": 3.08
    },
    "MET Norway": {
-    "n": 13,
-    "sapma_c": 0.38,
-    "omh_c": 2.0
+    "n": 25,
+    "sapma_c": 0.7,
+    "omh_c": 2.23
    }
   },
   "ortak_geceler": {
-   "istasyon_gece": 12,
+   "istasyon_gece": 23,
    "kaynaklar": {
     "ECMWF AIFS": {
-     "n": 12,
-     "sapma_c": 1.74,
-     "omh_c": 2.21
+     "n": 23,
+     "sapma_c": 1.53,
+     "omh_c": 1.81
     },
     "ECMWF ENS": {
-     "n": 12,
-     "sapma_c": 0.42,
-     "omh_c": 2.29
+     "n": 23,
+     "sapma_c": 0.73,
+     "omh_c": 2.35
     },
     "NOAA GEFS": {
-     "n": 12,
-     "sapma_c": 1.93,
-     "omh_c": 3.45
+     "n": 23,
+     "sapma_c": 1.87,
+     "omh_c": 3.08
     },
     "MET Norway": {
-     "n": 12,
-     "sapma_c": 0.52,
-     "omh_c": 2.06
+     "n": 23,
+     "sapma_c": 0.9,
+     "omh_c": 2.28
     }
    }
   },
-  "eslesen_kayit": 49,
-  "gece_sayisi": 13
+  "eslesen_kayit": 94,
+  "gece_sayisi": 14
  },
  "canli_test": {
-  "sinanan_gece": 78,
-  "don_olayi": 9,
-  "ayaz_olayi": 24,
+  "sinanan_gece": 124,
+  "don_olayi": 10,
+  "ayaz_olayi": 29,
   "gereken_don_olayi": 30,
-  "bekleyen_gece": 6,
+  "bekleyen_gece": 8,
   "kural": "yalnız gece penceresinden önce alınmış ENS tahmini ile o gecenin ölçümü eşleşir"
  },
  "ogrenme": {
