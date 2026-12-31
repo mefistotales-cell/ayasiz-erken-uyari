@@ -6,12 +6,12 @@
    "ad": "Adana Havalimanı",
    "il": "Adana",
    "tum_geceler": {
-    "n": 14,
-    "ortalama_c": -0.95,
-    "ss_c": 1.52,
+    "n": 15,
+    "ortalama_c": -0.99,
+    "ss_c": 1.47,
     "ga95_c": [
      -1.74,
-     -0.16
+     -0.25
     ]
    },
    "soguk_geceler": {
@@ -23,12 +23,12 @@
    "ad": "İncirlik",
    "il": "Adana",
    "tum_geceler": {
-    "n": 14,
-    "ortalama_c": 0.22,
-    "ss_c": 1.79,
+    "n": 15,
+    "ortalama_c": 0.31,
+    "ss_c": 1.76,
     "ga95_c": [
-     -0.72,
-     1.16
+     -0.58,
+     1.2
     ]
    },
    "soguk_geceler": {
@@ -40,34 +40,101 @@
    "ad": "Hatay Havalimanı",
    "il": "Hatay",
    "tum_geceler": {
-    "n": 14,
+    "n": 15,
     "ortalama_c": -0.89,
-    "ss_c": 2.63,
+    "ss_c": 2.54,
     "ga95_c": [
-     -2.27,
-     0.49
+     -2.18,
+     0.39
     ]
    },
    "soguk_geceler": {
-    "n": 7,
-    "ortalama_c": -2.0
+    "n": 8,
+    "ortalama_c": -1.88
    }
   },
   "LTDB": {
    "ad": "Çukurova Havalimanı (Tarsus)",
    "il": "Mersin",
    "tum_geceler": {
-    "n": 14,
-    "ortalama_c": -1.34,
-    "ss_c": 1.34,
+    "n": 15,
+    "ortalama_c": -1.35,
+    "ss_c": 1.29,
     "ga95_c": [
-     -2.04,
-     -0.64
+     -2.0,
+     -0.7
     ]
    },
    "soguk_geceler": {
-    "n": 3,
-    "ortalama_c": -1.33
+    "n": 4,
+    "ortalama_c": -1.39
+   }
+  },
+  "SYN:17320": {
+   "ad": "Anamur (MGM)",
+   "il": "Mersin",
+   "tum_geceler": {
+    "n": 11,
+    "ortalama_c": 1.18,
+    "ss_c": 2.03,
+    "ga95_c": [
+     -0.02,
+     2.37
+    ]
+   },
+   "soguk_geceler": {
+    "n": 0
+   }
+  },
+  "SYN:17340": {
+   "ad": "Mersin (MGM)",
+   "il": "Mersin",
+   "tum_geceler": {
+    "n": 11,
+    "ortalama_c": 1.37,
+    "ss_c": 1.55,
+    "ga95_c": [
+     0.46,
+     2.29
+    ]
+   },
+   "soguk_geceler": {
+    "n": 1,
+    "ortalama_c": 2.7
+   }
+  },
+  "SYN:17355": {
+   "ad": "Osmaniye (MGM)",
+   "il": "Osmaniye",
+   "tum_geceler": {
+    "n": 11,
+    "ortalama_c": -0.99,
+    "ss_c": 2.23,
+    "ga95_c": [
+     -2.31,
+     0.33
+    ]
+   },
+   "soguk_geceler": {
+    "n": 6,
+    "ortalama_c": -2.06
+   }
+  },
+  "SYN:17370": {
+   "ad": "İskenderun (MGM)",
+   "il": "Hatay",
+   "tum_geceler": {
+    "n": 11,
+    "ortalama_c": 3.85,
+    "ss_c": 1.61,
+    "ga95_c": [
+     2.9,
+     4.8
+    ]
+   },
+   "soguk_geceler": {
+    "n": 1,
+    "ortalama_c": 2.7
    }
   },
   "TTB:00204B2B": {
@@ -75,17 +142,17 @@
    "il": "Mersin",
    "ilce": "Tarsus",
    "tum_geceler": {
-    "n": 14,
-    "ortalama_c": -3.27,
-    "ss_c": 1.81,
+    "n": 15,
+    "ortalama_c": -3.19,
+    "ss_c": 1.77,
     "ga95_c": [
-     -4.21,
-     -2.32
+     -4.09,
+     -2.3
     ]
    },
    "soguk_geceler": {
-    "n": 2,
-    "ortalama_c": -3.07
+    "n": 3,
+    "ortalama_c": -2.77
    }
   },
   "TTB:00204B86": {
@@ -93,157 +160,427 @@
    "il": "Mersin",
    "ilce": "Tarsus",
    "tum_geceler": {
-    "n": 14,
-    "ortalama_c": 0.03,
-    "ss_c": 1.47,
+    "n": 15,
+    "ortalama_c": 0.07,
+    "ss_c": 1.42,
     "ga95_c": [
-     -0.74,
-     0.8
+     -0.65,
+     0.78
     ]
    },
    "soguk_geceler": {
-    "n": 2,
-    "ortalama_c": -0.79
+    "n": 3,
+    "ortalama_c": -0.35
    }
   }
  },
  "cift_farki": {
   "LTAF−LTAG": {
-   "n": 14,
-   "ortalama_c": -1.07,
-   "ss_c": 2.02,
+   "n": 15,
+   "ortalama_c": -1.2,
+   "ss_c": 2.01,
    "ga95_c": [
-    -2.13,
-    -0.01
+    -2.22,
+    -0.18
    ]
   },
   "LTAF−LTDA": {
-   "n": 14,
-   "ortalama_c": 2.0,
-   "ss_c": 3.33,
+   "n": 15,
+   "ortalama_c": 1.93,
+   "ss_c": 3.22,
    "ga95_c": [
-    0.26,
-    3.74
+    0.31,
+    3.56
    ]
   },
   "LTAF−LTDB": {
-   "n": 14,
-   "ortalama_c": 0.43,
-   "ss_c": 0.94,
+   "n": 15,
+   "ortalama_c": 0.47,
+   "ss_c": 0.92,
    "ga95_c": [
-    -0.06,
-    0.92
+    0.0,
+    0.93
+   ]
+  },
+  "LTAF−SYN:17320": {
+   "n": 11,
+   "ortalama_c": -6.56,
+   "ss_c": 1.96,
+   "ga95_c": [
+    -7.72,
+    -5.41
+   ]
+  },
+  "LTAF−SYN:17340": {
+   "n": 11,
+   "ortalama_c": -4.59,
+   "ss_c": 1.43,
+   "ga95_c": [
+    -5.43,
+    -3.75
+   ]
+  },
+  "LTAF−SYN:17355": {
+   "n": 11,
+   "ortalama_c": 0.76,
+   "ss_c": 1.57,
+   "ga95_c": [
+    -0.16,
+    1.69
+   ]
+  },
+  "LTAF−SYN:17370": {
+   "n": 11,
+   "ortalama_c": -5.87,
+   "ss_c": 2.77,
+   "ga95_c": [
+    -7.51,
+    -4.23
    ]
   },
   "LTAF−TTB:00204B2B": {
-   "n": 14,
-   "ortalama_c": 1.58,
-   "ss_c": 0.82,
+   "n": 15,
+   "ortalama_c": 1.55,
+   "ss_c": 0.8,
    "ga95_c": [
     1.15,
-    2.01
+    1.95
    ]
   },
   "LTAF−TTB:00204B86": {
-   "n": 14,
-   "ortalama_c": -1.14,
-   "ss_c": 2.06,
+   "n": 15,
+   "ortalama_c": -1.09,
+   "ss_c": 2.0,
    "ga95_c": [
-    -2.22,
+    -2.1,
     -0.07
    ]
   },
   "LTAG−LTDA": {
-   "n": 14,
-   "ortalama_c": 3.07,
-   "ss_c": 3.15,
+   "n": 15,
+   "ortalama_c": 3.13,
+   "ss_c": 3.04,
    "ga95_c": [
-    1.42,
-    4.72
+    1.59,
+    4.67
    ]
   },
   "LTAG−LTDB": {
-   "n": 14,
-   "ortalama_c": 1.5,
-   "ss_c": 1.79,
+   "n": 15,
+   "ortalama_c": 1.67,
+   "ss_c": 1.84,
    "ga95_c": [
-    0.56,
-    2.44
+    0.74,
+    2.6
+   ]
+  },
+  "LTAG−SYN:17320": {
+   "n": 11,
+   "ortalama_c": -5.2,
+   "ss_c": 3.01,
+   "ga95_c": [
+    -6.98,
+    -3.42
+   ]
+  },
+  "LTAG−SYN:17340": {
+   "n": 11,
+   "ortalama_c": -3.23,
+   "ss_c": 1.38,
+   "ga95_c": [
+    -4.04,
+    -2.41
+   ]
+  },
+  "LTAG−SYN:17355": {
+   "n": 11,
+   "ortalama_c": 2.13,
+   "ss_c": 1.63,
+   "ga95_c": [
+    1.17,
+    3.09
+   ]
+  },
+  "LTAG−SYN:17370": {
+   "n": 11,
+   "ortalama_c": -4.51,
+   "ss_c": 2.74,
+   "ga95_c": [
+    -6.13,
+    -2.89
    ]
   },
   "LTAG−TTB:00204B2B": {
-   "n": 14,
-   "ortalama_c": 2.65,
-   "ss_c": 1.73,
+   "n": 15,
+   "ortalama_c": 2.75,
+   "ss_c": 1.72,
    "ga95_c": [
-    1.74,
-    3.56
+    1.88,
+    3.62
    ]
   },
   "LTAG−TTB:00204B86": {
-   "n": 14,
-   "ortalama_c": -0.07,
-   "ss_c": 2.4,
+   "n": 15,
+   "ortalama_c": 0.11,
+   "ss_c": 2.42,
    "ga95_c": [
-    -1.33,
-    1.18
+    -1.11,
+    1.34
    ]
   },
   "LTDA−LTDB": {
-   "n": 14,
-   "ortalama_c": -1.57,
-   "ss_c": 2.95,
+   "n": 15,
+   "ortalama_c": -1.47,
+   "ss_c": 2.88,
    "ga95_c": [
-    -3.12,
-    -0.02
+    -2.92,
+    -0.01
+   ]
+  },
+  "LTDA−SYN:17320": {
+   "n": 11,
+   "ortalama_c": -8.75,
+   "ss_c": 3.2,
+   "ga95_c": [
+    -10.64,
+    -6.85
+   ]
+  },
+  "LTDA−SYN:17340": {
+   "n": 11,
+   "ortalama_c": -6.77,
+   "ss_c": 2.24,
+   "ga95_c": [
+    -8.1,
+    -5.45
+   ]
+  },
+  "LTDA−SYN:17355": {
+   "n": 11,
+   "ortalama_c": -1.42,
+   "ss_c": 1.68,
+   "ga95_c": [
+    -2.41,
+    -0.43
+   ]
+  },
+  "LTDA−SYN:17370": {
+   "n": 11,
+   "ortalama_c": -8.05,
+   "ss_c": 3.48,
+   "ga95_c": [
+    -10.11,
+    -6.0
    ]
   },
   "LTDA−TTB:00204B2B": {
-   "n": 14,
-   "ortalama_c": -0.42,
-   "ss_c": 2.95,
+   "n": 15,
+   "ortalama_c": -0.38,
+   "ss_c": 2.84,
    "ga95_c": [
-    -1.97,
-    1.12
+    -1.82,
+    1.06
    ]
   },
   "LTDA−TTB:00204B86": {
-   "n": 14,
-   "ortalama_c": -3.15,
-   "ss_c": 4.4,
+   "n": 15,
+   "ortalama_c": -3.02,
+   "ss_c": 4.27,
    "ga95_c": [
-    -5.45,
-    -0.84
+    -5.18,
+    -0.86
+   ]
+  },
+  "LTDB−SYN:17320": {
+   "n": 11,
+   "ortalama_c": -7.2,
+   "ss_c": 1.82,
+   "ga95_c": [
+    -8.27,
+    -6.13
+   ]
+  },
+  "LTDB−SYN:17340": {
+   "n": 11,
+   "ortalama_c": -5.23,
+   "ss_c": 1.22,
+   "ga95_c": [
+    -5.95,
+    -4.51
+   ]
+  },
+  "LTDB−SYN:17355": {
+   "n": 11,
+   "ortalama_c": 0.13,
+   "ss_c": 1.33,
+   "ga95_c": [
+    -0.66,
+    0.91
+   ]
+  },
+  "LTDB−SYN:17370": {
+   "n": 11,
+   "ortalama_c": -6.51,
+   "ss_c": 2.65,
+   "ga95_c": [
+    -8.07,
+    -4.94
    ]
   },
   "LTDB−TTB:00204B2B": {
-   "n": 14,
-   "ortalama_c": 1.15,
-   "ss_c": 0.83,
+   "n": 15,
+   "ortalama_c": 1.08,
+   "ss_c": 0.84,
    "ga95_c": [
-    0.71,
-    1.58
+    0.66,
+    1.51
    ]
   },
   "LTDB−TTB:00204B86": {
-   "n": 14,
-   "ortalama_c": -1.57,
-   "ss_c": 2.31,
+   "n": 15,
+   "ortalama_c": -1.55,
+   "ss_c": 2.23,
    "ga95_c": [
-    -2.78,
-    -0.36
+    -2.68,
+    -0.43
+   ]
+  },
+  "SYN:17320−SYN:17340": {
+   "n": 11,
+   "ortalama_c": 1.97,
+   "ss_c": 1.76,
+   "ga95_c": [
+    0.93,
+    3.01
+   ]
+  },
+  "SYN:17320−SYN:17355": {
+   "n": 11,
+   "ortalama_c": 7.33,
+   "ss_c": 2.68,
+   "ga95_c": [
+    5.74,
+    8.91
+   ]
+  },
+  "SYN:17320−SYN:17370": {
+   "n": 11,
+   "ortalama_c": 0.69,
+   "ss_c": 2.11,
+   "ga95_c": [
+    -0.56,
+    1.94
+   ]
+  },
+  "SYN:17320−TTB:00204B2B": {
+   "n": 11,
+   "ortalama_c": 8.17,
+   "ss_c": 2.25,
+   "ga95_c": [
+    6.84,
+    9.5
+   ]
+  },
+  "SYN:17320−TTB:00204B86": {
+   "n": 11,
+   "ortalama_c": 5.17,
+   "ss_c": 2.26,
+   "ga95_c": [
+    3.83,
+    6.51
+   ]
+  },
+  "SYN:17340−SYN:17355": {
+   "n": 11,
+   "ortalama_c": 5.35,
+   "ss_c": 1.42,
+   "ga95_c": [
+    4.51,
+    6.2
+   ]
+  },
+  "SYN:17340−SYN:17370": {
+   "n": 11,
+   "ortalama_c": -1.28,
+   "ss_c": 1.9,
+   "ga95_c": [
+    -2.4,
+    -0.16
+   ]
+  },
+  "SYN:17340−TTB:00204B2B": {
+   "n": 11,
+   "ortalama_c": 6.19,
+   "ss_c": 1.33,
+   "ga95_c": [
+    5.41,
+    6.98
+   ]
+  },
+  "SYN:17340−TTB:00204B86": {
+   "n": 11,
+   "ortalama_c": 3.2,
+   "ss_c": 1.79,
+   "ga95_c": [
+    2.14,
+    4.26
+   ]
+  },
+  "SYN:17355−SYN:17370": {
+   "n": 11,
+   "ortalama_c": -6.64,
+   "ss_c": 2.92,
+   "ga95_c": [
+    -8.36,
+    -4.91
+   ]
+  },
+  "SYN:17355−TTB:00204B2B": {
+   "n": 11,
+   "ortalama_c": 0.84,
+   "ss_c": 1.05,
+   "ga95_c": [
+    0.22,
+    1.46
+   ]
+  },
+  "SYN:17355−TTB:00204B86": {
+   "n": 11,
+   "ortalama_c": -2.15,
+   "ss_c": 2.46,
+   "ga95_c": [
+    -3.61,
+    -0.7
+   ]
+  },
+  "SYN:17370−TTB:00204B2B": {
+   "n": 11,
+   "ortalama_c": 7.48,
+   "ss_c": 3.04,
+   "ga95_c": [
+    5.68,
+    9.27
+   ]
+  },
+  "SYN:17370−TTB:00204B86": {
+   "n": 11,
+   "ortalama_c": 4.48,
+   "ss_c": 2.4,
+   "ga95_c": [
+    3.06,
+    5.9
    ]
   },
   "TTB:00204B2B−TTB:00204B86": {
-   "n": 14,
-   "ortalama_c": -2.72,
-   "ss_c": 2.24,
+   "n": 15,
+   "ortalama_c": -2.64,
+   "ss_c": 2.19,
    "ga95_c": [
-    -3.9,
-    -1.55
+    -3.74,
+    -1.53
    ]
   }
  },
- "guncellendi": "2026-12-30T21:52Z",
+ "guncellendi": "2026-12-31T09:52Z",
  "geriye_donuk": "veri/dogrulama/mikroklima.json (main dalı; iki kış, havalimanları)"
 }
