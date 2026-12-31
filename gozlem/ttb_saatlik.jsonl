@@ -2008,3 +2008,6 @@
 {"id": "00204B79", "zaman": "2026-12-31T06:00:00+03:00", "sicaklik_ort_c": 1.5, "en_dusuk_c": 1.36, "en_yuksek_c": 1.7, "okundu": "2026-12-31T05:22Z"}
 {"id": "00204B79", "zaman": "2026-12-31T07:00:00+03:00", "sicaklik_ort_c": 0.93, "en_dusuk_c": 0.48, "en_yuksek_c": 1.46, "okundu": "2026-12-31T05:22Z"}
 {"id": "00204B79", "zaman": "2026-12-31T08:00:00+03:00", "sicaklik_ort_c": 1.01, "en_dusuk_c": 0.94, "en_yuksek_c": 1.11, "okundu": "2026-12-31T05:22Z"}
+{"id": "00204B2B", "zaman": "2026-12-31T07:00:00+03:00", "sicaklik_ort_c": 2.31, "en_dusuk_c": 1.83, "en_yuksek_c": 2.51, "okundu": "2026-12-31T06:22Z"}
+{"id": "00204B2B", "zaman": "2026-12-31T08:00:00+03:00", "sicaklik_ort_c": 2.73, "en_dusuk_c": 2.34, "en_yuksek_c": 3.09, "okundu": "2026-12-31T06:22Z"}
+{"id": "00204B2B", "zaman": "2026-12-31T09:00:00+03:00", "sicaklik_ort_c": 3.98, "en_dusuk_c": 2.52, "en_yuksek_c": 6.09, "okundu": "2026-12-31T06:22Z"}
