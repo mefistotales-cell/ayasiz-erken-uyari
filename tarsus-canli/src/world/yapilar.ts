@@ -10,7 +10,7 @@ const YAKIN = 125, HUCRE_R = 15;
 const VERT = /* glsl */ `
 ${COMMON}
 attribute vec3 yer; attribute vec4 olcu; // olcu: en, boy, açı, yükseklik
-varying vec3 vP, vN; varying vec4 vK;
+varying vec3 vP, vN; varying vec4 vK; varying vec2 vM;
 void main(){
   float k = 1. - smoothstep(78., 118., uCamKm);
   if (k < .01) { gl_Position = vec4(2., 2., 2., 1.); return; }
@@ -21,20 +21,29 @@ void main(){
   vN = vec3(c * normal.x + s * normal.z, normal.y, -s * normal.x + c * normal.z);
   float h = fract(sin(dot(yer.xz, vec2(12.9898, 78.233))) * 43758.5453);
   vK = vec4(h, position.y, uv);
+  vM = uv * vec2(abs(normal.x) > .5 ? olcu.y : olcu.x, olcu.w / 1.4) * 100.; // duvarda metre
   vP = yer + p; vP.y -= (1. - position.y) * .05;
   gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.);
 }`;
 const FRAG = /* glsl */ `
 ${COMMON}
-varying vec3 vP, vN; varying vec4 vK;
+varying vec3 vP, vN; varying vec4 vK; varying vec2 vM;
 void main(){
   float h = vK.x;
-  vec3 cati = h < .46 ? vec3(.36, .13, .075) : h < .72 ? vec3(.42, .40, .37) : h < .88 ? vec3(.50, .36, .25) : vec3(.24, .28, .31);
-  vec3 duvar = mix(vec3(.58, .53, .45), vec3(.44, .40, .36), fract(h * 7.));
-  vec3 n = normalize(vN); vec3 alb = n.y > .5 ? cati * (.85 + .3 * fract(h * 13.)) : duvar * mix(.55, 1., vK.y);
-  vec3 c = alb * (uSunCol * max(dot(n, uSunDir), 0.) * .9 + uSkyAmb * (.72 + .28 * n.y));
+  vec3 cati = h < .30 ? vec3(.30, .125, .075) : h < .62 ? vec3(.40, .385, .36) : h < .80 ? vec3(.47, .43, .37) : h < .9 ? vec3(.34, .19, .13) : vec3(.27, .29, .31);
+  vec3 duvar = mix(vec3(.62, .56, .47), vec3(.50, .47, .43), fract(h * 7.)); duvar = mix(duvar, vec3(.60, .47, .36), step(.82, fract(h * 17.)));
+  vec3 n = normalize(vN); float yan = step(n.y, .5);
+  // Pencereler: 3 m kat, 3,1 m ara; uzakta titremesin diye ortalamaya erir
+  vec2 g = vM / vec2(3.1, 3.), f = fract(g); float ince = 1. - smoothstep(.25, .7, max(fwidth(g.x), fwidth(g.y)));
+  float pen = step(.27, f.x) * step(f.x, .73) * step(.3, f.y) * step(f.y, .8); pen = mix(.23, pen, ince) * yan * step(3., vM.y / max(vK.y, .01));
+  float oda = fract(sin(dot(floor(g) + h * 91., vec2(12.9898, 78.233))) * 43758.5453);
+  vec3 alb = mix(cati * (.85 + .3 * fract(h * 13.)), duvar * mix(.62, 1., smoothstep(0., .35, vK.y)), yan);
+  float kenar = (1. - yan) * (1. - smoothstep(.03, .07, min(min(vK.z, 1. - vK.z), min(vK.w, 1. - vK.w)))); alb = mix(alb, alb * 1.25, kenar);
+  alb = mix(alb, vec3(.07, .09, .11), pen * .8);
+  vec3 c = alb * (uSunCol * max(dot(n, uSunDir), 0.) * .95 + uSkyAmb * (.95 + .25 * n.y) + uSunCol * .07 * yan);
+  c += pen * ince * mix(uHaze, uZenith, .4) * .10 * (.5 + oda);
   float gece = 1. - smoothstep(-.02, .45, uDay);
-  if (n.y < .5) c += vec3(1., .62, .26) * step(.45, fract(h * 29.)) * .5 * gece * smoothstep(.1, .5, vK.y);
+  c += vec3(1., .62, .26) * mix(.25, step(.55, oda), ince) * pen * .9 * gece;
   gl_FragColor = vec4(haze(c, vP), 1.);
   ${OUT}
 }`;

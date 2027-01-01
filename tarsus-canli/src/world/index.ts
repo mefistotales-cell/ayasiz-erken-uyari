@@ -31,7 +31,8 @@ export interface Stage extends World {
   frame(dt: number): void; progress(): number;
 }
 
-export async function createStage(canvas: HTMLCanvasElement): Promise<Stage> {
+/** `ek`: filmin daha ince zemin karoları (yalnız geliştirmede, public/film). */
+export async function createStage(canvas: HTMLCanvasElement, ek?: Manifest['img']): Promise<Stage> {
   const coarse = matchMedia('(pointer: coarse)').matches, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const renderer = new T.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, coarse ? 1.5 : 1.6)); renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.82;
@@ -43,7 +44,7 @@ export async function createStage(canvas: HTMLCanvasElement): Promise<Stage> {
     fetch('geo/tiles.json').then((r) => r.json() as Promise<Manifest>), R.global('geo/mask.webp'), R.relief('geo/base-h.webp'),
   ]);
   const noise = noiseTexture(), vol = noise3D(); // se calculan mientras llega lo de arriba
-  const [manifest, mask, relief] = await loading;
+  const [manifest, mask, relief] = await loading; if (ek) Object.assign(manifest.img, ek);
   for (let i = 0; i < relief.m.length; i++) relief.half[i] = T.DataUtils.toHalfFloat(altToY(relief.m[i]!));
   const rel = new T.DataTexture(relief.half, relief.w, relief.h, T.RedFormat, T.HalfFloatType); rel.internalFormat = 'R16F'; rel.magFilter = rel.minFilter = T.LinearFilter; rel.needsUpdate = true;
   mask.wrapS = mask.wrapT = T.ClampToEdgeWrapping;
@@ -149,7 +150,7 @@ export async function createStage(canvas: HTMLCanvasElement): Promise<Stage> {
       to(u.uBiomeOn, stage.toggles.ortu ? 1 : 0); to(u.uCloudOn, stage.toggles.bulut ? 1 : 0); to(u.uRainOn, stage.toggles.yagmur ? 1 : 0); to(u.uSnowOn, snowGoal);
       clouds.mesh.visible = u.uCloudOn.value > 0.01 && rig.km > 110; weather.rainOn = stage.toggles.yagmur ? 1 : 0; weather.raysOn = stage.toggles.simsek ? 1 : 0; weather.tick(dt);
       bloom.enabled = u.uDay.value < 0.97; bloom.strength = 0.06 + 0.2 * (1 - u.uDay.value); bloom.threshold = 0.35 + 0.65 * u.uDay.value;
-      terrain.update(camera, rig.ahead()); if (biome) flora.tick(dt, rig.target, rig.km, camera); yapilar.tick(dt, rig.target, rig.km); clouds.render(renderer, camera); composer.render(dt);
+      terrain.update(camera, rig.ahead()); if (biome && !ek) flora.tick(dt, rig.target, rig.km, camera); yapilar.tick(dt, rig.target, rig.km); clouds.render(renderer, camera); composer.render(dt);
     },
   };
   return stage;

@@ -4,7 +4,7 @@ import { altToY, BOX, EXAG, tileSize, tileX, tileZ, U } from './geo';
 import { COMMON, OUT } from './glsl';
 import type { HeightReq, HeightRes } from './height.worker';
 
-const N = 64, MINZ = 8, LOCAL_IMG = 14, MAXZ = 14, MAXH = 12, FINE = 4;
+const N = 64, MINZ = 8, LOCAL_IMG = 14, MAXH = 12, FINE = 4;
 
 export interface Manifest { img: Record<string, string[]>; h: Record<string, string[]> }
 
@@ -64,6 +64,7 @@ void main(){
     vec3 low = textureLod(uBase, bUv, 1.).rgb;
     vec3 prev = texture(uPrev, uPrevUv.xy + vUv * uPrevUv.zw).rgb;
     alb = mix(uMatch > 1.5 ? matched(uPrev, uPrevUv.xy + vUv * uPrevUv.zw, low) : prev, matched(uImg, vUv, low), uFade);
+    alb *= 1. - .34 * smoothstep(.22, .62, dot(alb, vec3(.3, .6, .1))); // açık renkli şehir zemini patlamasın
   } else {
     alb = texture(uPrev, uPrevUv.xy + vUv * uPrevUv.zw).rgb;
     if (uOwn > .5) alb = mix(alb, texture(uImg, vUv).rgb, uFade);
@@ -180,7 +181,7 @@ export class Terrain {
   /** Sube la textura a la tarjeta al montar la tesela, no al enseñarla. */
   upload: (t: T.Texture) => void = () => {};
   private seq = 0; private active = 0; private frame = 0;
-  private hasImg: Set<string>; private hasH: Set<string>;
+  private hasImg: Set<string>; private hasH: Set<string>; private maxZ: number;
   private queue: { t: Tile; pri: number }[] = [];
   private frustum = new T.Frustum(); private box = new T.Box3(); private mat4 = new T.Matrix4();
   private blank = new T.DataTexture(new Uint8Array([20, 30, 38, 255]), 1, 1);
@@ -189,7 +190,7 @@ export class Terrain {
   constructor(shared: Record<string, T.IUniform>, manifest: Manifest, private aniso: number, private detail: number) {
     this.uniforms = shared;
     const set = (r: Record<string, string[]>) => new Set(Object.entries(r).flatMap(([z, l]) => l.map((k) => `${z}/${k}`)));
-    this.hasImg = set(manifest.img); this.hasH = set(manifest.h);
+    this.hasImg = set(manifest.img); this.hasH = set(manifest.h); this.maxZ = Math.max(...Object.keys(manifest.img).map(Number));
     this.blank.needsUpdate = true;
     this.worker.onmessage = (e: MessageEvent<HeightRes>) => { this.waiting.get(e.data.id)?.(e.data); this.waiting.delete(e.data.id); };
     // Malla compartida: rejilla + faldón que tapa grietas entre niveles
@@ -229,11 +230,11 @@ export class Terrain {
     return this.hasH.has(`${z}/${x}/${y}`) ? `${this.here}geo/h/${z}/${x}/${y}.webp` : null;
   }
   private imgUrl(z: number, x: number, y: number): string | null {
-    return this.hasImg.has(`${z}/${x}/${y}`) ? `${this.here}geo/img/${z}/${x}/${y}.webp` : null;
+    return this.hasImg.has(`${z}/${x}/${y}`) ? `${this.here}${z > LOCAL_IMG ? 'film' : 'geo'}/img/${z}/${x}/${y}.webp` : null;
   }
   /** ¿Dividir aporta imagen o relieve nuevos? Si no, en mar abierto se queda como está. */
   private gains(t: Tile) {
-    return (t.gain ??= t.z < MAXZ && [0, 1, 2, 3].some((k) => { const x = t.x * 2 + (k & 1), y = t.y * 2 + (k >> 1); return !!(this.imgUrl(t.z + 1, x, y) || this.heightUrl(t.z + 1, x, y)); }));
+    return (t.gain ??= t.z < this.maxZ && [0, 1, 2, 3].some((k) => { const x = t.x * 2 + (k & 1), y = t.y * 2 + (k >> 1); return !!(this.imgUrl(t.z + 1, x, y) || this.heightUrl(t.z + 1, x, y)); }));
   }
   private async load(t: Tile) {
     const { z, x, y } = t;

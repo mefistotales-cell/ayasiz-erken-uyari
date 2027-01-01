@@ -121,7 +121,8 @@ async function start() {
   ui = mount(document.querySelector<HTMLElement>('#ui')!, actions);
   const paint = () => { if (dirty) { dirty = false; ui.render(state); } };
   paint();
-  try { stage = await createStage(canvas); }
+  const cekim = import.meta.env.DEV && new URLSearchParams(location.search).has('film');
+  try { stage = await createStage(canvas, cekim ? await json<Record<string, string[]>>('film/tiles.json', {}) : undefined); }
   catch (e) { console.error(e); document.body.insertAdjacentHTML('beforeend', '<p style="position:fixed;inset:auto 0 12%;z-index:99;text-align:center;color:#f4efe4;font:16px system-ui;padding:0 24px">Bu tarayıcı 3B haritayı çizemiyor. Chrome, Safari, Edge ya da Firefox\'un yeni bir sürümünü dene.</p>'); return; }
   stage.clock = clock;
   views = createLayers(stage);
@@ -168,6 +169,13 @@ async function start() {
 
   const cover = () => { stage.covered = [...document.querySelectorAll('#ui .ev-surface, #ui .ev-card')].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height);
     const card = innerWidth < 900 && state.selected && document.querySelector('#ui .ev-card')?.getBoundingClientRect(); stage.low = card && card.width > innerWidth * 0.7 ? innerHeight - card.top : 0; };
+  // Tanıtım filmi yalnız geliştirme sunucusunda: kareleri tools/film/cek.mjs ister, harita kendi kendine çizmez
+  if (cekim) {
+    for (const k of ['ayaz', 'olcum', 'yangin', 'deprem', 'ucak', 'bulut', 'yagmur', 'simsek'] as ToggleId[]) actions.toggle(k, false);
+    stage.camera.clearViewOffset(); document.querySelector<HTMLElement>('#ui')!.hidden = true; live();
+    const tik = (dt: number) => { for (const [id, v] of Object.entries(views) as [ToggleId, LayerView<unknown>][]) if (v.object.visible || state.visible[id]) v.tick?.(dt, stage.uniforms.uTime.value); };
+    await (await import('./film')).film(stage, { mahalleler: views.mahalleler as never, yerler: views.yerler, tik }, () => state.mahalleler, () => state.yerler); return;
+  }
   let last = performance.now(), n = 0, based = 0;
   stage.renderer.setAnimationLoop((t) => {
     // Kamera dururken 30 kare yeter: işin ve pilin yarısı

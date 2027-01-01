@@ -5,3 +5,5 @@ tools/bake/cache
 .vercel
 .DS_Store
 *.log
+tools/film/veri/
+public/film/
