@@ -1,0 +1,28 @@
+{
+  "name": "canli-tarsus",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tarsus'un canlı 3B haritası: 180 mahalle ve köy, don tahmini, ölçümler, uydu, deprem ve uçaklar",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types --test server/*.test.ts src/data/*.test.ts src/game/*.test.ts src/world/*.test.ts"
+  },
+  "dependencies": {
+    "@fontsource/alegreya-sans": "^6.0.1",
+    "@fontsource/marcellus": "^6.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

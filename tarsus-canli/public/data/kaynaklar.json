@@ -1,0 +1,72 @@
+[
+ {
+  "what": "Mahalle adları, köy merkezleri, 46 mahallenin ve ilçenin sınırı",
+  "name": "OpenStreetMap katkıcıları (Overture Maps üzerinden)",
+  "url": "https://www.openstreetmap.org/copyright",
+  "license": "ODbL 1.0",
+  "period": "Overture 2026-12-16.0 sürümü"
+ },
+ {
+  "what": "134 köyün yaklaşık alanı (resmî sınır değil)",
+  "name": "Bu proje: arazide yürüme süresine göre en yakın köy merkezi",
+  "url": "https://docs.overturemaps.org/",
+  "license": "ODbL 1.0 (OpenStreetMap noktalarından türetildi)",
+  "period": "hesap"
+ },
+ {
+  "what": "Binalar (yükseklikleri temsilî)",
+  "name": "Overture Maps: OpenStreetMap ve açık bina verileri",
+  "url": "https://docs.overturemaps.org/attribution/",
+  "license": "ODbL 1.0",
+  "period": "2026-12-16.0 sürümü"
+ },
+ {
+  "what": "Uydu görüntüsü",
+  "name": "EOxCloudless, EOX IT Services GmbH (değiştirilmiş Copernicus Sentinel verisi 2016 ve 2017 içerir)",
+  "url": "https://cloudless.eox.at",
+  "license": "CC BY 4.0",
+  "period": "2016 sürümü"
+ },
+ {
+  "what": "Arazi yüksekliği",
+  "name": "Terrain Tiles (AWS Open Data, Mapzen/Tilezen; SRTM, GMTED, ETOPO1)",
+  "url": "https://registry.opendata.aws/terrain-tiles/",
+  "license": "Açık veri, kaynak gösterilerek",
+  "period": "durağan"
+ },
+ {
+  "what": "Arazi örtüsü",
+  "name": "ESA WorldCover 10 m, Contains modified Copernicus Sentinel data",
+  "url": "https://esa-worldcover.org",
+  "license": "CC BY 4.0",
+  "period": "2021"
+ },
+ {
+  "what": "Gece ışıkları",
+  "name": "NASA Black Marble (VIIRS)",
+  "url": "https://earthobservatory.nasa.gov/features/NightLights",
+  "license": "NASA açık verisi",
+  "period": "durağan"
+ },
+ {
+  "what": "Bulut, yağış ve şimşek",
+  "name": "EUMETSAT Meteosat Üçüncü Nesil",
+  "url": "https://view.eumetsat.int",
+  "license": "© EUMETSAT",
+  "period": "canlı, yaklaşık 30 dk gecikmeli"
+ },
+ {
+  "what": "Kar örtüsü",
+  "name": "NASA GIBS, VIIRS NDSI",
+  "url": "https://www.earthdata.nasa.gov/gibs",
+  "license": "NASA açık verisi",
+  "period": "son 12 gün"
+ },
+ {
+  "what": "Harita motoru ve görünümü",
+  "name": "España viva, ManuFrauca",
+  "url": "https://github.com/ManuFrauca/espana-viva",
+  "license": "MIT",
+  "period": "Tarsus için uyarlandı"
+ }
+]
