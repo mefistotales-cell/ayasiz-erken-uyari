@@ -46,7 +46,7 @@ KAPSAM = {'h': lambda z: karolar(DUNYA, z) if z < 11 else ilce_karo(z, 14 if z =
 def al(yol, url):
     f = CACHE / yol
     if not f.exists():
-        if not hasattr(yerel, 's'): yerel.s = requests.Session(); yerel.s.headers['User-Agent'] = 'tarsus-canli/0.1 (static map)'
+        if not hasattr(yerel, 's'): yerel.s = requests.Session(); yerel.s.headers['User-Agent'] = 'canli-harita/0.1'
         for k in range(5):
             try:
                 r = yerel.s.get(url, timeout=(8, 40)); r.raise_for_status(); Image.open(io.BytesIO(r.content)).verify()
