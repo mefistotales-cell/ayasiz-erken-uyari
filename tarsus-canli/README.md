@@ -13,6 +13,11 @@ npx vite build && npx vite preview
 node --experimental-strip-types server/check.ts   # bütün canlı kaynakları çağırır
 ```
 
+## Uçuş filmi
+
+`tools/film/google_earth.py`, Google Earth Pro için uçuş dosyası (KML turu) üretir: `python tools/film/google_earth.py tur.kml` 180 mahalle ve köyle 11 tarihî yerin hepsini, sonuna `kisa` eklenince yalnız 11 durağı gezer. Video, Google Earth'ün kendi Movie Maker aracıyla çekilir.
+Google Earth görüntüsü tanıtım ve reklamda kullanılamaz; paylaşılan videoda Google ve görüntü sağlayıcısının yazısı görünür kalmalıdır ([kurallar](https://about.google/brand-resource-center/products-and-services/geo-guidelines/)).
+
 ## Bilinmesi gerekenler
 
 - **Sınırlar:** ilçe sınırı ve 46 şehir mahallesi OpenStreetMap kaydıdır. 134 köyün alanı hesaptır (en yakın köy merkezine yürüme süresi); resmî sınır değildir, haritada kesikli çizilir.
