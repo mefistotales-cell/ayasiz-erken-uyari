@@ -1,21 +1,21 @@
 # Ayaz çalışma raporu
 
-Üretildi: 2027-01-01T21:24Z
+Üretildi: 2027-01-01T21:53Z
 
 ## Kaynak sağlığı
 
 | Kaynak | Durum | Veri yaşı (sa) | 7 günde çalışma / hata |
 |---|---|---|---|
-| aifs | tamam | 0.0 | 20 / 0 |
-| bulten | tamam | 0.0 | 20 / 1 |
-| ens | tamam | 0.0 | 20 / 0 |
-| gefs | tamam | 0.0 | 20 / 0 |
-| kayit | tamam | 0.0 | 20 / 0 |
-| lst | tamam | 0.0 | 20 / 0 |
-| met | tamam | 0.0 | 20 / 0 |
-| metar | tamam | 0.0 | 20 / 0 |
-| synop | tamam | 0.0 | 20 / 0 |
-| ttb | tamam | 0.6 | 333 / 0 |
+| aifs | tamam | 0.0 | 19 / 0 |
+| bulten | tamam | 0.0 | 19 / 1 |
+| ens | tamam | 0.0 | 19 / 0 |
+| gefs | tamam | 0.0 | 19 / 0 |
+| kayit | tamam | 0.0 | 19 / 0 |
+| lst | tamam | 0.0 | 19 / 0 |
+| met | tamam | 0.0 | 19 / 0 |
+| metar | tamam | 0.0 | 19 / 0 |
+| synop | tamam | 0.0 | 19 / 0 |
+| ttb | tamam | 0.0 | 334 / 0 |
 
 ## Ölçüm
 
@@ -25,12 +25,12 @@
 
 | TTB istasyonu | Son ölçüm | Veri yaşı (sa) | Son 24 saatte saat | Teşhis |
 |---|---|---|---|---|
-| Ali Efendioğlu | 2027-01-01T23:00:01+03:00 | 0.9 | 24 | tamam |
-| Hacıbozan | 2027-01-01T22:00:15+03:00 | 1.9 | 23 | tamam |
-| Camilimanda | 2027-01-01T23:00:01+03:00 | 0.9 | 23 | tamam |
-| Deliminnet | 2027-01-01T23:00:16+03:00 | 0.9 | 24 | tamam |
-| Özlüce | 2027-01-01T23:00:09+03:00 | 0.9 | 24 | tamam |
-| Verimli İklim İstasyonu | 2027-01-01T23:00:01+03:00 | 0.9 | 22 | tamam |
+| Ali Efendioğlu | 2027-01-02T00:00:01+03:00 | 0.9 | 24 | tamam |
+| Hacıbozan | 2027-01-01T22:00:15+03:00 | 2.9 | 22 | tamam |
+| Camilimanda | 2027-01-02T00:00:01+03:00 | 0.9 | 24 | tamam |
+| Deliminnet | 2027-01-02T00:00:16+03:00 | 0.9 | 24 | tamam |
+| Özlüce | 2027-01-01T23:00:09+03:00 | 1.9 | 23 | tamam |
+| Verimli İklim İstasyonu | 2027-01-01T23:00:01+03:00 | 1.9 | 21 | tamam |
 
 ## Doğruluk (tahmin − ölçüm, °C)
 

@@ -1,6 +1,6 @@
 {
  "aciklama": "Ayaz'ın kendi verisinden ürettiği ve yeni, bağımsız veriyle sınadığı bulgular. Tutmayan silinir. Yayındaki tahmine kendiliğinden uygulanmaz.",
- "guncellendi": "2027-01-01T21:22Z",
+ "guncellendi": "2027-01-01T21:52Z",
  "sayilar": {
   "dogrulandi": 0,
   "aday": 5,
@@ -31,7 +31,7 @@
      0.71
     ]
    },
-   "son_sinama": "2027-01-01T21:22Z"
+   "son_sinama": "2027-01-01T21:52Z"
   },
   {
    "id": "duzeltme_adayi:soguk_ayri",
@@ -57,7 +57,7 @@
      0.171
     ]
    },
-   "son_sinama": "2027-01-01T21:22Z"
+   "son_sinama": "2027-01-01T21:52Z"
   },
   {
    "id": "istasyon_sapmasi:LTAF",
@@ -83,7 +83,7 @@
      -0.312
     ]
    },
-   "son_sinama": "2027-01-01T21:22Z"
+   "son_sinama": "2027-01-01T21:52Z"
   },
   {
    "id": "istasyon_sapmasi:LTDA",
@@ -109,7 +109,7 @@
      0.19
     ]
    },
-   "son_sinama": "2027-01-01T21:22Z"
+   "son_sinama": "2027-01-01T21:52Z"
   },
   {
    "id": "istasyon_sapmasi:LTDB",
@@ -135,7 +135,7 @@
      -0.724
     ]
    },
-   "son_sinama": "2027-01-01T21:22Z"
+   "son_sinama": "2027-01-01T21:52Z"
   }
  ],
  "elenen": []
