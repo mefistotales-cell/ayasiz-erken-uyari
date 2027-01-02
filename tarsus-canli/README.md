@@ -13,6 +13,20 @@ npx vite build && npx vite preview
 node --experimental-strip-types server/check.ts   # bütün canlı kaynakları çağırır
 ```
 
+## Poster harita
+
+`tools/poster/`, QGIS ile A2 duvar haritası çizer (PDF ve PNG): kabartma, orman, yerleşim, yollar, 180 mahalle ve köy, 11 tarihî yer, şehir merkezi büyütmesi.
+
+```
+python indir.py <veri>                 # Overture Maps: su, yol, bina, zirve
+python yazitipi.py <fontsource klasörü> && fc-cache -f
+python kabartma.py <veri> <iş>         # zemin, yaklaşık 80 sn
+python veri.py <veri> <iş>             # çizgiler ve noktalar
+QT_QPA_PLATFORM=offscreen python3.12 harita.py <iş> tarsus-poster 300    # QGIS 3.34 ya da üstü
+```
+
+`harita.py` adı yazılamayan ya da başka yazıya değen köy kalırsa bunu ekrana yazar. 134 köyün sınırı resmî değil, yaklaşıktır.
+
 ## Uçuş filmi
 
 `tools/film/google_earth.py`, Google Earth Pro için uçuş dosyası (KML turu) üretir: `python tools/film/google_earth.py tur.kml` 180 mahalle ve köyle 11 tarihî yerin hepsini, sonuna `kisa` eklenince yalnız 11 durağı gezer. Video, Google Earth'ün kendi Movie Maker aracıyla çekilir.
