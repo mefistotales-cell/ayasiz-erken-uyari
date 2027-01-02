@@ -23,6 +23,7 @@ python yazitipi.py <fontsource klasörü> && fc-cache -f
 python kabartma.py <veri> <iş>         # zemin, yaklaşık 80 sn
 python veri.py <veri> <iş>             # çizgiler ve noktalar
 QT_QPA_PLATFORM=offscreen python3.12 harita.py <iş> tarsus-poster 300    # QGIS 3.34 ya da üstü
+python matbaa.py tarsus-poster.pdf matbaa.pdf    # 3 mm kesim payı
 ```
 
 `harita.py` adı yazılamayan ya da başka yazıya değen köy kalırsa bunu ekrana yazar. 134 köyün sınırı resmî değil, yaklaşıktır.
