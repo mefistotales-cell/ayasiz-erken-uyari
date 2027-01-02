@@ -5,7 +5,7 @@
   "kaynak_turu": "olcum",
   "kullanim": "istasyonun ölçtüğü hava sıcaklığı, nem, yağış, rüzgâr, yaprak ıslaklığı, toprak nemi"
  },
- "guncelleme": "2027-01-02T16:21Z",
+ "guncelleme": "2027-01-02T16:51Z",
  "istasyonlar": {
   "00212B8D": {
    "ad": "Verimli İklim İstasyonu",
@@ -633,7 +633,7 @@
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-15T22:00:00+03:00",
    "seri_son_saat": "2027-01-02T14:00:00+03:00",
-   "son_olcum_yas_dk": 22,
+   "son_olcum_yas_dk": 52,
    "son_24s_saat": 24,
    "son_24s_en_uzun_bosluk_saat": 1.0,
    "kalite_isaretli_24s": 0,
@@ -697,7 +697,7 @@
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-15T20:00:00+03:00",
    "seri_son_saat": "2027-01-02T18:00:00+03:00",
-   "son_olcum_yas_dk": 22,
+   "son_olcum_yas_dk": 52,
    "son_24s_saat": 24,
    "son_24s_en_uzun_bosluk_saat": 1.0,
    "kalite_isaretli_24s": 0,
@@ -806,15 +806,15 @@
     {
      "baslangic": "2027-01-02T01:15:16+03:00",
      "bitis": null,
-     "saat": 18.1
+     "saat": 18.6
     }
    ],
    "kesinti_sayisi": 19,
    "ilk_kayit": "2026-12-15T06:00:00+03:00",
    "seri_son_saat": "2027-01-01T22:00:00+03:00",
-   "son_olcum_yas_dk": 1087,
-   "son_24s_saat": 5,
-   "son_24s_en_uzun_bosluk_saat": 18.1,
+   "son_olcum_yas_dk": 1117,
+   "son_24s_saat": 4,
+   "son_24s_en_uzun_bosluk_saat": 18.6,
    "kalite_isaretli_24s": 0,
    "geceler": {
     "2027-01-01": {
@@ -876,7 +876,7 @@
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-15T21:00:00+03:00",
    "seri_son_saat": "2027-01-02T19:00:00+03:00",
-   "son_olcum_yas_dk": 22,
+   "son_olcum_yas_dk": 52,
    "son_24s_saat": 24,
    "son_24s_en_uzun_bosluk_saat": 1.0,
    "kalite_isaretli_24s": 0,
@@ -940,7 +940,7 @@
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-15T22:00:00+03:00",
    "seri_son_saat": "2027-01-02T17:00:00+03:00",
-   "son_olcum_yas_dk": 22,
+   "son_olcum_yas_dk": 52,
    "son_24s_saat": 24,
    "son_24s_en_uzun_bosluk_saat": 1.0,
    "kalite_isaretli_24s": 0,
@@ -1004,7 +1004,7 @@
    "kesinti_sayisi": 0,
    "ilk_kayit": "2026-12-15T22:00:00+03:00",
    "seri_son_saat": "2027-01-02T18:00:00+03:00",
-   "son_olcum_yas_dk": 22,
+   "son_olcum_yas_dk": 52,
    "son_24s_saat": 24,
    "son_24s_en_uzun_bosluk_saat": 1.0,
    "kalite_isaretli_24s": 0,
