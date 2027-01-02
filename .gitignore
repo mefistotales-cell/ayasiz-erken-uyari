@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 .onbellek/
+# Depo herkese açık: ekibin fiyat, müşteri ve yazışma içeren çıktıları git'e girmez
+ihracat/ciktilar/
