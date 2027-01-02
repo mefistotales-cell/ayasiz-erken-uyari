@@ -24,4 +24,4 @@ Körfez'de Birleşik Arap Emirlikleri rakamlarında yeniden ihracatı belirt; ü
 ## Teslim
 
 Bir sayfayı geçme: tek cümlelik sonuç, ülke tablosu, fırsat, risk, kaynaklar. Her rakamın yanında yıl, birim ve bağlantı olsun.
-Arama özetinde gördüğün ama kaynağını açamadığın rakamı "teyit edilmedi" diye işaretle.
+Arama özetinde gördüğün ama kaynağını açamadığın rakamı "doğrulanmadı" diye işaretle.

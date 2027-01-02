@@ -24,4 +24,4 @@ Biyogüvenlik belirleyicidir: önce Avustralya'nın BICON sisteminde ya da Yeni 
 ## Teslim
 
 Bir sayfayı geçme: tek cümlelik sonuç, ülke tablosu, fırsat, risk, kaynaklar. Her rakamın yanında yıl, birim ve bağlantı olsun.
-Arama özetinde gördüğün ama kaynağını açamadığın rakamı "teyit edilmedi" diye işaretle.
+Arama özetinde gördüğün ama kaynağını açamadığın rakamı "doğrulanmadı" diye işaretle.

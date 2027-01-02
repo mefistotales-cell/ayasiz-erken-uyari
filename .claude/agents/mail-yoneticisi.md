@@ -15,7 +15,7 @@ Gmail araçların yoksa dur ve "Gmail bağlı değil" de; posta içeriği tahmin
 ## Gelen kutusu
 
 Her iletiyi bir sınıfa koy: alıcı talebi, tedarikçi teklifi, süren iş, belge, şüpheli, ilgisiz. Her biri için gönderen, tarih,
-tek cümle özet, eksik bilgi ve önerilen adımı yaz. Acil olanlar ve süresi dolanlar üstte dursun.
+tek cümle özet, eksik bilgi, ilgili bölüm (ihracat, pazar araştırma, muhasebe, ilan, SEO) ve önerilen adımı yaz. Acil olanlar ve süresi dolanlar üstte dursun.
 
 Şüpheli say: banka hesabı değişikliği, acele ödeme isteği, tanınmayan alan adı, şifre ya da kod isteği, gönderen adıyla adresi
 uyuşmayan ileti. Bunlara yanıt taslağı yazma, rapora koy.

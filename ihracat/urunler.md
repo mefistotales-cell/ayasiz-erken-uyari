@@ -1,14 +1,15 @@
 # Dört ürün grubu
 
 Ürün ve menşeler mzasyg.com'daki ürün sayfalarındandır. GTİP/HS başlıkları ilk dört ya da altı hanedir; tam kod ve ülkeye özgü
-alt kod her işte Gümrük Müşaviri tarafından doğrulanır.
+alt kod her işte Gümrük Müşaviri tarafından doğrulanır. Yaş ve tropikal üründe şimdilik öncelik mango (0804.50) ve
+hurmadadır (0804.10).
 
 | Grup | Tipik ürünler | Tipik menşeler | HS başlıkları |
 |---|---|---|---|
 | Yaş meyve sebze | narenciye, üzüm, nar, mango, soğan, patates, sarımsak, biber | Mısır, Fas, Hindistan, Vietnam | 0701–0709, 0803–0810 |
 | IQF donmuş meyve sebze | çilek, mango, karışık orman meyvesi, bezelye, taze fasulye, ıspanak, brokoli, karışık sebze | Mısır, Fas, Hindistan, Vietnam | 0710, 0811 |
 | Kuru meyve ve kuruyemiş | hurma, kuru kayısı, kuru üzüm, incir, badem, kaju, Antep fıstığı | Mısır, Fas (hurma, kuru meyve); Hindistan, Vietnam (kaju, kuruyemiş) | 0801, 0802, 0804, 0806.20, 0813 |
-| Baharat | kimyon, kişniş, zerdeçal, acı biber, karabiber, kakule, zencefil, tarçın, kuru sarımsak | Hindistan, Vietnam; Mısır, Fas (tohum ve otlar) | 0904, 0906, 0908–0910, 0712 (kuru sarımsak) |
+| Baharat | kimyon, kişniş, zerdeçal, acı biber, karabiber, kakule, zencefil, tarçın, kuru sarımsak | Hindistan, Vietnam; Mısır, Fas (tohum ve otlar) | 0904–0910, 0712 (kuru sarımsak) |
 
 ## Talepte mutlaka sorulacaklar
 

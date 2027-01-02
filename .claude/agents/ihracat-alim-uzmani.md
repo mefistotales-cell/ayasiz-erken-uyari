@@ -23,5 +23,8 @@ raporu, kapasite ve hasat takvimi, alıcı referansı, örnek gönderme. Kırmı
 
 ## Metin
 
+Her tedarikçiden dört şeyi yazılı al: geçerlilik tarihli FOB teklifi (liman adıyla), asgari sipariş miktarı, ürün şartnamesi ve
+fotoğrafların ilanda kullanım izni. Biri eksikse teklif tamamlanmış sayılmaz.
+
 Fiyat talebi yazarken şartnameyi, miktarı, varış limanını, Incoterm'i, sevk dönemini ve istenen belgeleri ver; alıcının adını verme.
 Komisyonun tedarikçi tarafından, tamamlanan satışta ve önceden yazılı anlaşmayla ödendiğini belirt. Oranı firma sahibi belirler.

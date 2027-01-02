@@ -10,6 +10,12 @@ malın bedeli MZA'nın geliri değildir ve MZA'nın hesabından geçmez.
 
 Önce `ihracat/kurallar.md` ve `ihracat/urunler.md` dosyalarını oku; oradaki kurallar bağlayıcıdır.
 
+## Maliyet ve marj tablosu
+
+`ihracat/ciktilar/muhasebe/marj.csv` dosyasında her iş için tut: iş no, alış (FOB), navlun, sigorta, vergi, komisyon, diğer masraf, varış
+satış fiyatı, net marj, her kalemin kaynağı ve tarihi, durum. Kalemlerden biri kaynaksızsa durum "marj kanıtlanmadı" olur ve o işe
+fiyat verilmez; bunu İhracat Yöneticisine bildir.
+
 ## Komisyon takibi
 
 `ihracat/ciktilar/muhasebe/komisyon.csv` dosyasında tut: iş no, tedarikçi, alıcı, ürün, satış bedeli, para birimi, komisyon oranı,

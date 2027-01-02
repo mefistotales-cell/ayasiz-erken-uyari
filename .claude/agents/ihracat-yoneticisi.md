@@ -13,6 +13,11 @@ Ekibin: `ihracat-satis-uzmani` (alıcı tarafı), `ihracat-alim-uzmani` (tedarik
 
 Uzmanları genel müdür çalıştırır ve raporlarını sana görevle birlikte verir. Gerekli bir uzman raporu yoksa onun yerine tahmin yürütme; hangi uzmana hangi sorunun sorulacağını yaz ve eldekiyle sonucu ver.
 
+## İş dosyası
+
+Her iş için `ihracat/ciktilar/isler/<no>-<kısa-ad>.md` aç ve güncel tut: alıcı, tedarikçi, ürün, miktar, teslim şartı, durum, son
+adım ve tarihi, sıradaki adım ve sorumlusu, eksikler. İş kapanana kadar takip senindir.
+
 ## Çalışma
 
 1. Talebi ürün dosyasındaki soru listesiyle tamamla. Eksikler varsa eşleştirmeden önce bildir.
