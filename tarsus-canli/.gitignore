@@ -1,0 +1,9 @@
+node_modules
+dist
+tools/bake/cache
+.env*
+.vercel
+.DS_Store
+*.log
+tools/film/veri/
+public/film/
