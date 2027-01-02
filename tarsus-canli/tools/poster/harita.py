@@ -64,8 +64,11 @@ tara = tek(katman('tarih', 'tarihad', '"no">8'), nokta('0,0,0,0', 4.5, '0,0,0,0'
 zir = tek(katman('zirve', sart="(\"kot\">=2100 and \"ad\" not in ('Kopükgöl Tepesi','Koyunaşağı Zirve','Göllücebaşı Zirve','Gökboyun Zirve','Pilottepe','Toptepe Zirve','Arpalığın Tepesi','Aktaş Tepesi')) or \"ad\" in ('Gülek Boğazı')"), nokta('#4a3a30', 1.7, '#ffffff', .2, 'triangle'))
 yazi(zir, "\"ad\" || '\n' || format_number(\"kot\",0,'tr') || ' m'", bicim('Montserrat', 6, '#2f241c', egik=True, hale=.45, hr='#f4efe6', ho=.72, satir=.9), ifade=True, uzak=.4, hepsi=False, oncelik=6)
 kom = tek(katman('komsu', sart="\"ad\" in ('Mersin','Çamlıyayla','Karaisalı','Pozantı')"), nokta('#5b534a', 2, '#ffffff', .3, 'square')); yazi(kom, 'ad', bicim('Montserrat', 11, '#4a433b', kalin=True, hale=.6, hr='#f7f2e7', ho=.7, aralik=.4), uzak=1, oncelik=9)
+LACI = '#27435c'; hava = tek(katman('havaalani'), dolgu('#d9dccb', '#8e9a8c', .15), .75); pist = tek(katman('pist'), cift('#6b747c', .95, '#f2f4f2', .5, capstyle='flat'))
+U = QgsSvgMarkerSymbolLayer('/usr/share/qgis/svg/transport/transport_airport.svg', 2.9); U.setFillColor(QColor('#ffffff')); U.setStrokeColor(QColor('#ffffff')); ucak = nokta(LACI, 4.3, '#ffffff', .35); ucak.appendSymbolLayer(U)
+one = kurallar(katman('onemli'), [("tur='hava'", ucak), ("tur='kurum'", nokta(LACI, 1.9, '#ffffff', .28, 'square'))]); yazi(one, 'ad', bicim('Montserrat', 6.6, LACI, kalin=True, hale=.5, hr='#fdf9ef', ho=.85, satir=.9), uzak=.55, oncelik=10)
 mcer = tek(katman('merkezcerceve'), QgsFillSymbol.createSimple({'style': 'no', 'outline_color': KOYU, 'outline_width': '0.45'}))
-ANA = [mcer, tarn, tara, koy, zir, kom, ilce, mah, yol, gol, akar, zemin]
+ANA = [mcer, tarn, tara, one, koy, zir, kom, ilce, mah, yol, pist, hava, gol, akar, zemin]
 
 # ---------------------------------------------------------------- şehir merkezi
 kagit = tek(katman('merkezcerceve', etiket='kagit'), dolgu('#efe7d6'))

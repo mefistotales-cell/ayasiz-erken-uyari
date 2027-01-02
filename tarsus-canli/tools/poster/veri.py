@@ -56,6 +56,11 @@ yol = kes(oku('anayol', lambda s, c: True), tur='LineString'); yaz('yol', 'Multi
 zir = [(g.centroid, {**o, 'icerde': int(ilce.contains(g.centroid)), 'kot': int(o['kot'])}) for g, o in kes(oku('zirve', lambda s, c: c in ('peak', 'saddle'))) if o['ad'] and o['kot']]; yaz('zirve', 'Point', zir, {**ALAN, 'kot': 'int'})
 kom = [(g.centroid, {**o, 'nufus': 0}) for g, o in kes(oku('nokta', lambda s, c: c in ('city', 'town'))) if not ilce.contains(g.centroid)]; yaz('komsu', 'Point', kom, ALAN); print([(o['ad'], o['sinif']) for _, o in kom])
 
+# havalimanı Overture'dan; kampüsün adı kaynakta yok, yeri binaların ağırlık merkezi, adı kurumun adresinden (Alifakı Mahallesi)
+hava = kes(oku('altyapi', lambda s, c: s == 'airport' and c in ('airport', 'runway'))); hava = [(g, o) for g, o in hava if ilce.contains(g.centroid)]
+yaz('pist', 'MultiLineString', [(g, o) for g, o in hava if o['sinif'] == 'runway'], {'ad': 'str'}); alan = [g for g, o in hava if o['sinif'] == 'airport']; yaz('havaalani', 'MultiPolygon', [(g, {}) for g in alan], {'ad': 'str'})
+yaz('onemli', 'Point', [(alan[0].centroid, {'ad': 'Çukurova Uluslararası\nHavalimanı', 'tur': 'hava'}), (T(shp.Point(35.02312, 36.85004)), {'ad': 'Ceza İnfaz Kurumları\nKampüsü', 'tur': 'kurum'})], {'ad': 'str', 'tur': 'str'})
+
 # şehir merkezi büyütmesi
 c = shp.union_all([T(shp.Point(tar[k]['lon'], tar[k]['lat'])) for k in SIRA[:8]]).bounds; SM = (114, 138, 21_000)   # mm, mm, ölçek
 w, b = SM[0] / 1000 * SM[2], SM[1] / 1000 * SM[2]; mx, my = (c[0] + c[2]) / 2, (c[1] + c[3]) / 2; merkez = shp.box(mx - w / 2, my - b / 2, mx + w / 2, my + b / 2); gen = merkez.buffer(100)
